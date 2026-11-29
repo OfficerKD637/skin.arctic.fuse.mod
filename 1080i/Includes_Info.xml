@@ -51,84 +51,63 @@
         </include>
     </include>
 
+    <include name="Info_Title_Label_Text">
+        <definition>
+            <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle)">
+                <param name="label">$PARAM[label]</param>
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
+                <nested />
+            </include>
+            <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle)">
+                <param name="label">$PARAM[label]</param>
+                <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
+                <nested />
+            </include>
+        </definition>
+    </include>
+
     <include name="Info_Title_Label">
         <param name="listitem">ListItem</param>
         <param name="wrapmultiline">false</param>
         <param name="visible">true</param>
         <param name="width">info_plot_w</param>
         <param name="height">100%</param>
-        <param name="override">false</param>
+        <param name="override_label">false</param>
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
-                <!-- Large -->
-                <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle) + $PARAM[override]">
-                    <param name="label">$PARAM[label]</param>
-                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                </include>
-                <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
-                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].TVShowTitle]</param>
-                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                </include>
-                <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
-                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Artist]</param>
-                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
-                </include>
-                <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
-                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Title]</param>
-                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Artist) | ![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
-                </include>
-                <include content="Info_Title_Label_LargeText" condition="Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
-                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Label]</param>
-                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Artist) | ![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Title)</visible>
-                </include>
 
-                <!-- Small -->
-                <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle) + $PARAM[override]">
+                <include content="Info_Title_Label_Text" condition="$PARAM[override_label]">
                     <param name="label">$PARAM[label]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
                 </include>
-                <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
+                <include content="Info_Title_Label_Text" condition="![$PARAM[override_label]]">
                     <param name="label">$INFO[$PARAM[container]$PARAM[listitem].TVShowTitle]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
                 </include>
-                <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
-                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Artist]</param>
+                <include content="Info_Title_Label_Text" condition="![$PARAM[override_label]]">
+                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].AlbumArtist]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
+                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle) + !String.IsEmpty($PARAM[container]$PARAM[listitem].AlbumArtist)</visible>
                 </include>
-                <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
+                <include content="Info_Title_Label_Text" condition="![$PARAM[override_label]]">
                     <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Title]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Artist) | ![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
+                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle) + String.IsEmpty($PARAM[container]$PARAM[listitem].AlbumArtist) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Title)</visible>
                 </include>
-                <include content="Info_Title_Label_SmallText" condition="!Skin.HasSetting(Info.DisableSmallerTitle) + ![$PARAM[override]]">
+                <include content="Info_Title_Label_Text" condition="![$PARAM[override_label]]">
                     <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Label]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="wrapmultiline">$PARAM[wrapmultiline]</param>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Artist) | ![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
-                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Title)</visible>
+                    <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle) + String.IsEmpty($PARAM[container]$PARAM[listitem].AlbumArtist) + String.IsEmpty($PARAM[container]$PARAM[listitem].Title)</visible>
                 </include>
             </control>
         </definition>
@@ -139,12 +118,12 @@
         <param name="listitem">ListItem</param>
         <definition>
             <control type="group">
-                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo)) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo)) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo)) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]]]</visible>
+                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo)) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo)) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo))]</visible>
                 <include content="Info_Title_Label" condition="Skin.HasSetting(Furniture.EnableLeftHeader) + $PARAM[titlelargelogo]">
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                     <param name="label">$PARAM[label]</param>
-                    <param name="override">$PARAM[override]</param>
+                    <param name="override_label">$PARAM[override_label]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="height">120</param>
                     <param name="visible">![$PARAM[mainlogo_visible]]</param>
@@ -153,7 +132,7 @@
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                     <param name="label">$PARAM[label]</param>
-                    <param name="override">$PARAM[override]</param>
+                    <param name="override_label">$PARAM[override_label]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="height">140</param>
                     <param name="visible">![$PARAM[mainlogo_visible]]</param>
@@ -196,7 +175,6 @@
                     <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo))</visible>
                     <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo))</visible>
                     <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo))</visible>
-                    <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
                 </control>
             </include>
             <include content="Object_Control" condition="!Skin.HasSetting(Furniture.EnableLeftHeader) | [Skin.HasSetting(Furniture.EnableLeftHeader) + !$PARAM[titlelargelogo]]">
@@ -236,7 +214,6 @@
                     <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(clearlogo))</visible>
                     <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].Art(tvshow.clearlogo))</visible>
                     <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].Art(artist.clearlogo))</visible>
-                    <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
                 </control>
             </include>
         </definition>
@@ -264,7 +241,7 @@
                         <param name="container">$PARAM[container]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="label">$PARAM[label]</param>
-                        <param name="override">$PARAM[override]</param>
+                        <param name="override_label">$PARAM[override_label]</param>
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
                         <param name="height">120</param>
                         <param name="visible">True</param>
@@ -273,7 +250,7 @@
                         <param name="container">$PARAM[container]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="label">$PARAM[label]</param>
-                        <param name="override">$PARAM[override]</param>
+                        <param name="override_label">$PARAM[override_label]</param>
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
                         <param name="height">140</param>
                         <param name="visible">True</param>
@@ -283,7 +260,7 @@
                         <param name="container">$PARAM[container]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="label">$PARAM[label]</param>
-                        <param name="override">$PARAM[override]</param>
+                        <param name="override_label">$PARAM[override_label]</param>
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
                         <param name="mainlogo_visible">$PARAM[mainlogo_visible]</param>
                         <param name="mainlogo_texture">$PARAM[mainlogo_texture]</param>
@@ -469,6 +446,7 @@
         <param name="source_prefix">TMDbHelper.ListItem.</param>
         <param name="infolabels">ListItem</param>
         <param name="include_tmdbhelper">$EXP[Exp_TMDbHelper_IsData]</param>
+        <param name="player">false</param>
         <definition>
             <include content="skinvariables-ratingsmovies-counts" condition="$PARAM[include_tmdbhelper]">
                 <param name="list">$PARAM[ratings_id]1</param>
@@ -476,7 +454,7 @@
                 <param name="source_prefix">$PARAM[source_prefix]</param>
                 <param name="infolabels">$PARAM[infolabels]</param>
             </include>
-            <include content="skinvariables-ratingstvshows-counts" condition="$PARAM[include_tmdbhelper]">
+            <include content="skinvariables-ratingstvshows-counts" condition="$PARAM[include_tmdbhelper] + ![$PARAM[player]]">
                 <param name="list">$PARAM[ratings_id]2</param>
                 <param name="source">$PARAM[source]</param>
                 <param name="source_prefix">$PARAM[source_prefix]</param>
@@ -590,12 +568,13 @@
         <param name="icon_w">32</param>
         <param name="bordersize">0</param>
         <param name="max_width">680</param>
+        <param name="icon_centertop">50%</param>
         <definition>
             <control type="image">
                 <width>$PARAM[icon_w]</width>
                 <height>32</height>
                 <aspectratio>keep</aspectratio>
-                <centertop>50%</centertop>
+                <centertop>$PARAM[icon_centertop]</centertop>
                 <texture colordiffuse="$PARAM[colordiffuse]_90">$PARAM[icon]</texture>
                 <visible>$PARAM[visible]</visible>
                 <bordersize>$PARAM[bordersize]</bordersize>
@@ -623,13 +602,13 @@
         <include content="Info_Line_Ratings_Object">
             <param name="icon">flags/$VAR[Info_Line_Rating_Style]/ratings/metacritic.png</param>
             <param name="label">$INFO[$PARAM[source]($PARAM[source_prefix]MetaCritic_Rating),,%]</param>
-            <param name="visible">$PARAM[visible] + String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].MetaCritic_Image))</param>
+            <param name="visible">$PARAM[visible] + String.IsEmpty($PARAM[source]($PARAM[source_prefix]MetaCritic_Image))</param>
             <param name="colordiffuse">$PARAM[colordiffuse]</param>
         </include>
         <include content="Info_Line_Ratings_Object">
             <param name="icon">flags/$VAR[Info_Line_Rating_Style]/ratings/mustsee.png</param>
             <param name="label">$INFO[$PARAM[source]($PARAM[source_prefix]MetaCritic_Rating),,%]</param>
-            <param name="visible">$PARAM[visible] + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].MetaCritic_Image))</param>
+            <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[source]($PARAM[source_prefix]MetaCritic_Image))</param>
             <param name="colordiffuse">$PARAM[colordiffuse]</param>
             <param name="bordersize">-2</param>
         </include>
@@ -884,6 +863,7 @@
         <param name="include_tmdbhelper">$EXP[Exp_TMDbHelper_IsData]</param>
         <param name="status">Window(Home).Property(TMDbHelper.ListItem.Status)</param>
         <param name="ratings_id">730</param>
+        <param name="player">false</param>
         <definition>
             <control type="grouplist">
                 <nested />
@@ -896,7 +876,7 @@
                 <include content="skinvariables-ratingsmovies" condition="$PARAM[include_tmdbhelper]">
                     <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]] | $PARAM[override_movie]</param>
                     <param name="list">$PARAM[ratings_id]1</param>
-                    <param name="extra_slot4">![$EXP[Exp_View_562]]</param>
+                    <param name="extra_slot4">$PARAM[override_movie] | ![$EXP[Exp_View_562]]</param>
                     <param name="extra_slot5">Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime)</param>
                     <param name="extra_slot6">Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime)</param>
                     <param name="infolabels">$PARAM[container]$PARAM[listitem]</param>
@@ -904,7 +884,7 @@
                     <param name="source">$PARAM[source]</param>
                     <param name="source_prefix">$PARAM[source_prefix]</param>
                 </include>
-                <include content="skinvariables-ratingstvshows" condition="$PARAM[include_tmdbhelper]">
+                <include content="skinvariables-ratingstvshows" condition="$PARAM[include_tmdbhelper] + ![$PARAM[player]]">
                     <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]]</param>
                     <param name="list">$PARAM[ratings_id]2</param>
                     <param name="extra_slot4">![$EXP[Exp_View_562]]</param>
@@ -919,7 +899,7 @@
                 <include content="skinvariables-ratingstvshows" condition="$PARAM[include_tmdbhelper]">
                     <param name="visible">String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | $PARAM[override_tvshow]</param>
                     <param name="list">$PARAM[ratings_id]3</param>
-                    <param name="extra_slot4">![$EXP[Exp_View_562]]</param>
+                    <param name="extra_slot4">$PARAM[override_tvshow] | ![$EXP[Exp_View_562]]</param>
                     <param name="extra_slot5">Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</param>
                     <param name="extra_slot6">Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</param>
                     <param name="infolabels">$PARAM[container]$PARAM[listitem]</param>
@@ -936,7 +916,7 @@
                     <param name="include_tmdbhelper">$PARAM[include_tmdbhelper]</param>
                 </include>
 
-                <include content="Info_Line_Rating_Status" condition="$PARAM[include_tmdbhelper] + [!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) | Skin.HasSetting(CustomRating.Movies.EnablePremiereStatus)]">
+                <include content="Info_Line_Rating_Status" condition="![$PARAM[player]] + $PARAM[include_tmdbhelper] + [!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) | Skin.HasSetting(CustomRating.Movies.EnablePremiereStatus)]">
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                     <param name="service">$PARAM[service]</param>
@@ -944,12 +924,12 @@
                     <param name="status">$PARAM[status]</param>
                 </include>
 
-                <include content="Info_IconLine_Person">
+                <include content="Info_IconLine_Person" condition="![$PARAM[player]]">
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                 </include>
 
-                <include content="Info_IconLine_Music">
+                <include content="Info_IconLine_Music" condition="![$PARAM[player]]">
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                 </include>
@@ -1843,7 +1823,7 @@
                 <param name="is_hdr">[String.IsEqual($PARAM[listitem_hdrtype],hdr10)]</param>
                 <param name="is_hlg">[String.IsEqual($PARAM[listitem_hdrtype],hlg)]</param>
             </include>
-            <include content="Info_Line_VideoQuality_Object" condition="">
+            <include content="Info_Line_VideoQuality_Object" condition="Skin.HasSetting(Infoline.Enable3D)">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="label">3D</param>
                 <param name="visible">$PARAM[is_3D]</param>
@@ -1870,339 +1850,376 @@
     </include>
 
     <include name="Info_Line_Tags">
-        <param name="tag_font">font_infotag_bold</param>
-        <param name="tag_shadowcolor">00000000</param>
+        <param name="listitem">ListItem</param>
+        <param name="service">ListItem</param>
+        <param name="override">false</param>
+        <param name="override_movie">false</param>
+        <param name="override_tvshow">false</param>
+        <param name="player">false</param>
+        <param name="font">font_infotag_bold</param>
         <definition>
             <!-- Album -->
-            <include content="Info_Line_Item">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,album) | String.IsEqual($PARAM[container]ListItem.DBType,song) | String.IsEqual($PARAM[container]ListItem.DBType,musicvideo)]</visible>
-                <param name="label">$INFO[$PARAM[container]ListItem.Album]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Album)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo)]</visible>
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Album]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Album)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
+            </include>
+
+            <!-- PVR Channel Name -->
+            <include content="Info_Line_Item" condition="$PARAM[player]">
+                <param name="label">$INFO[VideoPlayer.ChannelName]</param>
+                <param name="visible">!String.IsEmpty(VideoPlayer.ChannelName)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Year / Premiered -->
             <include content="Info_Line_Items">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video) | String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,tvshow) | String.IsEqual($PARAM[container]ListItem.DBType,season) | String.IsEqual($PARAM[container]ListItem.DBType,set) | String.IsEqual($PARAM[container]ListItem.DBType,album) | String.IsEqual($PARAM[container]ListItem.DBType,song) | String.IsEqual($PARAM[container]ListItem.DBType,musicvideo) | String.IsEqual($PARAM[container]ListItem.DBType,artist) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[player]]]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Premiered]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Year]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Premiered)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Year)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Premiered]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Year]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Premiered)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Year)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_04">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Premiered]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Year]</param>
-                <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.ListItem.Premiered)]</param>
-                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.ListItem.Year)]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Premiered)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Year)</param>
-                <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Premiered))</param>
-                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Year))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Premiered]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Year]</param>
+                <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Premiered)]</param>
+                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Year)]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Premiered)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Year)</param>
+                <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Premiered))</param>
+                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Year))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
+            </include>
+            <include content="Info_Line_Items" condition="[$PARAM[player]] + !String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
+                <param name="items_06">true</param>
+                <param name="label_01">$INFO[VideoPlayer.Premiered]</param>
+                <param name="label_02">$INFO[VideoPlayer.Year]</param>
+                <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.Player.Premiered)]</param>
+                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.ListItem.Premiered)]</param>
+                <param name="label_05">$INFO[Window(Home).Property(TMDbHelper.Player.Year)]</param>
+                <param name="label_06">$INFO[Window(Home).Property(TMDbHelper.ListItem.Year)]</param>
+                <param name="visible_01">!String.IsEmpty(VideoPlayer.Premiered)</param>
+                <param name="visible_02">!String.IsEmpty(VideoPlayer.Year)</param>
+                <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Premiered))</param>
+                <param name="visible_04">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Premiered))</param>
+                <param name="visible_05">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Year))</param>
+                <param name="visible_06">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Year))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Episode Number -->
             <include content="Info_Line_Items" condition="Skin.HasSetting(Infoline.SETags) + !Skin.HasSetting(Info.UseS1E1StyleNumbers)">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,episode) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override_tvshow]]]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Season]$INFO[$PARAM[container]ListItem.Episode,x,]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Season]$INFO[$PARAM[container]ListItem.Episode,x0,]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode) + !Integer.IsLess($PARAM[container]ListItem.Episode,10)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Season]$INFO[$PARAM[container]$PARAM[listitem].Episode,x,]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Season]$INFO[$PARAM[container]$PARAM[listitem].Episode,x0,]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode) + !Integer.IsLess($PARAM[container]$PARAM[listitem].Episode,10)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(Infoline.SETags) + !Skin.HasSetting(Info.UseS1E1StyleNumbers)">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(Infoline.SETags) + !Skin.HasSetting(Info.UseS1E1StyleNumbers)">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_04">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Season]$INFO[$PARAM[container]ListItem.Episode,x,]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Season]$INFO[$PARAM[container]ListItem.Episode,x0,]</param>
-                <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Season)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode),x,]</param>
-                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Season)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode),x0,]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode) + !Integer.IsLess($PARAM[container]ListItem.Episode,10)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode)</param>
-                <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode)) + !Integer.IsLess(Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode),10)</param>
-                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Season]$INFO[$PARAM[container]$PARAM[listitem].Episode,x,]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Season]$INFO[$PARAM[container]$PARAM[listitem].Episode,x0,]</param>
+                <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season)]$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode),x,]</param>
+                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season)]$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode),x0,]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode) + !Integer.IsLess($PARAM[container]$PARAM[listitem].Episode,10)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)</param>
+                <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode)) + !Integer.IsLess(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode),10)</param>
+                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Episode Number S1E1 style -->
             <include content="Info_Line_Item" condition="Skin.HasSetting(Infoline.SETags) + Skin.HasSetting(Info.UseS1E1StyleNumbers)">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,episode) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
-                <param name="label">$INFO[$PARAM[container]ListItem.Season,S,]$INFO[$PARAM[container]ListItem.Episode,E,]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override_tvshow]]]</visible>
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Season,S,]$INFO[$PARAM[container]$PARAM[listitem].Episode,E,]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(Infoline.SETags) + Skin.HasSetting(Info.UseS1E1StyleNumbers)">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(Infoline.SETags) + Skin.HasSetting(Info.UseS1E1StyleNumbers)">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Season,S,]$INFO[$PARAM[container]ListItem.Episode,E,]</param>
-                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Season),S,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode),E,]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Season) + !String.IsEmpty($PARAM[container]ListItem.Episode)</param>
-                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Season,S,]$INFO[$PARAM[container]$PARAM[listitem].Episode,E,]</param>
+                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season),S,]$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode),E,]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)</param>
+                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Season)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Monitor.Episode))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- MPAA -->
             <include content="Info_Line_Item" condition="![![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)]">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,tvshow) | String.IsEqual($PARAM[container]ListItem.DBType,season) | String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
-                <param name="label">$INFO[$PARAM[container]ListItem.MPAA]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.MPAA)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override]]]</visible>
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].MPAA]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].MPAA)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)]">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+                <visible>[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override]]]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.MPAA]</param>
-                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.ListItem.MPAA)]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.MPAA)</param>
-                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.MPAA))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].MPAA]</param>
+                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].MPAA)]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].MPAA)</param>
+                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].MPAA))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Genres -->
             <include content="Info_Line_Item" condition="![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)">
-                <visible>[!Skin.String(PlotLine.Movie,Genre) + [String.IsEqual($PARAM[container]ListItem.DBType,movie) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]] | [!Skin.String(PlotLine.TVShow,Genre) + [String.IsEqual($PARAM[container]ListItem.DBType,tvshow) | String.IsEqual($PARAM[container]ListItem.DBType,season) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]]</visible>
-                <param name="label">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_genre)]</param>
-                <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_genre))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <visible>[!Skin.String(PlotLine.Movie,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_movie]]]] | [!Skin.String(PlotLine.TVShow,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_tvshow]]]]</visible>
+                <param name="label">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].base_genre)]</param>
+                <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].base_genre))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)] + [[!Skin.String(PlotLine.Movie,Genre) + ![!String.IsEmpty($PARAM[container]ListItem.Season) | !String.IsEmpty($PARAM[container]ListItem.Episode)]] | [!Skin.String(PlotLine.TVShow,Genre) + [!String.IsEmpty($PARAM[container]ListItem.Season) | !String.IsEmpty($PARAM[container]ListItem.Episode)]]]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + [[!Skin.String(PlotLine.Movie,Genre) + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | [!Skin.String(PlotLine.TVShow,Genre) + [!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]</param>
-                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_genre)]</param>
-                <param name="visible_01">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name))</param>
-                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_genre))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Genre.1.Name)]</param>
+                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].base_genre)]</param>
+                <param name="visible_01">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Genre.1.Name))</param>
+                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].base_genre))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Set Count -->
-            <include content="Info_Line_Item" condition="Skin.HasSetting(Infoline.EnableSetCount)">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,set)]</visible>
-                <param name="label">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.NumItems),, $LOCALIZE[342]]</param>
-                <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.NumItems))</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]] + Skin.HasSetting(Infoline.EnableSetCount)">
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set)]</visible>
+                <param name="label">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Set.NumItems),, $LOCALIZE[342]]</param>
+                <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Set.NumItems))</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Number of Epsiodes -->
-            <include content="Info_Line_Items">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,season) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]]">
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Property(TotalEpisodes),, $LOCALIZE[20359]]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Property(TotalEpisodes),, $LOCALIZE[20360]]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Property(TotalEpisodes)) + Integer.IsEqual($PARAM[container]ListItem.Property(TotalEpisodes),1)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Property(TotalEpisodes)) + Integer.IsGreater($PARAM[container]ListItem.Property(TotalEpisodes),1)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Property(TotalEpisodes),, $LOCALIZE[20359]]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Property(TotalEpisodes),, $LOCALIZE[20360]]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(TotalEpisodes)) + Integer.IsEqual($PARAM[container]$PARAM[listitem].Property(TotalEpisodes),1)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(TotalEpisodes)) + Integer.IsGreater($PARAM[container]$PARAM[listitem].Property(TotalEpisodes),1)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Duration Info -->
             <include content="Info_Line_Items">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,tvshow) | String.IsEqual($PARAM[container]ListItem.DBType,season) | String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [$PARAM[override]]</visible>
                 <param name="items_03">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[container]ListItem.Duration(m),, $LOCALIZE[31073]]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Duration(m),, $LOCALIZE[31073]]</param>
-                <param name="label_03">$INFO[$PARAM[container]ListItem.Duration(h),, $LOCALIZE[31074]]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label_03">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, $LOCALIZE[31074]]</param>
 
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(h),0) + !Integer.IsEqual($PARAM[container]ListItem.Duration(m),0)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(m),0)</param>
-                <param name="visible_03">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(h),0)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(m),0)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(m),0)</param>
+                <param name="visible_03">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_06">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[container]ListItem.Duration(m),, $LOCALIZE[31073]]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Duration(m),, $LOCALIZE[31073]]</param>
-                <param name="label_03">$INFO[$PARAM[container]ListItem.Duration(h),, $LOCALIZE[31074]]</param>
-                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),, $LOCALIZE[31074] ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),, $LOCALIZE[31073]]</param>
-                <param name="label_05">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.M),, $LOCALIZE[31073]]</param>
-                <param name="label_06">$INFO[Window(Home).Property(TMDbHelper.ListItem.Duration.H),, $LOCALIZE[31074]]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, $LOCALIZE[31074] ]$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Duration(m),, $LOCALIZE[31073]]</param>
+                <param name="label_03">$INFO[$PARAM[container]$PARAM[listitem].Duration(h),, $LOCALIZE[31074]]</param>
+                <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Duration.H),, $LOCALIZE[31074] ]$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Duration.M),, $LOCALIZE[31073]]</param>
+                <param name="label_05">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Duration.M),, $LOCALIZE[31073]]</param>
+                <param name="label_06">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Duration.H),, $LOCALIZE[31074]]</param>
 
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(h),0) + !Integer.IsEqual($PARAM[container]ListItem.Duration(m),0)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(m),0)</param>
-                <param name="visible_03">!String.IsEmpty($PARAM[container]ListItem.Duration) + !Integer.IsEqual($PARAM[container]ListItem.Duration(h),0)</param>
-                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0)</param>
-                <param name="visible_05">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.M),0)</param>
-                <param name="visible_06">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Duration.H),0)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(m),0)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(m),0)</param>
+                <param name="visible_03">!String.IsEmpty($PARAM[container]$PARAM[listitem].Duration) + !Integer.IsEqual($PARAM[container]$PARAM[listitem].Duration(h),0)</param>
+                <param name="visible_04">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration.H),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration.M),0)</param>
+                <param name="visible_05">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration.M),0)</param>
+                <param name="visible_06">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Duration)) + !String.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration),0) + !Integer.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].Duration.H),0)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Number of Seasons -->
-            <include content="Info_Line_Items">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,tvshow) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]]">
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.Property(TotalSeasons),, $LOCALIZE[20373]]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.Property(TotalSeasons),, $LOCALIZE[33054]]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.Property(TotalSeasons)) + Integer.IsEqual($PARAM[container]ListItem.Property(TotalSeasons),1)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.Property(TotalSeasons)) + Integer.IsGreater($PARAM[container]ListItem.Property(TotalSeasons),1)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].Property(TotalSeasons),, $LOCALIZE[20373]]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].Property(TotalSeasons),, $LOCALIZE[33054]]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(TotalSeasons)) + Integer.IsEqual($PARAM[container]$PARAM[listitem].Property(TotalSeasons),1)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(TotalSeasons)) + Integer.IsGreater($PARAM[container]$PARAM[listitem].Property(TotalSeasons),1)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]]">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.ListItem.TotalSeasons),, $LOCALIZE[20373]]</param>
-                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.ListItem.TotalSeasons),, $LOCALIZE[33054]]</param>
-                <param name="visible_01">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TotalSeasons)) + Integer.IsEqual(Window(Home).Property(TMDbHelper.ListItem.TotalSeasons),1)</param>
-                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TotalSeasons)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.ListItem.TotalSeasons),1)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons),, $LOCALIZE[20373]]</param>
+                <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons),, $LOCALIZE[33054]]</param>
+                <param name="visible_01">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons)) + Integer.IsEqual(Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons),1)</param>
+                <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons)) + Integer.IsGreater(Window(Home).Property(TMDbHelper.$PARAM[service].TotalSeasons),1)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- End Time -->
             <include content="Info_Line_Items" condition="Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
-                <visible>[String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [$PARAM[override]]</visible>
                 <param name="items_02">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.EndTimeResume,$LOCALIZE[31184] ,]</param>
-                <param name="label_02">$INFO[$PARAM[container]ListItem.StartTime]$INFO[$PARAM[container]ListItem.EndTime, - ,]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.EndTimeResume) + !String.IsEqual($PARAM[container]ListItem.EndTimeResume,System.Time)</param>
-                <param name="visible_02">!String.IsEmpty($PARAM[container]ListItem.StartTime)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31184] ,]</param>
+                <param name="label_02">$INFO[$PARAM[container]$PARAM[listitem].StartTime]$INFO[$PARAM[container]$PARAM[listitem].EndTime, - ,]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].EndTimeResume) + !String.IsEqual($PARAM[container]$PARAM[listitem].EndTimeResume,System.Time)</param>
+                <param name="visible_02">!String.IsEmpty($PARAM[container]$PARAM[listitem].StartTime)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
-                <visible>!String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_03">true</param>
-                <param name="label_01">$INFO[$PARAM[container]ListItem.EndTimeResume,$LOCALIZE[31184] ,]</param>
+                <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31184] ,]</param>
                 <param name="label_02">$INFO[Container(3400).ListItem.EndTimeResume,$LOCALIZE[31184] ,]</param>
-                <param name="label_03">$INFO[$PARAM[container]ListItem.StartTime]$INFO[$PARAM[container]ListItem.EndTime, - ,]</param>
-                <param name="visible_01">!String.IsEmpty($PARAM[container]ListItem.EndTimeResume) + !String.IsEqual($PARAM[container]ListItem.EndTimeResume,System.Time)</param>
+                <param name="label_03">$INFO[$PARAM[container]$PARAM[listitem].StartTime]$INFO[$PARAM[container]$PARAM[listitem].EndTime, - ,]</param>
+                <param name="visible_01">!String.IsEmpty($PARAM[container]$PARAM[listitem].EndTimeResume) + !String.IsEqual($PARAM[container]$PARAM[listitem].EndTimeResume,System.Time)</param>
                 <param name="visible_02">$EXP[Exp_PVR_HiddenButton_Enabled] + !String.IsEmpty(Container(3400).ListItem.EndTimeResume) + !String.IsEqual(Container(3400).ListItem.EndTimeResume,System.Time)</param>
-                <param name="visible_03">!String.IsEmpty($PARAM[container]ListItem.StartTime)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+                <param name="visible_03">!String.IsEmpty($PARAM[container]$PARAM[listitem].StartTime)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Person Info -->
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.Property(Gender)]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Property(Gender)) + [String.IsEqual($PARAM[container]ListItem.DBType,actor) | String.IsEqual($PARAM[container]ListItem.DBType,video)]</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Property(Gender)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(Gender)) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.Property(Department)]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Property(Department)) + [String.IsEqual($PARAM[container]ListItem.DBType,actor) | String.IsEqual($PARAM[container]ListItem.DBType,video)]</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Property(Department)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(Department)) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.Property(Age),, $LOCALIZE[31057]]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Property(Age)) + [String.IsEqual($PARAM[container]ListItem.DBType,actor) | String.IsEqual($PARAM[container]ListItem.DBType,video)]</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Property(Age),, $LOCALIZE[31057]]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Property(Age)) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Addon Info -->
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.AddonType]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.AddonType)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].AddonType]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonType)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.AddonVersion,v,]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.AddonVersion)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].AddonVersion,v,]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonVersion)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.AddonLifecycleType]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.AddonLifecycleType) + !String.IsEqual($PARAM[container]ListItem.AddonLifecycleType,$LOCALIZE[630])</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].AddonLifecycleType]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonLifecycleType) + !String.IsEqual($PARAM[container]$PARAM[listitem].AddonLifecycleType,$LOCALIZE[630])</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Picture Info -->
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.PictureResolution]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureResolution)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].PictureResolution]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureResolution)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.PictureColour]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureColour)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].PictureColour]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureColour)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
-            <include content="Info_Line_Item">
-                <param name="label">$INFO[$PARAM[container]ListItem.Size]</param>
-                <param name="visible">!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.Size)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
+            <include content="Info_Line_Item" condition="![$PARAM[player]]">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].Size]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Size)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
             <!-- Fallback -->
-            <include content="Info_Line_Item" condition="!String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback))">
+            <include content="Info_Line_Item" condition="![$PARAM[player]] + !String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback))">
                 <param name="label">$LOCALIZE[19055]</param>
-                <param name="visible">String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel) + String.IsEmpty($PARAM[container]ListItem.ChannelName)</param>
-                <param name="textcolor">$PARAM[tag_textcolor]</param>
-                <param name="font">$PARAM[tag_font]</param>
-                <param name="shadowcolor">$PARAM[tag_shadowcolor]</param>
-                <visible>String.IsEmpty($PARAM[container]ListItem.AddonType)</visible>
-                <visible>String.IsEmpty($PARAM[container]ListItem.AddonVersion)</visible>
-                <visible>![!String.IsEmpty($PARAM[container]ListItem.AddonLifecycleType) + !String.IsEqual($PARAM[container]ListItem.AddonLifecycleType,$LOCALIZE[630])]</visible>
-                <visible>![!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureResolution)]</visible>
-                <visible>![!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureColour)]</visible>
-                <visible>![!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.Size)]</visible>
-                <visible>String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo01))</visible>
-                <visible>String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo02))</visible>
+                <param name="visible">String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
+                <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].AddonType)</visible>
+                <visible>String.IsEmpty($PARAM[container]$PARAM[listitem].AddonVersion)</visible>
+                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonLifecycleType) + !String.IsEqual($PARAM[container]$PARAM[listitem].AddonLifecycleType,$LOCALIZE[630])]</visible>
+                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureResolution)]</visible>
+                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureColour)]</visible>
+                <visible>![!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Size)]</visible>
+            </include>
+            <include content="Info_Line_Item" condition="$PARAM[player] + !String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback))">
+                <param name="label">$LOCALIZE[19055]</param>
+                <param name="visible">![$PARAM[override_movie] | $PARAM[override_tvshow]] + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
         </definition>
@@ -2218,8 +2235,14 @@
                     <itemgap>10</itemgap>
                     <include content="Info_Line_Tags">
                         <param name="container">$PARAM[container]</param>
-                        <param name="tag_font">font_infotag_bold_block</param>
-                        <param name="tag_textcolor">$PARAM[fg]_12</param>
+                        <param name="font">font_infotag_bold_block</param>
+                        <param name="textcolor">$PARAM[colordiffuse]_12</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="service">$PARAM[service]</param>
+                        <param name="override">$PARAM[override]</param>
+                        <param name="override_movie">$PARAM[override_movie]</param>
+                        <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                        <param name="player">$PARAM[player]</param>
                     </include>
                 </control>
                 <control type="grouplist">
@@ -2229,9 +2252,15 @@
                     <top>-2</top>
                     <include content="Info_Line_Tags">
                         <param name="container">$PARAM[container]</param>
-                        <param name="tag_font">font_infotag_bold</param>
-                        <param name="tag_textcolor">$PARAM[fg]_90</param>
-                        <param name="tag_shadowcolor">$PARAM[shadowcolor]</param>
+                        <param name="font">font_infotag_bold</param>
+                        <param name="textcolor">$PARAM[colordiffuse]_90</param>
+                        <param name="shadowcolor">$PARAM[shadowcolor]</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="service">$PARAM[service]</param>
+                        <param name="override">$PARAM[override]</param>
+                        <param name="override_movie">$PARAM[override_movie]</param>
+                        <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                        <param name="player">$PARAM[player]</param>
                     </include>
                 </control>
                 <control type="grouplist">
@@ -2240,8 +2269,14 @@
                     <itemgap>10</itemgap>
                     <include content="Info_Line_Tags">
                         <param name="container">$PARAM[container]</param>
-                        <param name="tag_font">font_infotag_bold_lines</param>
-                        <param name="tag_textcolor">$PARAM[fg]_30</param>
+                        <param name="font">font_infotag_bold_lines</param>
+                        <param name="textcolor">$PARAM[colordiffuse]_30</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                        <param name="service">$PARAM[service]</param>
+                        <param name="override">$PARAM[override]</param>
+                        <param name="override_movie">$PARAM[override_movie]</param>
+                        <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                        <param name="player">$PARAM[player]</param>
                     </include>
                 </control>
             </control>
@@ -2252,6 +2287,12 @@
         <param name="visible">true</param>
         <param name="colordiffuse">main_fg</param>
         <param name="container" />
+        <param name="listitem">ListItem</param>
+        <param name="service">ListItem</param>
+        <param name="override">false</param>
+        <param name="override_movie">false</param>
+        <param name="override_tvshow">false</param>
+        <param name="player">false</param>
         <param name="starrating">!Skin.HasSetting(Infoline.DisableStarRating)</param>
         <param name="grouplistid">99951</param>
         <definition>
@@ -2266,56 +2307,64 @@
 
                 <include content="Info_Line_VideoQuality">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="is_version">[$PARAM[container]ListItem.HasVideoVersions]</param>
-                    <param name="is_collection">[$PARAM[container]ListItem.IsCollection | !String.IsEmpty($PARAM[container]ListItem.Set)]</param>
-                    <param name="is_web">[[String.IsEqual($PARAM[container]ListItem.DBType,movie) | String.IsEqual($PARAM[container]ListItem.DBType,episode) | String.IsEqual($PARAM[container]ListItem.DBType,video)] + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_movie">[String.IsEqual($PARAM[container]ListItem.DBType,movie) + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_episode">[String.IsEqual($PARAM[container]ListItem.DBType,episode) + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_video">[String.IsEqual($PARAM[container]ListItem.DBType,video) + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_season">[String.IsEqual($PARAM[container]ListItem.DBType,season) + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_tv">[String.IsEqual($PARAM[container]ListItem.DBType,tvshow) + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)]</param>
-                    <param name="is_pvr">[!String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel) | !String.IsEmpty($PARAM[container]ListItem.ChannelName)] + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)</param>
-                    <param name="is_3D">[$PARAM[container]ListItem.IsStereoscopic + !String.IsEqual($PARAM[container]ListItem.StereoscopicMode,mono)] + !String.IsEqual($PARAM[container]ListItem.Property(tmdb_type),person)</param>
-                    <param name="listitem_videoresolution">$PARAM[container]ListItem.VideoResolution</param>
-                    <param name="listitem_dbtype">$PARAM[container]ListItem.DBType</param>
-                    <param name="listitem_hdrtype">$PARAM[container]ListItem.HdrType</param>
-                    <param name="listitem_audiochannels">$PARAM[container]ListItem.AudioChannels</param>
-                    <param name="listitem_audiocodec">$PARAM[container]ListItem.AudioCodec</param>
-                    <param name="visible">[[!String.IsEmpty($PARAM[container]ListItem.DBType) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel) | !String.IsEmpty($PARAM[container]ListItem.ChannelName) | !String.IsEmpty($PARAM[container]ListItem.AddonType) | !String.IsEmpty($PARAM[container]ListItem.AddonVersion) | [!String.IsEmpty($PARAM[container]ListItem.AddonLifecycleType) + !String.IsEqual($PARAM[container]ListItem.AddonLifecycleType,$LOCALIZE[630])] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureResolution)] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureColour)] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.Size)] | !String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo01)) | !String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo02))] | [!String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback)) + ![!String.IsEmpty($PARAM[container]ListItem.DBType) | !String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel) | !String.IsEmpty($PARAM[container]ListItem.ChannelName) | !String.IsEmpty($PARAM[container]ListItem.AddonType) | !String.IsEmpty($PARAM[container]ListItem.AddonVersion) | [!String.IsEmpty($PARAM[container]ListItem.AddonLifecycleType) + !String.IsEqual($PARAM[container]ListItem.AddonLifecycleType,$LOCALIZE[630])] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureResolution)] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.PictureColour)] | [!String.IsEmpty($PARAM[container]ListItem.PicturePath) + !String.IsEmpty($PARAM[container]ListItem.Size)] | !String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo01)) | !String.IsEmpty($PARAM[container]ListItem.Property(CustomInfo02))]]]</param>
+                    <param name="is_version">[$PARAM[container]$PARAM[listitem].HasVideoVersions]</param>
+                    <param name="is_collection">[$PARAM[container]$PARAM[listitem].IsCollection | !String.IsEmpty($PARAM[container]$PARAM[listitem].Set)]</param>
+                    <param name="is_web">[[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)] + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_movie">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_episode">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_video">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_season">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_tv">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                    <param name="is_pvr">[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)] + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)</param>
+                    <param name="is_3D">[$PARAM[container]$PARAM[listitem].IsStereoscopic + !String.IsEqual($PARAM[container]$PARAM[listitem].StereoscopicMode,mono)] + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)</param>
+                    <param name="listitem_videoresolution">$PARAM[container]$PARAM[listitem].VideoResolution</param>
+                    <param name="listitem_dbtype">$PARAM[container]$PARAM[listitem].DBType</param>
+                    <param name="listitem_hdrtype">$PARAM[container]$PARAM[listitem].HdrType</param>
+                    <param name="listitem_audiochannels">$PARAM[container]$PARAM[listitem].AudioChannels</param>
+                    <param name="listitem_audiocodec">$PARAM[container]$PARAM[listitem].AudioCodec</param>
+                    <param name="visible">[[!String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].AddonType) | !String.IsEmpty($PARAM[container]$PARAM[listitem].AddonVersion) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonLifecycleType) + !String.IsEqual($PARAM[container]$PARAM[listitem].AddonLifecycleType,$LOCALIZE[630])] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureResolution)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureColour)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Size)]] | [!String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback)) + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].AddonType) | !String.IsEmpty($PARAM[container]$PARAM[listitem].AddonVersion) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].AddonLifecycleType) + !String.IsEqual($PARAM[container]$PARAM[listitem].AddonLifecycleType,$LOCALIZE[630])] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureResolution)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].PictureColour)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].PicturePath) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Size)]]] | $PARAM[override]]</param>
                 </include>
 
                 <!-- Star Rating -->
                 <include content="Info_Line_StarRating" condition="$PARAM[starrating]">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="rating">$PARAM[container]ListItem.Rating</param>
-                    <param name="visible">!String.IsEmpty($PARAM[container]ListItem.Rating) + String.IsEmpty($PARAM[container]ListItem.UserRating)</param>
+                    <param name="rating">$PARAM[container]$PARAM[listitem].Rating</param>
+                    <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].Rating) + String.IsEmpty($PARAM[container]$PARAM[listitem].UserRating)</param>
                 </include>
 
                 <include content="Info_Line_StarRating" condition="$PARAM[starrating]">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="rating">$PARAM[container]ListItem.UserRating</param>
-                    <param name="visible">!String.IsEmpty($PARAM[container]ListItem.UserRating)</param>
+                    <param name="rating">$PARAM[container]$PARAM[listitem].UserRating</param>
+                    <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].UserRating)</param>
                 </include>
 
                 <include content="Info_Line_StarRating" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + $PARAM[starrating]">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    <param name="rating">Window(Home).Property(TMDbHelper.ListItem.Rating)</param>
-                    <param name="visible">String.IsEmpty($PARAM[container]ListItem.Rating) + String.IsEmpty($PARAM[container]ListItem.UserRating) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Rating)) + !String.IsEmpty($PARAM[container]ListItem.ChannelName) + [String.IsEmpty($PARAM[container]ListItem.DBType) + String.IsEmpty($PARAM[container]ListItem.ChannelNumberLabel)]</param>
+                    <param name="rating">Window(Home).Property(TMDbHelper.$PARAM[service].Rating)</param>
+                    <param name="visible">String.IsEmpty($PARAM[container]$PARAM[listitem].Rating) + String.IsEmpty($PARAM[container]$PARAM[listitem].UserRating) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].Rating)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]] | $PARAM[override_tvshow]]</param>
                 </include>
 
                 <!-- Tags -->
                 <include content="Info_Line_Tags" condition="!Skin.HasSetting(Info.EnablePillboxStyle)">
                     <param name="container">$PARAM[container]</param>
-                    <param name="tag_textcolor">$PARAM[colordiffuse]_70</param>
+                    <param name="textcolor">$PARAM[colordiffuse]_70</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
+                    <param name="override">$PARAM[override]</param>
+                    <param name="override_movie">$PARAM[override_movie]</param>
+                    <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                    <param name="player">$PARAM[player]</param>
                 </include>
-                <include content="Info_Line_Tags_Pills" condition="Skin.HasSetting(Info.EnablePillboxStyle) + ![Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]">
+                <include content="Info_Line_Tags_Pills" condition="Skin.HasSetting(Info.EnablePillboxStyle)">
                     <param name="container">$PARAM[container]</param>
-                    <param name="fg">main_fg</param>
+                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="shadowcolor">main_bg_12</param>
-                </include>
-                <include content="Info_Line_Tags_Pills" condition="Skin.HasSetting(Info.EnablePillboxStyle) + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)]">
-                    <param name="container">$PARAM[container]</param>
-                    <param name="fg">panel_fg</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
+                    <param name="override">$PARAM[override]</param>
+                    <param name="override_movie">$PARAM[override_movie]</param>
+                    <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                    <param name="player">$PARAM[player]</param>
                 </include>
             </control>
         </definition>
@@ -4563,6 +4612,7 @@
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="container">$PARAM[container]</param>
                 <param name="listitem">$PARAM[listitem]</param>
+                <param name="service">$PARAM[service]</param>
                 <param name="plotwidth">$PARAM[plotwidth]</param>
                 <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
                 <param name="details">$PARAM[details]</param>
@@ -4872,16 +4922,18 @@
 
     <include name="Info_Panel_Main_Plot">
         <param name="listitem">ListItem</param>
+        <param name="service">ListItem</param>
         <param name="include_tmdbhelper">$EXP[Exp_TMDbHelper_IsData]</param>
         <definition>
             <!-- Movie -->
             <control type="group">
                 <visible>$PARAM[visible]</visible>
-                <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]ListItem.ChannelName)]] + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | $PARAM[override]</visible>
+                <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]] + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | $PARAM[override]</visible>
                 <include content="Info_Panel_Plotline">
                     <param name="dbtype">Movie</param>
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
@@ -4899,6 +4951,7 @@
                     <param name="dbtype">TVShow</param>
                     <param name="container">$PARAM[container]</param>
                     <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
@@ -5138,7 +5191,7 @@
                         <param name="container">$PARAM[container]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="label">$PARAM[label]</param>
-                        <param name="override">$PARAM[override]</param>
+                        <param name="override_label">$PARAM[override_label]</param>
                         <param name="colordiffuse">$PARAM[colordiffuse]</param>
                         <param name="width">$PARAM[plotwidth]</param>
                         <param name="titlelargelogo">$PARAM[titlelargelogo]</param>
@@ -5174,13 +5227,19 @@
                             <param name="grouplistid">$PARAM[grouplistid]</param>
                             <param name="visible">!$EXP[Exp_InfoDialogs_ResumeMedia]</param>
                         </include>
-                        <control type="group">
-                            <include content="OSD_Info_Line" condition="!Skin.HasSetting(Info.DisableDetailsLine) + Player.HasVideo">
-                                <param name="osd_infoline_visible">$EXP[Exp_InfoDialogs_ResumeMedia]</param>
-                                <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                                <param name="include_fakeinfo">true</param>
-                            </include>
-                        </control>
+                        <include content="Info_Line" condition="!Skin.HasSetting(Info.DisableDetailsLine) + Player.HasVideo">
+                            <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                            <param name="container" />
+                            <param name="listitem">VideoPlayer</param>
+                            <param name="service">Player</param>
+                            <param name="override">true</param>
+                            <param name="override_movie">VideoPlayer.Content(movies)</param>
+                            <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
+                            <param name="player">true</param>
+                            <param name="starrating">$PARAM[starrating]</param>
+                            <param name="grouplistid">$PARAM[grouplistid]</param>
+                            <param name="visible">$EXP[Exp_InfoDialogs_ResumeMedia]</param>
+                        </include>
                     </control>
 
                     <!-- Textbox -->

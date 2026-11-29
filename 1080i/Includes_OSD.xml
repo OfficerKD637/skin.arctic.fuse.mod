@@ -37,7 +37,7 @@
             </include>
         </control>
     </include>
-    
+
     <include name="OSD_UpNext_Progress">
         <control type="group">
             <height>view_landscape_item_h</height>
@@ -52,7 +52,7 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_UpNext_Labels">
         <control type="group">
             <top>view_landscape_item_h</top>
@@ -87,7 +87,7 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_UpNext">
         <param name="is_addon">true</param>
         <param name="icon">$VAR[Image_UpNext]</param>
@@ -272,7 +272,7 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_Stream_Selector_Layout">
         <param name="selected">false</param>
         <param name="color_fg">dialog_fg_90</param>
@@ -280,7 +280,7 @@
         <definition>
             <control type="group">
                 <left>20</left>
-                <right>20</right>            
+                <right>20</right>
                 <include content="Object_Control" condition="$PARAM[selected]">
                     <param name="control">image</param>
                     <include>Texture_Menu_Highlight_H</include>
@@ -341,7 +341,7 @@
             </control>
         </definition>
     </include>
-    
+
     <include name="OSD_Dialog_Background_Blur">
         <include content="Dialog_Background_Blur">
             <param name="transparency">true</param>
@@ -364,7 +364,7 @@
             </include>
         </definition>
     </include>
-    
+
     <include name="OSD_Stream_Selector_BackgroundResizer">
         <definition>
             <control type="group">
@@ -411,7 +411,7 @@
             </control>
         </definition>
     </include>
-    
+
     <include name="OSD_VideoBackground_Dialog">
         <control type="group">
             <control type="image">
@@ -437,22 +437,37 @@
         </control>
     </include>
 
-    <include name="OSD_BackgroundFade_Seekbar">
+    <include name="OSD_BackgroundFade_Bottom">
         <control type="image">
             <bottom>0</bottom>
-            <height>256</height>
-            <texture colordiffuse="main_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+            <height>$PARAM[height]</height>
+            <texture colordiffuse="shadow_full">common/white.png</texture>
+        </control>
+        <control type="image">
+            <bottom>$PARAM[height]</bottom>
+            <top>0</top>
+            <texture colordiffuse="shadow_full" border="4,0,4,0">common/gradient-v.png</texture>
+        </control>
+    </include>
+
+    <include name="OSD_BackgroundFade_Seekbar">
+        <control type="group">
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
+            <top>50%</top>
+            <bottom>0</bottom>
+            <include content="OSD_BackgroundFade_Bottom">
+                <param name="height">0</param>
+            </include>
         </control>
 
-        <control type="image">
-            <bottom>0</bottom>
-            <height>768</height>
-            <texture colordiffuse="main_bg_70" border="4,0,4,0">common/gradient-v.png</texture>
+        <control type="group">
             <include>Animation_OSD_Fullscreen_Change</include>
             <visible>Window.IsActive(DialogSeekBar.xml) | Window.IsVisible(1152)</visible>
-            <visible>Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143) | Window.IsActive(1144) | Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsActive(1149) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml)</visible>
+            <visible>Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(1143)| Window.IsActive(1145) | Window.IsActive(1146) | Window.IsActive(1147) | Window.IsActive(1148) | Window.IsVisible(videobookmarks) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels) | Window.IsVisible(1152) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml)</visible>
+            <include content="OSD_BackgroundFade_Bottom">
+                <param name="height">0</param>
+            </include>
         </control>
     </include>
 
@@ -514,7 +529,7 @@
 
                     </control>
                 </control>
-                
+
                 <include content="Dialog_Scrollbar">
                     <param name="id">$PARAM[scrollbarid]</param>
                     <top>120</top>
@@ -522,7 +537,7 @@
                     <onleft>$PARAM[id]</onleft>
                     <onright>$PARAM[buttonid]</onright>
                 </include>
-                
+
             </control>
         </definition>
     </include>
@@ -571,135 +586,14 @@
         </definition>
     </include>
 
-    <include name="OSD_Info_Line">
-        <param name="osd_infoline_visible">true</param>
-        <param name="colordiffuse">panel_fg</param>
-        <param name="include_fakeinfo">false</param>
+    <include name="OSD_Ratings_Counters">
         <definition>
-            <control type="grouplist">
-                <hitrect x="0" y="0" w="0" h="0" />
-                <height>80</height>
-                <orientation>horizontal</orientation>
-                <itemgap>10</itemgap>
-                <visible>$PARAM[osd_infoline_visible]</visible>
-                
-               <include content="Info_Line_VideoQuality">
-                    <param name="colordiffuse">$PARAM[colordiffuse]_90</param>
-                    <param name="listitem_videoresolution">VideoPlayer.VideoResolution</param>
-                    <param name="listitem_audiochannels">VideoPlayer.AudioChannels</param>
-                    <param name="listitem_audiocodec">VideoPlayer.AudioCodec</param>
-                    <param name="listitem_hdrtype">VideoPlayer.HdrType</param>
-                    <param name="visible">$PARAM[visible]</param>
-                </include>
-                    
-                <control type="grouplist">
-                    <hitrect x="0" y="0" w="0" h="0" />
-                    <orientation>horizontal</orientation>
-                    <height>80</height>
-                    <itemgap>10</itemgap>
-
-                    <!-- PVR Channel Name -->
-                    <include content="Info_Line_Item">
-                        <param name="label">$INFO[VideoPlayer.ChannelName]</param>
-                        <param name="visible">!String.IsEmpty(VideoPlayer.ChannelName)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>       
-
-                    <!-- Year / Premiered -->
-                    <include content="Info_Line_Items" condition="String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="items_02">true</param>
-                        <param name="label_01">$INFO[VideoPlayer.Premiered]</param>
-                        <param name="label_02">$INFO[VideoPlayer.Year]</param>
-                        <param name="visible_01">!String.IsEmpty(VideoPlayer.Premiered)</param>
-                        <param name="visible_02">!String.IsEmpty(VideoPlayer.Year)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-                    <include content="Info_Line_Items" condition="!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="items_06">true</param>
-                        <param name="label_01">$INFO[VideoPlayer.Premiered]</param>
-                        <param name="label_02">$INFO[VideoPlayer.Year]</param>
-                        <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.Player.Premiered)]</param>
-                        <param name="label_04">$INFO[Window(Home).Property(TMDbHelper.ListItem.Premiered)]</param>
-                        <param name="label_05">$INFO[Window(Home).Property(TMDbHelper.Player.Year)]</param>
-                        <param name="label_06">$INFO[Window(Home).Property(TMDbHelper.ListItem.Year)]</param>
-                        <param name="visible_01">!String.IsEmpty(VideoPlayer.Premiered)</param>
-                        <param name="visible_02">!String.IsEmpty(VideoPlayer.Year)</param>
-                        <param name="visible_03">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Premiered))</param>
-                        <param name="visible_04">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Premiered))</param>
-                        <param name="visible_05">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Year))</param>
-                        <param name="visible_06">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Year))</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-
-                    <!-- Duration -->
-                    <include content="Info_Line_Items" condition="$PARAM[include_fakeinfo]">
-                        <param name="items_03">true</param>
-                        <param name="label_01">$INFO[VideoPlayer.Duration(h),, $LOCALIZE[31074] ]$INFO[VideoPlayer.Duration(m),, $LOCALIZE[31073]]</param>
-                        <param name="label_02">$INFO[VideoPlayer.Duration(m),, $LOCALIZE[31073]]</param>
-                        <param name="label_03">$INFO[VideoPlayer.Duration(h),, $LOCALIZE[31074]]</param>
-                        
-                        <param name="visible_01">!String.IsEmpty(VideoPlayer.Duration) + !Integer.IsEqual(VideoPlayer.Duration(h),0) + !Integer.IsEqual(VideoPlayer.Duration(m),0)</param>
-                        <param name="visible_02">!String.IsEmpty(VideoPlayer.Duration) + !Integer.IsEqual(VideoPlayer.Duration(m),0)</param>
-                        <param name="visible_03">!String.IsEmpty(VideoPlayer.Duration) + !Integer.IsEqual(VideoPlayer.Duration(h),0)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-                    
-                     <!-- Episode Number -->
-                    <include content="Info_Line_Item" condition="Skin.HasSetting(Infoline.SETags)">
-                        <param name="label">$VAR[Label_OSD_Infoline_Plot_Episode_Number]</param>
-                        <param name="visible">!String.IsEmpty(VideoPlayer.Episode)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-
-                    <!-- MPAA -->
-                    <include content="Info_Line_Item" condition="String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="label">$INFO[VideoPlayer.MPAA]</param>
-                        <param name="visible">!String.IsEmpty(VideoPlayer.MPAA)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-                    <include content="Info_Line_Items" condition="!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="items_03">true</param>
-                        <param name="label_01">$INFO[VideoPlayer.MPAA]</param>
-                        <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.Player.MPAA)]</param>
-                        <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.ListItem.MPAA)]</param>
-                        <param name="visible_01">!String.IsEmpty(VideoPlayer.MPAA)</param>
-                        <param name="visible_02">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.MPAA))</param>
-                        <param name="visible_03">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.MPAA))</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-
-                    <!-- Genres -->
-                    <include content="Info_Line_Item" condition="String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="label">$INFO[Window(Home).Property(TMDbHelper.Player.Genre.1.Name)]</param>
-                        <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Genre.1.Name)) + ![Skin.String(PlotLine.Movie,Genre) + VideoPlayer.Content(movies)]</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-                    <include content="Info_Line_Items" condition="!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR))">
-                        <param name="items_02">true</param>
-                        <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.Player.Genre.1.Name)]</param>
-                        <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_genre)]</param>
-                        <param name="label_03">$INFO[Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)]</param>
-                        <param name="visible_01">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Genre.1.Name)) + ![Skin.String(PlotLine.Movie,Genre) + VideoPlayer.Content(movies)]</param>
-                        <param name="visible_02">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_genre)) + ![Skin.String(PlotLine.Movie,Genre) + VideoPlayer.Content(movies) + String.IsEmpty(VideoPlayer.Season) + String.IsEmpty(VideoPlayer.Episode)]</param>
-                        <param name="visible_03">Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Genre.1.Name)) + ![Skin.String(PlotLine.Movie,Genre) + VideoPlayer.Content(movies) + String.IsEmpty(VideoPlayer.Season) + String.IsEmpty(VideoPlayer.Episode)]</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-
-                    <!-- Ends -->
-                    <include content="Info_Line_Item" condition="Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
-                        <param name="label">$INFO[Player.FinishTime,$LOCALIZE[31184] ,]</param>
-                        <param name="visible">!String.IsEmpty(Player.FinishTime) + !VideoPlayer.Content(livetv)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include>
-
-                    <!-- Start Time - End Time (Live TV)-->
-                    <include content="Info_Line_Item" condition="Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
-                        <param name="label">$INFO[VideoPlayer.StartTime]$INFO[VideoPlayer.EndTime,  -  ,]</param>
-                        <param name="visible">VideoPlayer.Content(livetv)</param>
-                        <param name="textcolor">$PARAM[colordiffuse]_70</param>
-                    </include> 
-                </control>
-            </control>
+            <include content="Info_Line_Ratings_Counters">
+                <param name="ratings_id">731</param>
+                <param name="source_prefix">TMDbHelper.Player.</param>
+                <param name="infolabels">VideoPlayer</param>
+                <param name="player">true</param>
+            </include>
         </definition>
     </include>
 
@@ -714,10 +608,10 @@
                 <orientation>vertical</orientation>
 
                 <include content="Info_Title">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="container" />
                     <param name="listitem">VideoPlayer</param>
-                    <param name="override">true</param>
+                    <param name="override_label">true</param>
                     <param name="label">$VAR[Label_OSD_Title]</param>
                     <param name="mainlogo_visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.CropImage))</param>
                     <param name="mainlogo_texture">$INFO[Window(Home).Property(TMDbHelper.Player.CropImage)]</param>
@@ -725,9 +619,9 @@
                     <visible>![Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))]</visible>
                 </include>
                 <include content="Info_Title" condition="Skin.String(TMDbHelper.EnablePVR,Detailed)">
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="container">Container(3300).</param>
-                    <param name="override">true</param>
+                    <param name="override_label">true</param>
                     <param name="mainlogo_visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.CropImage))</param>
                     <param name="mainlogo_texture">$INFO[Window(Home).Property(TMDbHelper.PVR.Player.CropImage)]</param>
                     <param name="titlelargelogo">false</param>
@@ -740,7 +634,16 @@
 
                 <control type="group">
                     <height>50</height>
-                    <include condition="!Skin.HasSetting(Info.DisableDetailsLine)">OSD_Info_Line</include>
+                    <include content="Info_Line" condition="!Skin.HasSetting(Info.DisableDetailsLine)">
+                        <param name="colordiffuse">main_fg</param>
+                        <param name="container" />
+                        <param name="listitem">VideoPlayer</param>
+                        <param name="service">Player</param>
+                        <param name="override">true</param>
+                        <param name="override_movie">VideoPlayer.Content(movies)</param>
+                        <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
+                        <param name="player">true</param>
+                    </include>
                 </control>
 
                 <control type="label">
@@ -780,7 +683,7 @@
                     <param name="plotautoheight">false</param>
                     <param name="plotheight">info_plot_h</param>
                     <param name="visible">!String.IsEmpty(VideoPlayer.Plot)</param>
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
                     <param name="include_main">!VideoPlayer.Content(episodes)</param>
@@ -793,7 +696,7 @@
                     <param name="plotautoheight">false</param>
                     <param name="plotheight">info_plot_h</param>
                     <param name="visible">!String.IsEmpty(VideoPlayer.Plot) | !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Plot))</param>
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
                     <param name="include_main">!VideoPlayer.Content(episodes) | ![!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode)]</param>
@@ -807,18 +710,20 @@
                     <param name="plotautoheight">false</param>
                     <param name="plotheight">info_plot_h</param>
                     <param name="visible">!String.IsEmpty(VideoPlayer.Plot) | !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Plot))</param>
-                    <param name="colordiffuse">panel_fg</param>
+                    <param name="colordiffuse">main_fg</param>
                     <param name="service">ListItem</param>
                     <param name="override_pvr">!String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))</param>
                 </include>
 
                 <include content="Info_Ratings" condition="!Skin.HasSetting(Info.DisableAllRatings) + ![Skin.HasSetting(InfoLine.EnableEndsAtTime) + !$PARAM[plot_visible]]">
                     <param name="container" />
+                    <param name="ratings_id">731</param>
                     <param name="override_movie">VideoPlayer.Content(movies)</param>
-                    <param name="override_tvshow">VideoPlayer.Content(episodes) | [Skin.String(TMDbHelper.EnablePVR,Detailed) + $EXP[Exp_TMDbHelper_IsData] + !VideoPlayer.Content(movies) + !VideoPlayer.Content(episodes) + [!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))]]</param>
+                    <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
-                    <param name="is_special">false</param>
+                    <param name="source_prefix">TMDbHelper.Player.</param>
+                    <param name="player">true</param>
                     <param name="status">Window(Home).Property(TMDbHelper.Player.Status)</param>
                     <top>2</top>
                     <left>0</left>
@@ -829,7 +734,7 @@
                 </control>
 
             </control>
-        </definition>    
+        </definition>
     </include>
 
     <include name="OSD_Progress_Labels">
@@ -1404,7 +1309,7 @@
             </control>
         </definition>
     </include>
-    
+
     <include name="OSD_Poster_Info">
         <definition>
             <control type="group">
@@ -1430,7 +1335,7 @@
         <definition>
             <control type="group">
                 <control type="group">
-                    <control type="group"> 
+                    <control type="group">
                         <bottom>280</bottom>
                         <animation effect="slide" start="0" end="0,160" condition="Skin.HasSetting(OSD.InfoOverlay.DisablePlotRatingsOnInfo)" reversible="false">Conditional</animation>
                         <animation effect="fade" time="200" start="100" end="0" condition="Window.IsVisible(1143)" reversible="false">Conditional</animation>
@@ -1466,12 +1371,12 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_HideControls">
         <animation effect="fade" time="200" start="100" end="0" condition="$EXP[Exp_OSD_HideControls]" reversible="false">Conditional</animation>
         <animation effect="fade" time="200" delay="200" end="100" start="0" condition="!$EXP[Exp_OSD_HideControls]" reversible="false">Conditional</animation>
     </include>
-    
+
     <include name="OSD_TitleDetails">
         <control type="grouplist">
             <orientation>vertical</orientation>
@@ -1510,7 +1415,7 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_Info_Dimensions">
         <height>400</height>
         <bottom>view_pad</bottom>
@@ -1648,7 +1553,7 @@
             </control>
         </control>
     </include>
-    
+
     <include name="OSD_CustomDialog_FakeButton">
         <control type="button" id="600$PARAM[id]">
             <width>80</width>
