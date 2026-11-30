@@ -138,9 +138,6 @@
 
     <expression name="Exp_HomeHub_Spotlight_IsVisible">!$EXP[Exp_Hubs_Spotlight_IsDisabled] + !Skin.HasSetting(Hub.Home.DisableSpotlight) + [Window.IsVisible(Home) + String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow)) + ![String.IsEmpty(Container(300).ListItem.Property(spotlight_path)) + String.IsEmpty(Container(303).ListItem.Property(spotlight_path)) + String.IsEmpty(Container(370).ListItem.Property(spotlight_path)) + [String.IsEmpty(Skin.String(Hub.Home.Spotlight.Path)) | String.IsEqual(Skin.String(Hub.Home.Spotlight.Path),noop)] + String.IsEmpty(Skin.String(Hub.Home.Spotlight.Fallback))]]</expression>
 
-    <expression name="Exp_HomeHub_IsPrevious">[Window.Previous(Home) + String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow))]</expression>
-    <expression name="Exp_HomeHub_IsNext">[Window.Next(Home) + String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow))]</expression>
-
     <expression name="Exp_HomeMenu_IsTopBar">[Skin.String(Home.SideMenuCollapse,Topbar)]</expression>
 
     <expression name="Exp_Navigation_OnWrap">[$EXP[Exp_HomeMenu_IsTopBar] | $EXP[Exp_Navigation_OnMenu] | !$EXP[Exp_HomeMenu_IsExpanded] | Skin.HasSetting(SideMenu.FocusWidgetsFirst) | $EXP[Exp_InfoDialogs]]</expression>
@@ -218,9 +215,6 @@
 
     <expression name="Exp_View_ListMode_Standard">[[Control.IsVisible(517) + Skin.HasSetting(Disable.ListBigPosterDetailedView)] | Control.IsVisible(519) | Control.IsVisible(520) | Window.IsVisible(MyPlaylist.xml)]</expression>
 
-    <!-- Discover -->
-    <expression name="Exp_View_55">[Container.Content(files) + [String.IsEqual(Container.ListItem.Property(param.info),user_discover) | String.IsEqual(Container.Property(param.info),user_discover)]]</expression>
-
     <!-- Scrollbar -->
     <expression name="Exp_View_CombinedMode">[$EXP[Exp_View_Combined_WallMode] | Control.IsVisible(502) | Control.IsVisible(512) | Control.IsVisible(522) | Control.IsVisible(532) | Control.IsVisible(542) | Control.IsVisible(552) | Control.IsVisible(572) | Control.IsVisible(582)]</expression>
     <expression name="Exp_FurnitureFooter_Left_IsVisible">[!$EXP[Exp_View_CombinedMode] | $EXP[Exp_View_ScrollFilter_HasFocus]]</expression>
@@ -249,11 +243,9 @@
 
     <expression name="Exp_BackgroundArtwork_IsHidden">[$EXP[Exp_FlixArt_IsOff] | [!$EXP[Exp_Background_InfoVisible] + [Window.IsVisible(favouritesbrowser) | Window.IsVisible(weather) | !String.IsEmpty(Window.Property(Background.HideArtwork))]] | [$EXP[Exp_Background_InfoVisible] + [[!Skin.String(InfoDialog.NavigationStyle,Wall) + !String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork)) + Skin.String(InfoDialog.Layout,Blur)] | [Skin.String(InfoDialog.NavigationStyle,Wall) + [!String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork)) | ![Skin.String(InfoDialogWall.Layout,Flip) | Skin.String(InfoDialogWall.Layout,Flix) | Skin.String(InfoDialogWall.Layout,DisableArt)]]]]] | [$EXP[Exp_Background_InfoVisible] + !Skin.String(InfoDialog.NavigationStyle,Wall) + String.IsEqual(Window(movieinformation).Property(DetailsView),Artwork) + String.IsEqual(System.CurrentControlID,7003)]]</expression>
 
-    <expression name="Exp_BackgroundArtwork_IsOverlay">[$EXP[Exp_BackgroundArtwork_IsHidden] | [!$EXP[Exp_InfoDialogs] + !String.IsEmpty(Window(Home).Property(Background.ShowOverlay))] | [$EXP[Exp_InfoDialogs] + [[!Skin.String(InfoDialog.NavigationStyle,Wall) + Skin.String(InfoDialog.Layout,Blur) + String.IsEqual(ListItem.Property(tmdb_type),person)] | [Skin.String(InfoDialog.NavigationStyle,Wall) + ![[Skin.String(InfoDialogWall.Layout,Flix) | Skin.String(InfoDialogWall.Layout,DisableArt)] + !String.IsEqual(ListItem.Property(tmdb_type),person)]]]] | [$EXP[Exp_InfoDialogs] + !Skin.String(InfoDialog.NavigationStyle,Wall) + Skin.String(InfoDialog.Layout,Poster) + String.IsEmpty(Window(movieinformation).Property(DetailsView)) + ![Control.HasFocus(513) | Control.HasFocus(514) | Control.HasFocus(515) | Control.HasFocus(516) | Control.HasFocus(555) | Control.HasFocus(556) | Control.HasFocus(557) | Control.HasFocus(558)]] | $EXP[Exp_PlainBackgroundWindows]]</expression>
+    <expression name="Exp_BackgroundArtwork_IsOverlay">[$EXP[Exp_BackgroundArtwork_IsHidden] | [!$EXP[Exp_InfoDialogs] + !String.IsEmpty(Window(Home).Property(Background.ShowOverlay))] | [$EXP[Exp_InfoDialogs] + [[!Skin.String(InfoDialog.NavigationStyle,Wall) + Skin.String(InfoDialog.Layout,Blur) + String.IsEqual(ListItem.Property(tmdb_type),person)] | [Skin.String(InfoDialog.NavigationStyle,Wall) + ![[Skin.String(InfoDialogWall.Layout,Flix) | Skin.String(InfoDialogWall.Layout,DisableArt)] + !String.IsEqual(ListItem.Property(tmdb_type),person)]]]] | [$EXP[Exp_InfoDialogs] + !Skin.String(InfoDialog.NavigationStyle,Wall) + Skin.String(InfoDialog.Layout,Poster) + String.IsEmpty(Window(movieinformation).Property(DetailsView)) + !$EXP[Exp_InfoDialogs_Standard_CombinedHasFocus]] | $EXP[Exp_PlainBackgroundWindows]]</expression>
 
     <expression name="Exp_BackgroundArtwork_IsSimple">[$EXP[Exp_PlainBackgroundWindows] | [Window.IsMedia + [[Window.IsVisible(DialogBusy.xml) + Integer.IsEqual(Container.NumItems,0)] | [Container.Content() + !$EXP[Exp_PVRWindows]]]]]</expression>
-
-    <expression name="Exp_MediaFilter_IsActive">[!String.IsEmpty(Window.Property(MediaFilterBase))]</expression>
 
     <expression name="Exp_FilterItems_Keyboard">[Window.IsVisible(DialogKeyboard.xml) + Skin.HasSetting(Keyboard.FullSized)]</expression>
 
@@ -268,13 +260,11 @@
 
     <expression name="Exp_InfoDialogs">[Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml)]</expression>
 
+    <expression name="Exp_InfoDialogs_Standard_CombinedHasFocus">[Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556) | Control.HasFocus(557) | Control.HasFocus(558) | Control.HasFocus(514) | Control.HasFocus(515) | Control.HasFocus(516)]</expression>
+
     <expression name="Exp_AllowExpandedContextMenu">[!$EXP[Exp_InfoDialogs] + !Window.IsVisible(1160)]</expression>
 
     <expression name="Exp_SettingsDialogs">[Window.IsVisible(settings) | Window.IsVisible(filemanager) | Window.IsVisible(addonbrowser) | Window.IsVisible(SettingsCategory.xml) | Window.IsVisible(SkinSettings.xml) | Window.IsVisible(1115) | Window.IsVisible(SettingsProfile.xml) | Window.IsVisible(SettingsSystemInfo.xml) | Window.IsVisible(EventLog.xml) | Window.IsVisible(1180)]</expression>
-
-    <expression name="Exp_SettingsDialogs_Next">[Window.Next(settings) | Window.Next(filemanager) | Window.Next(addonbrowser) | Window.Next(SettingsCategory.xml) | Window.Next(SkinSettings.xml) | Window.Next(1115) | Window.Next(SettingsProfile.xml) | Window.Next(SettingsSystemInfo.xml) | Window.Next(EventLog.xml) | Window.Next(1197)]</expression>
-
-    <expression name="Exp_SettingsDialogs_Prev">[Window.Previous(settings) | Window.Previous(filemanager) | Window.Previous(addonbrowser) | Window.Previous(SettingsCategory.xml) | Window.Previous(SkinSettings.xml) | Window.Previous(1115) | Window.Previous(SettingsProfile.xml) | Window.Previous(SettingsSystemInfo.xml) | Window.Previous(EventLog.xml) | Window.Previous(1197)]</expression>
 
     <expression name="Exp_InfoPanelWindows">[Window.IsVisible(Home) | Window.IsVisible(favouritesbrowser) | Window.IsVisible(Programs) | Window.IsVisible(Pictures) | Window.IsVisible(Videos) | Window.IsVisible(Music) | Window.IsVisible(VideoPlaylist) | Window.IsVisible(MusicPlaylist) | Window.IsVisible(Games) | Window.IsVisible(1101) | Window.IsVisible(1102) | Window.IsVisible(1103) | Window.IsVisible(1104) | Window.IsVisible(1105) | Window.IsVisible(1106) | Window.IsVisible(1107) | Window.IsVisible(1108) | Window.IsVisible(1109) | Window.IsVisible(1110) | Window.IsVisible(1112) | Window.IsVisible(1114) | Window.IsVisible(1125) | Window.IsVisible(1126) | Window.IsVisible(1127) | Window.IsVisible(1130) | Window.IsVisible(1131) | Window.IsVisible(1132) | Window.IsVisible(1133) | Window.IsVisible(1181) | Window.IsVisible(1182) | Window.IsVisible(1185) | [[Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRChannels.xml)]] | Window.IsVisible(MyPVRRecordings.xml) | Window.IsVisible(MyPVRTimers.xml) | Window.IsVisible(MyPVRSearch.xml)]</expression>
 
@@ -291,10 +281,6 @@
     <expression name="Exp_InfoPanelWindows_Prev_01">[False]</expression>
     <expression name="Exp_InfoPanelWindows_Prev_02">[Window.Previous(favouritesbrowser) | Window.Previous(Programs) | Window.Previous(Pictures) | Window.Previous(Videos) | Window.Previous(Music) | Window.Previous(VideoPlaylist) | Window.Previous(MusicPlaylist) | Window.Previous(Games) | Window.Previous(Home) | Window.Previous(1101) | Window.Previous(1102) | Window.Previous(1103) | Window.Previous(1104) | Window.Previous(1106) | Window.Previous(1107) | Window.Previous(1108) | Window.Previous(1109) | Window.Previous(1110) | Window.Previous(1112) | Window.Previous(1114) | Window.Previous(1125) | Window.Previous(1126) | Window.Previous(1127) | Window.Previous(1185) | Window.Previous(1105) | [[Window.Previous(MyPVRGuide.xml) | Window.Previous(MyPVRChannels.xml)]] | Window.Previous(MyPVRRecordings.xml) | Window.Previous(MyPVRTimers.xml) | Window.Previous(MyPVRSearch.xml)]</expression>
     <expression name="Exp_InfoPanelWindows_Prev_03">[Window.Previous(1181) | Window.Previous(1182) | Window.Previous(1130) | Window.Previous(1131) | Window.Previous(1132) | Window.Previous(1133)]</expression>
-
-    <expression name="Exp_FullPanelWindows_Next">[Window.Next(1105) | Window.Next(1185) | [[[$EXP[Exp_HomeHub_IsNext] + Skin.HasSetting(Hub.Home.DisableSubmenu)] | Window.Next(1115)] + $EXP[Exp_HomeMenu_IsExpanded]]]</expression>
-    <expression name="Exp_FullPanelWindows_Prev">[Window.Previous(1105) | Window.Previous(1185) | [[[$EXP[Exp_HomeHub_IsPrevious] + Skin.HasSetting(Hub.Home.DisableSubmenu)] | Window.Previous(1115)] + $EXP[Exp_HomeMenu_IsExpanded]]]</expression>
-    <expression name="Exp_FullPanelWindows">[Window.IsVisible(1105) | Window.IsVisible(1185) | [[[$EXP[Exp_HomeHub_IsVisible]] | Window.IsVisible(1115)] + $EXP[Exp_HomeMenu_IsExpanded]]]</expression>
 
     <!-- =============== -->
     <!-- ListItem Status -->
@@ -319,8 +305,6 @@
 
     <expression name="Exp_HasWatchedProgress">[!Skin.HasSetting(Indicator.DisableProgress) + [[ListItem.IsResumable + !Integer.IsEqual(ListItem.PercentPlayed,0) + !Integer.IsEqual(ListItem.PercentPlayed,100)] | [!String.IsEmpty(ListItem.Property(WatchedProgress)) + !Integer.IsEqual(ListItem.Property(WatchedProgress),0) + !Integer.IsEqual(ListItem.Property(WatchedProgress),100)] | [!Integer.IsEqual(ListItem.Progress,0) + !Integer.IsEqual(ListItem.Progress,100)]]]</expression>
 
-    <expression name="Exp_IsPVRItem">[!String.IsEmpty(ListItem.ChannelNumberLabel) | String.IsEqual(ListItem.Path,pvr://channels/tv/)]</expression>
-
     <expression name="Exp_InfoDialogs_Cast_IsLocal">[Skin.HasSetting(Info.UseLocalCast)]</expression>
 
 
@@ -342,7 +326,6 @@
     <expression name="Exp_OSD_HideControls">[Window.IsActive(1140) | Window.IsActive(1141) | Window.IsActive(1142) | Window.IsActive(videobookmarks) | Window.IsActive(pvrosdguide) | Window.IsActive(pvrosdchannels) | Window.IsActive(script-upnext-stillwatching.xml) | Window.IsActive(script-upnext-upnext.xml)]</expression>
 
     <expression name="Exp_OSD_ActiveSlides">[[Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + !$EXP[Exp_InfoDialogs] + !Window.IsActive(1193)]</expression>
-    <expression name="Exp_OSD_VisibleSlides">[[Window.IsVisible(VideoFullScreen.xml) | Window.IsVisible(MusicVisualisation.xml)] + !$EXP[Exp_InfoDialogs] + !Window.IsVisible(1193)]</expression>
 
     <!-- ==== -->
     <!-- Misc -->
@@ -357,12 +340,6 @@
 
     <expression name="Exp_Furniture_PVR">[[Window.IsVisible(MyPVRGuide.xml) | Window.IsVisible(MyPVRChannels.xml)] + ![Skin.String(TMDbHelper.EnablePVR,Detailed) + $EXP[Exp_TMDbHelper_IsData]] + !Window.IsVisible(DialogPVRInfo.xml)]</expression>
 
-    <expression name="Exp_Christmas_Theme">[System.Date(12-01,01-07) + Skin.HasSetting(EnableHolidayTheme) + [[!Window.IsVisible(visualisation) + !VideoPlayer.IsFullscreen] | Window.IsActive(fullscreeninfo)]]</expression>
-
-    <expression name="Exp_Halloween_Theme">[System.Date(10-30,11-01) + Skin.HasSetting(EnableHolidayTheme) + [[!Window.IsVisible(visualisation) + !VideoPlayer.IsFullscreen] | Window.IsActive(fullscreeninfo)]]</expression>
-
-    <expression name="Exp_Context_Expanded">[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_title)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_plot))]</expression>
-
     <expression name="Exp_InfoDialogs_ResumeMedia">[[[String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] + String.IsEqual(Player.FileNameAndPath,ListItem.FileNameAndPath)] | [[String.IsEqual(Window(Home).Property(TMDbHelper.Player.tmdb_type),movie) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] | [$EXP[Exp_TMDbHelper_IsData] + Skin.String(TMDbHelper.EnablePVR,Detailed) + String.IsEqual(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_Type),movie) + String.IsEqual(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] | [String.IsEqual(Window(Home).Property(TMDbHelper.Player.tmdb_type),tv) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Season),Window(Home).Property(TMDbHelper.ListItem.Season)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Episode),Window(Home).Property(TMDbHelper.ListItem.Episode))]]]</expression>
 
     <expression name="Exp_Spotlight_ResumeMedia">[[[String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) | String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] + String.IsEqual(Player.FileNameAndPath,Container(301).ListItem.FileNameAndPath)] | [[String.IsEqual(Window(Home).Property(TMDbHelper.Player.tmdb_type),movie) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] | [$EXP[Exp_TMDbHelper_IsData] + Skin.String(TMDbHelper.EnablePVR,Detailed) + String.IsEqual(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_Type),movie) + String.IsEqual(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID))] | [String.IsEqual(Window(Home).Property(TMDbHelper.Player.tmdb_type),tv) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.TMDb_ID),Window(Home).Property(TMDbHelper.ListItem.TMDb_ID)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Season),Window(Home).Property(TMDbHelper.ListItem.Season)) + String.IsEqual(Window(Home).Property(TMDbHelper.Player.Episode),Window(Home).Property(TMDbHelper.ListItem.Episode))]]]</expression>
@@ -376,20 +353,17 @@
     <!-- ====== -->
     <!-- Wizard -->
     <!-- ====== -->
-    <variable name="Exp_Var_Layout_IsCategories">
-        <value condition="!Skin.HasSetting(Hub.Home.DisableSubmenu) + String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + Skin.String(Home.SideMenuCollapse,Library)">True</value>
-    </variable>
     <variable name="Exp_Var_Layout_IsBasic">
-        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + Skin.String(Home.SideMenuCollapse,Always)">True</value>
+        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + Skin.HasSetting(Hub.Home.EnableBasicWidgets) + Skin.String(Home.SideMenuCollapse,Always)">True</value>
     </variable>
     <variable name="Exp_Var_Layout_IsClassic">
-        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + Skin.String(Home.SideMenuCollapse,Library)">True</value>
+        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.EnableBasicWidgets) + Skin.String(Home.SideMenuCollapse,Library)">True</value>
     </variable>
     <variable name="Exp_Var_Layout_IsCombined">
-        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + !String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + $EXP[Exp_HomeMenu_IsTopBar]">True</value>
+        <value condition="Skin.HasSetting(Hub.Home.DisableSubmenu) + Skin.String(Hub.Home.WidgetMode,Combined) + !Skin.HasSetting(Hub.Home.EnableBasicWidgets) + $EXP[Exp_HomeMenu_IsTopBar]">True</value>
     </variable>
     <variable name="Exp_Var_Layout_IsCompound">
-        <value condition="!Skin.HasSetting(Hub.Home.DisableSubmenu) + String.IsEmpty(Skin.String(Hub.Home.WidgetMode)) + $EXP[Exp_HomeMenu_IsTopBar]">True</value>
+        <value condition="!Skin.HasSetting(Hub.Home.DisableSubmenu) + !Skin.HasSetting(Hub.Home.EnableBasicWidgets) + $EXP[Exp_HomeMenu_IsTopBar]">True</value>
     </variable>
 
     <!-- Startup -->

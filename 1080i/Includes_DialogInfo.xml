@@ -78,7 +78,7 @@
             </include>
             <left>0</left>
             <include>DialogInfo_Main_Group_Animation</include>
-            <visible>![Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556) | Control.HasFocus(557) | Control.HasFocus(558) | Control.HasFocus(514) | Control.HasFocus(515) | Control.HasFocus(516)]</visible>
+            <visible>!$EXP[Exp_InfoDialogs_Standard_CombinedHasFocus]</visible>
             <control type="group">
                 <left>-20</left>
                 <top>-6.5</top>
@@ -2100,13 +2100,6 @@
         <ondown condition="[String.IsEqual(Window.Property(DetailsView),Artwork) + !Integer.IsEqual(Container(5010).NumItems,0)]">SetFocus(5010,0,absolute)</ondown>
     </include>
 
-    <include name="DialogInfo_VideoVersions_Content">
-        <onback>8000</onback>
-        <onclick>Dialog.Close(movieinformation,true)</onclick>
-        <onclick>PlayMedia($ESCINFO[Container(8908).ListItem.FileNameAndPath])</onclick>
-        <content>$INFO[ListItem.DBID,videodb://movies/videoversions/0?mediaid=,]</content>
-    </include>
-
     <include name="DialogInfo_Button_GroupBuiltin">
         <visible>Control.IsVisible($PARAM[id])</visible>
         <animation effect="fade" start="100" end="43" condition="!Control.IsEnabled($PARAM[id])">Conditional</animation>
@@ -2513,6 +2506,41 @@
         </definition>
     </include>
 
+    <include name="Action_DialogInfo_Button_Modular">
+        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,YouTube)">SetProperty(DetailsView,Trailer)</onfocus>
+        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,Wikipedia)">SetProperty(DetailsView,Cast)</onfocus>
+        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
+        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
+        <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
+        <onfocus>ClearProperty(ReviewsActive)</onfocus>
+        <include>DialogInfo_ButtonGroup_OnDown</include>
+    </include>
+
+    <include name="Action_DialogInfo_Button_Modular_Wall">
+        <onclick condition="!String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[207])">SetFocus(400$PARAM[id])</onclick>
+    </include>
+
+    <include name="DialogInfo_Button_Modular">
+        <include content="DialogInfo_Button_Expansion">
+            <param name="id">400$PARAM[id]</param>
+            <param name="groupid">410$PARAM[id]</param>
+            <param name="sliceid">420$PARAM[id]</param>
+            <param name="label">$INFO[Container(4900).ListItemAbsolute($PARAM[pos]).Label]</param>
+            <param name="icon">$INFO[Container(4900).ListItemAbsolute($PARAM[pos]).Icon]</param>
+            <param name="visible">!String.IsEmpty(Container(4900).ListItemAbsolute($PARAM[pos]).Label)</param>
+            <onclick>SetFocus(4900,$PARAM[pos],absolute)</onclick>
+            <onclick>Action(select)</onclick>
+            <include content="Action_DialogInfo_Button_Modular" condition="!Skin.String(InfoDialog.NavigationStyle,Wall)">
+                <param name="id">$PARAM[id]</param>
+                <param name="pos">$PARAM[pos]</param>
+            </include>
+            <include content="Action_DialogInfo_Button_Modular_Wall" condition="Skin.String(InfoDialog.NavigationStyle,Wall)">
+                <param name="id">$PARAM[id]</param>
+                <param name="pos">$PARAM[pos]</param>
+            </include>
+        </include>
+    </include>
+
     <!-- Additional Video Info Details not included in info line such as Director and Genres -->
     <include name="DialogInfo_VideoDetails">
             <control type="group">
@@ -2549,83 +2577,27 @@
                     </include>
 
                     <!-- Button 0 -->
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="id">4002</param>
-                        <param name="groupid">4102</param>
-                        <param name="sliceid">4202</param>
-                        <param name="label">$INFO[Container(4900).ListItemAbsolute(0).Label]</param>
-                        <param name="icon">$INFO[Container(4900).ListItemAbsolute(0).Icon]</param>
-                        <param name="visible">!String.IsEmpty(Container(4900).ListItemAbsolute(0).Label)</param>
-                        <onclick>SetFocus(4900,0,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(0).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(0).Label,YouTube)">SetProperty(DetailsView,Trailer)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(0).Label,Wikipedia)">SetProperty(DetailsView,Cast)</onfocus>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(0).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(0).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
-                        <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute(0).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(0).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute(0).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
-
-                        <include>DialogInfo_ButtonGroup_OnDown</include>
+                    <include content="DialogInfo_Button_Modular">
+                        <param name="id">2</param>
+                        <param name="pos">0</param>
                     </include>
 
                     <!-- Button 1 -->
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="id">4003</param>
-                        <param name="groupid">4103</param>
-                        <param name="sliceid">4203</param>
-                        <param name="label">$INFO[Container(4900).ListItemAbsolute(1).Label]</param>
-                        <param name="icon">$INFO[Container(4900).ListItemAbsolute(1).Icon]</param>
-                        <param name="visible">!String.IsEmpty(Container(4900).ListItemAbsolute(1).Label)</param>
-                        <onclick>SetFocus(4900,1,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(1).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(1).Label,YouTube)">SetProperty(DetailsView,Trailer)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(1).Label,Wikipedia)">SetProperty(DetailsView,Cast)</onfocus>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(1).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(1).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
-                        <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute(1).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(1).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute(1).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
-
-                        <include>DialogInfo_ButtonGroup_OnDown</include>
+                    <include content="DialogInfo_Button_Modular">
+                        <param name="id">3</param>
+                        <param name="pos">1</param>
                     </include>
 
                     <!-- Button 2 -->
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="id">4004</param>
-                        <param name="groupid">4104</param>
-                        <param name="sliceid">4204</param>
-                        <param name="label">$INFO[Container(4900).ListItemAbsolute(2).Label]</param>
-                        <param name="icon">$INFO[Container(4900).ListItemAbsolute(2).Icon]</param>
-                        <param name="visible">!String.IsEmpty(Container(4900).ListItemAbsolute(2).Label)</param>
-                        <onclick>SetFocus(4900,2,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(2).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(2).Label,YouTube)">SetProperty(DetailsView,Trailer)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(2).Label,Wikipedia)">SetProperty(DetailsView,Cast)</onfocus>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(2).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(2).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
-                        <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute(2).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(2).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute(2).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
-
-                        <include>DialogInfo_ButtonGroup_OnDown</include>
+                    <include content="DialogInfo_Button_Modular">
+                        <param name="id">4</param>
+                        <param name="pos">2</param>
                     </include>
 
                     <!-- Button 3 -->
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="id">4005</param>
-                        <param name="groupid">4105</param>
-                        <param name="sliceid">4205</param>
-                        <param name="label">$INFO[Container(4900).ListItemAbsolute(3).Label]</param>
-                        <param name="icon">$INFO[Container(4900).ListItemAbsolute(3).Icon]</param>
-                        <param name="visible">!String.IsEmpty(Container(4900).ListItemAbsolute(3).Label)</param>
-                        <onclick>SetFocus(4900,3,absolute)</onclick>
-                        <onclick>Action(select)</onclick>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(3).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(3).Label,YouTube)">SetProperty(DetailsView,Trailer)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(3).Label,Wikipedia)">SetProperty(DetailsView,Cast)</onfocus>
-                        <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute(3).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
-                        <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute(3).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
-                        <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute(3).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute(3).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute(3).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
-
-                        <include>DialogInfo_ButtonGroup_OnDown</include>
+                    <include content="DialogInfo_Button_Modular">
+                        <param name="id">5</param>
+                        <param name="pos">3</param>
                     </include>
 
                     <!-- Options -->
@@ -4061,13 +4033,6 @@
         </include>
 
         <include>Defs_Background_Loader</include>
-    </include>
-
-    <include name="DialogInfo_Recommendations_BackgroundFake">
-        <control type="image">
-            <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
-        </control>
-        <include>Background</include>
     </include>
 
     <include name="DialogInfo_Recommendations_Furniture">
