@@ -3,7 +3,22 @@
     <value name="widget_group_id">$MATH[5100 + {item_x} + 1]</value>    
     <value name="widget_label">{item_label}</value>
     <value name="widget_sortby">{item_widget_sortby}</value>
-    <value name="widget_limit">{item_widget_limit}</value>
+    <rules name="widget_limit">
+        <rule>
+            <condition>Integer.IsGreater({item_widget_limit},19)</condition>
+            <condition>{item_widget_style}==Ranked</condition>
+            <value>19</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_limit}==</condition>
+            <condition>{item_widget_style}==Ranked</condition>
+            <value>9</value>
+        </rule>
+        <rule>
+            <condition>True</condition>
+            <value>{item_widget_limit}</value>
+        </rule>
+    </rules>
     <value name="widget_visible">[String.IsEqual(Container(5099).ListItem.Property(guid),{item_guid}) | String.IsEmpty(Container(5099).ListItem.Property(guid))] + !String.Contains(Skin.String(Search.Custom.Widgets),{item_guid})</value>
     <value name="widget_altvisible">[!String.IsEmpty(Control.GetLabel(9099).index(1)) + [[Control.HasFocus(9099) + System.IdleTime(1) + !System.IdleTime(2)] | !String.IsEmpty(Window(Home).Property(UpdateSearchRows))]] + !String.Contains(Skin.String(Search.Custom.Widgets),{item_guid})</value>
     <value name="widget_guid">{item_guid}</value>
@@ -28,12 +43,63 @@
             <value>List_Poster_Row</value>
         </rule>
         <rule>
+            <condition>Integer.IsGreater({item_widget_limit},9)</condition>
+            <condition>{item_widget_style}==Ranked</condition>
+            <value>List_Ranked_Expanded_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Ranked</condition>
+            <value>List_Ranked_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Stack</condition>
+            <value>List_Stack_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Disc</condition>
+            <value>List_Disc_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Shelf</condition>
+            <value>List_Shelf_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Timeline</condition>
+            <value>List_Timeline_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Gatefold</condition>
+            <value>List_Gatefold_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Flyer</condition>
+            <value>List_Flyer_Row</value>
+        </rule>
+        <rule>
+            <condition>Skin.String(Hub.1185.WidgetMode,Wall)</condition>
+            <condition>{item_widget_style}==Folio</condition>
+            <value>List_Folio_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Folio</condition>
+            <value>List_Poster_Row</value>
+        </rule>
+        <rule>
             <condition>{item_widget_style}==Square</condition>
             <value>List_Square_Row</value>
         </rule>
         <rule>
+            <condition>{item_widget_style}==Quad</condition>
+            <value>List_Quad_Row</value>
+        </rule>
+        <rule>
             <condition>{item_widget_style}==Circle</condition>
             <value>List_Circle_Row</value>
+        </rule>
+        <rule>
+            <condition>Skin.String(Hub.1185.WidgetMode,Wall)</condition>
+            <condition>{item_widget_style}==Card</condition>
+            <value>List_Poster_Row</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Card</condition>
@@ -48,9 +114,14 @@
             <value>List_Placard_Row</value>
         </rule>
         <rule>
+            <condition>Skin.String(Hub.1185.WidgetMode,Wall)</condition>
+            <condition>{item_widget_style}==Corflute</condition>
+            <value>List_Flyer_Row</value>
+        </rule>
+        <rule>
             <condition>{item_widget_style}==Corflute</condition>
             <value>List_Corflute_Row</value>
-        </rule> 
+        </rule>
         <rule>
             <condition>{item_widget_style}==Overview</condition>
             <value>List_Overview_Row</value>
@@ -60,28 +131,62 @@
             <value>List_Signpost_Row</value>
         </rule>
         <rule>
-            <condition>{item_widget_style}==Sign</condition>
-            <value>List_Sign_Row</value>
-        </rule>
-        <rule>
             <condition>{item_widget_style}==Banner</condition>
             <value>List_Banner_Row</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==Apps</condition>
+            <condition>![Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
             <value>List_Apps_Row</value>
         </rule>
         <rule>
+            <condition>{item_widget_style}==Apps</condition>
+            <condition>[Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Landscape_Row</value>
+        </rule>
+        <rule>
             <condition>{item_widget_style}==Icon</condition>
+            <condition>![Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
             <value>List_Icon_Row</value>
         </rule>
         <rule>
+            <condition>{item_widget_style}==Icon</condition>
+            <condition>[Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Square_Row</value>
+        </rule>
+        <rule>
             <condition>{item_widget_style}==Text</condition>
+            <condition>![Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
             <value>List_Text_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Text</condition>
+            <condition>[Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Overview_Row</value>
         </rule>
         <rule>
             <condition>{item_widget_style}==RealText</condition>
             <value>List_RealText_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Sign</condition>
+            <condition>![Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Sign_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Sign</condition>
+            <condition>[Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Board_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Ring</condition>
+            <condition>![Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Ring_Row</value>
+        </rule>
+        <rule>
+            <condition>{item_widget_style}==Ring</condition>
+            <condition>[Skin.String(Furniture.BottomLeft.Enable,Always) | !String.IsEmpty(Skin.String(Hub.1185.WidgetMode))]</condition>
+            <value>List_Circle_Row</value>
         </rule>
         <rule>
             <condition>True</condition>

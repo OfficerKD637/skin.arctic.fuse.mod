@@ -1680,7 +1680,6 @@
                         <include content="Object_Layout_Image_Icon">
                             <param name="diffuse">$PARAM[diffuse]</param>
                             <param name="icon">$PARAM[icon]</param>
-                            <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
                             <param name="aspectratio">scale</param>
                         </include>
@@ -1838,7 +1837,6 @@
                         <include content="Object_Layout_Image_Icon">
                             <param name="diffuse">$PARAM[diffuse]</param>
                             <param name="icon">$PARAM[icon]</param>
-                            <param name="listitem">$PARAM[listitem]</param>
                             <param name="selected">$PARAM[selected]</param>
                             <param name="aspectratio">scale</param>
                         </include>
@@ -2456,6 +2454,7 @@
         <param name="diffuse_downsize">diffuse/downsize/card_w800_h294.png</param>
         <param name="downsize_condition">Skin.String(Home.SideMenuCollapse,Never)</param>
         <param name="textcolor">main_fg</param>
+        <param name="artwork">Layout_Card_Artwork</param>
         <param name="listitem">ListItem</param>
         <param name="affix" />
         <definition>
@@ -2468,41 +2467,13 @@
                         <param name="shadow_colordiffuse">$PARAM[shadow_colordiffuse]</param>
                     </include>
 
-                    <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
-                        <param name="generic_size">medium</param>
+                    <include content="$PARAM[artwork]">
+                        <param name="downsize_condition">$PARAM[downsize_condition]</param>
+                        <param name="diffuse_downsize">$PARAM[diffuse_downsize]</param>
                         <param name="diffuse">$PARAM[diffuse]</param>
-                        <param name="icon">$VAR[Image_Card_Fanart]</param>
-                        <param name="main_artwork">Art(fanart)</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                        <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
-                    </include>
-
-                    <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
-                        <param name="generic_size">medium</param>
-                        <param name="diffuse">$PARAM[diffuse_downsize]</param>
-                        <param name="icon">$VAR[Image_Card_Fanart]</param>
-                        <param name="main_artwork">Art(fanart)</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                        <param name="aspectratio">scale</param>
-                        <param name="selected">$PARAM[selected]</param>
-                    </include>
-
-                    <include content="Layout_Labels" condition="$PARAM[variation]">>
-                        <param name="top">208</param>
-                        <param name="left">20</param>
-                        <param name="right">20</param>
                         <param name="item_h">$PARAM[item_h]</param>
-                        <param name="affix">$PARAM[affix]</param>
-                        <param name="listitem">Container.ListItem</param>
-                        <param name="textcolor">main_fg</param>
-                        <param name="fade">true</param>
-                        <param name="use_label">true</param>
-                        <param name="use_label2">$PARAM[use_label2]</param>
-                    </include>
-
-                    <include content="Object_ClearLogo_WithShadow" condition="![$PARAM[variation]]">
-                        <param name="diffuse">$PARAM[diffuse]</param>
+                        <param name="variation">$PARAM[variation]</param>
                     </include>
                 </control>
 
@@ -2530,6 +2501,92 @@
         </definition>
     </include>
 
+    <include name="Layout_Card_Artwork">
+        <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
+            <param name="generic_size">medium</param>
+            <param name="diffuse">$PARAM[diffuse]</param>
+            <param name="icon">$VAR[Image_Card_Fanart]</param>
+            <param name="main_artwork">Art(fanart)</param>
+            <param name="aspectratio">scale</param>
+            <param name="selected">$PARAM[selected]</param>
+        </include>
+        <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
+            <param name="generic_size">medium</param>
+            <param name="diffuse">$PARAM[diffuse_downsize]</param>
+            <param name="icon">$VAR[Image_Card_Fanart]</param>
+            <param name="main_artwork">Art(fanart)</param>
+            <param name="aspectratio">scale</param>
+            <param name="selected">$PARAM[selected]</param>
+        </include>
+        <include content="Layout_Labels" condition="$PARAM[variation]">
+            <param name="top">-85</param>
+            <param name="left">20</param>
+            <param name="right">20</param>
+            <param name="item_h">$PARAM[item_h]</param>
+            <param name="textcolor">main_fg</param>
+            <param name="fade">true</param>
+            <param name="include_detailed_labels">true</param>
+        </include>
+
+        <include content="Object_ClearLogo_WithShadow" condition="![$PARAM[variation]] + !$PARAM[downsize_condition]">
+            <param name="diffuse">$PARAM[diffuse]</param>
+        </include>
+        <include content="Object_ClearLogo_WithShadow" condition="![$PARAM[variation]] + $PARAM[downsize_condition]">
+            <param name="diffuse">$PARAM[diffuse_downsize]</param>
+        </include>
+    </include>
+
+    <include name="Layout_Gatefold_Artwork">
+        <control type="group">
+            <width>view_poster_item_w</width>
+            <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
+                <param name="diffuse">diffuse/gatefold_w217_h310.png</param>
+                <param name="filmstrip_axis">Vertical</param>
+                <param name="generic_size">medium</param>
+                <param name="icon">$VAR[Image_Poster]</param>
+                <param name="aspectratio">scale</param>
+                <param name="selected">$PARAM[selected]</param>
+            </include>
+            <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
+                <param name="diffuse">diffuse/gatefold_w200_h294.png</param>
+                <param name="filmstrip_axis">Vertical</param>
+                <param name="generic_size">medium</param>
+                <param name="icon">$VAR[Image_Poster]</param>
+                <param name="aspectratio">scale</param>
+                <param name="selected">$PARAM[selected]</param>
+            </include>
+        </control>
+        <control type="group">
+            <left>view_poster_item_w</left>
+            <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
+                <param name="diffuse">diffuse/gatefold_w643_h310.png</param>
+                <param name="generic_size">medium</param>
+                <param name="icon">$VAR[Image_Landscape]</param>
+                <param name="main_artwork">Art(fanart)</param>
+                <param name="aspectratio">scale</param>
+                <param name="selected">$PARAM[selected]</param>
+            </include>
+            <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
+                <param name="diffuse">diffuse/gatefold_w600_h294.png</param>
+                <param name="generic_size">medium</param>
+                <param name="icon">$VAR[Image_Landscape]</param>
+                <param name="main_artwork">Art(fanart)</param>
+                <param name="aspectratio">scale</param>
+                <param name="selected">$PARAM[selected]</param>
+            </include>
+            <include content="Layout_Labels">
+                <param name="top">-85</param>
+                <param name="left">20</param>
+                <param name="right">20</param>
+                <param name="item_h">$PARAM[item_h]</param>
+                <param name="textcolor">main_fg</param>
+                <param name="fade">true</param>
+                <param name="fade_texture">common/poster_fade_br.png</param>
+                <param name="include_detailed_labels">true</param>
+            </include>
+        </control>
+    </include>
+
     <include name="Layout_Banner">
         <param name="selected">false</param>
         <param name="diffuse">diffuse/banner_w1640_h310.png</param>
@@ -2549,7 +2606,6 @@
                         <param name="generic_size">medium</param>
                         <param name="diffuse">$PARAM[diffuse]</param>
                         <param name="icon">$VAR[Image_Banner$PARAM[affix]]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
                     </include>
@@ -2557,7 +2613,6 @@
                         <param name="generic_size">medium</param>
                         <param name="diffuse">$PARAM[diffuse_downsize]</param>
                         <param name="icon">$VAR[Image_Banner$PARAM[affix]]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
                     </include>
@@ -2657,7 +2712,6 @@
                 <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
                     <param name="diffuse">$PARAM[diffuse]</param>
                     <param name="icon">$PARAM[icon]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="aspectratio">scale</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="main_artwork">$PARAM[main_artwork]</param>
@@ -2667,7 +2721,6 @@
                 <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
                     <param name="diffuse">$PARAM[diffuse_downsize]</param>
                     <param name="icon">$PARAM[icon]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="aspectratio">scale</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="main_artwork">$PARAM[main_artwork]</param>
@@ -3008,7 +3061,6 @@
                     <param name="overlay_diffuse">diffuse/circle/circle_200_poster_cut.png</param>
                     <param name="include_discart">true</param>
                     <param name="icon">$VAR[Image_Circle]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="aspectratio">scale</param>
                 </include>
             </control>
@@ -3035,7 +3087,6 @@
                     <param name="filmstrip_axis">Vertical</param>
                     <param name="generic_size">medium</param>
                     <param name="main_artwork">Art(fanart)</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="aspectratio">scale</param>
                 </include>
                 <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
@@ -3044,7 +3095,6 @@
                     <param name="filmstrip_axis">Vertical</param>
                     <param name="generic_size">medium</param>
                     <param name="main_artwork">Art(fanart)</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="aspectratio">scale</param>
                 </include>
                 <control type="group">
@@ -3226,7 +3276,6 @@
                     <include content="Object_Layout_Image_Icon">
                         <param name="diffuse">$PARAM[diffuse]</param>
                         <param name="icon">$PARAM[icon]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
                     </include>
@@ -3428,7 +3477,6 @@
                     <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
                         <param name="diffuse">$PARAM[diffuse]</param>
                         <param name="icon">$PARAM[icon]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
                         <param name="generic_size">$PARAM[generic_size]</param>
@@ -3437,7 +3485,6 @@
                     <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
                         <param name="diffuse">$PARAM[diffuse_downsize]</param>
                         <param name="icon">$PARAM[icon]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                         <param name="selected">$PARAM[selected]</param>
                         <param name="generic_size">$PARAM[generic_size]</param>
@@ -3782,6 +3829,7 @@
 
     <include name="Layout_FakeLabels">
         <param name="fade">false</param>
+        <param name="fade_texture">common/poster_fade.png</param>
         <param name="selected">false</param>
         <param name="include_detailed_labels">!Skin.HasSetting(View.DisableDetailedListLabels)</param>
         <param name="downsize_condition">Skin.String(Home.SideMenuCollapse,Never)</param>
@@ -3790,13 +3838,8 @@
         <param name="textbox_offset_y">7</param>
         <definition>
             <control type="image">
-                <texture border="20" colordiffuse="e7ffffff">common/poster_fade.png</texture>
-                <visible>$PARAM[fade] + ![$PARAM[downsize_condition]]</visible>
-                <height>$PARAM[item_h]</height>
-            </control>
-            <control type="image">
-                <texture border="20" colordiffuse="e7ffffff">common/downsize/poster_fade.png</texture>
-                <visible>$PARAM[fade] + $PARAM[downsize_condition]</visible>
+                <texture border="20" colordiffuse="e7000000">$PARAM[fade_texture]</texture>
+                <visible>$PARAM[fade]</visible>
                 <height>$PARAM[item_h]</height>
             </control>
 
@@ -4108,7 +4151,6 @@
                         <param name="selected">$PARAM[selected]</param>
                         <param name="diffuse">$PARAM[diffuse]</param>
                         <param name="icon">$PARAM[icon]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="icon_diffuse">$PARAM[diffuse]</param>
                     </include>
 
@@ -4233,7 +4275,6 @@
                             <include content="Object_Layout_Image_Icon" condition="!$PARAM[downsize_condition]">
                                 <param name="diffuse">$PARAM[diffuse]</param>
                                 <param name="icon">$PARAM[icon]</param>
-                                <param name="listitem">$PARAM[listitem]</param>
                                 <param name="aspectratio">scale</param>
                                 <param name="selected">$PARAM[selected]</param>
                                 <param name="generic_size">$PARAM[generic_size]</param>
@@ -4242,7 +4283,6 @@
                             <include content="Object_Layout_Image_Icon" condition="$PARAM[downsize_condition]">
                                 <param name="diffuse">$PARAM[diffuse_downsize]</param>
                                 <param name="icon">$PARAM[icon]</param>
-                                <param name="listitem">$PARAM[listitem]</param>
                                 <param name="aspectratio">scale</param>
                                 <param name="selected">$PARAM[selected]</param>
                                 <param name="generic_size">$PARAM[generic_size]</param>
@@ -4433,9 +4473,9 @@
 
     <include name="Layout_Labels">
         <param name="fade">false</param>
+        <param name="fade_texture">common/poster_fade.png</param>
         <param name="selected">false</param>
         <param name="include_detailed_labels">!Skin.HasSetting(View.DisableDetailedListLabels)</param>
-        <param name="downsize_condition">Skin.String(Home.SideMenuCollapse,Never)</param>
         <param name="align">left</param>
         <param name="use_label">false</param>
         <param name="use_label2">false</param>
@@ -4445,13 +4485,8 @@
         <param name="textbox_offset_y">7</param>
         <definition>
             <control type="image">
-                <texture border="20" colordiffuse="e7ffffff">common/poster_fade.png</texture>
-                <visible>$PARAM[fade] + ![$PARAM[downsize_condition]]</visible>
-                <height>$PARAM[item_h]</height>
-            </control>
-            <control type="image">
-                <texture border="20" colordiffuse="e7ffffff">common/downsize/poster_fade.png</texture>
-                <visible>$PARAM[fade] + $PARAM[downsize_condition]</visible>
+                <texture border="20" colordiffuse="e7000000">$PARAM[fade_texture]</texture>
+                <visible>$PARAM[fade]</visible>
                 <height>$PARAM[item_h]</height>
             </control>
 
@@ -4588,7 +4623,6 @@
                         <param name="generic_size">medium</param>
                         <param name="include_discart">true</param>
                         <param name="icon">$PARAM[icon]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="aspectratio">scale</param>
                     </include>
                 </control>
@@ -4645,7 +4679,6 @@
                             <param name="diffuse">diffuse/$PARAM[diffuse].png</param>
                             <param name="include_discart">true</param>
                             <param name="icon">$PARAM[icon]</param>
-                            <param name="listitem">$PARAM[listitem]</param>
                             <param name="aspectratio">scale</param>
                         </include>
 
@@ -4735,7 +4768,6 @@
                     <param name="diffuse">$PARAM[diffuse]</param>
                     <param name="icon">$PARAM[icon]</param>
                     <param name="aspectratio">$PARAM[aspectratio]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="include_generic">$PARAM[include_generic]</param>
                     <param name="generic_size">$PARAM[generic_size]</param>
@@ -4745,7 +4777,6 @@
                     <param name="diffuse">$PARAM[diffuse_downsize]</param>
                     <param name="icon">$PARAM[icon]</param>
                     <param name="aspectratio">$PARAM[aspectratio]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
                     <param name="selected">$PARAM[selected]</param>
                     <param name="include_generic">$PARAM[include_generic]</param>
                     <param name="generic_size">$PARAM[generic_size]</param>
