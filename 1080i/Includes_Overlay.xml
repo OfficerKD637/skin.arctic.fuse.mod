@@ -1,19 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
-    <include name="Vert_Red_Line">
-        <control type="image">
-            <top>-1</top>
-            <height>1</height>
-            <texture colordiffuse="44ff0000">common/white.png</texture>
-        </control>
+    <include name="Vert_Line">
+        <param name="colordiffuse">44ff0000</param>
+        <definition>
+            <control type="image">
+                <top>-1</top>
+                <height>1</height>
+                <texture colordiffuse="$PARAM[colordiffuse]">common/white.png</texture>
+            </control>
+        </definition>
     </include>
 
-    <include name="Vert_Red_Line_5">
-        <include>Vert_Red_Line</include>
-        <include>Vert_Red_Line</include>
-        <include>Vert_Red_Line</include>
-        <include>Vert_Red_Line</include>
-        <include>Vert_Red_Line</include>
+    <include name="Vert_Line_5">
+        <include>Vert_Line</include>
+        <include>Vert_Line</include>
+        <include>Vert_Line</include>
+        <include>Vert_Line</include>
+        <include>Vert_Line</include>
     </include>
 
     <include name="Horz_Red_Line">
@@ -32,29 +35,35 @@
         <include>Horz_Red_Line</include>
     </include>
 
-    <variable name="Overlay_InfoLabel_WidgetContainer">
-        <value condition="Window.IsVisible(musicinformation)"> -musicinformation- $INFO[Window(musicinformation).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(musicinformation).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(musicinformation).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(musicinformation).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(movieinformation)"> -movieinformation- $INFO[Window(movieinformation).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(movieinformation).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(movieinformation).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(movieinformation).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(Home)"> -Home- $INFO[Window(Home).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(Home).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(Home).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(Home).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(1101)"> -1101- $INFO[Window(1101).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(1101).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(1101).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(1101).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(1102)"> -1102- $INFO[Window(1102).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(1102).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(1102).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(1102).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(1103)"> -1103- $INFO[Window(1103).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(1103).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(1103).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(1103).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(1104)"> -1104- $INFO[Window(1104).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(1104).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(1104).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(1104).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(1105)"> -1105- $INFO[Window(1105).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(1105).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(1105).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(1105).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(videos)"> -videos- $INFO[Window(videos).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(videos).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(videos).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(videos).Property(List.ViewContainer), -list: ,]</value>
-        <value condition="Window.IsVisible(music)"> -music- $INFO[Window(music).Property(Widgets.ResetPosition), -reset: ,] $INFO[Window(music).Property(TMDbHelper.WidgetContainer), -tmdb: ]$INFO[Window(music).Property(Slide.WidgetContainer), -slide: ,]$INFO[Window(music).Property(List.ViewContainer), -list: ,]</value>
+    <variable name="Overlay_InfoLabel_HasModal">
+        <value condition="System.HasActiveModalDialog">True</value>
+        <value>False</value>
     </variable>
 
+    <variable name="Overlay_IsUpdating">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.IsUpdating))">$VAR[_Overlay_IsUpdating_Details,,  ]$VAR[_Overlay_IsUpdating_Ratings,,  ]$VAR[_Overlay_IsUpdating_Artwork,,  ]</value>
+        <value>DONE</value>
+    </variable>
+
+    <variable name="_Overlay_IsUpdating_Details">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.IsUpdatingDetails))">Details</value>
+    </variable>
+    <variable name="_Overlay_IsUpdating_Ratings">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.IsUpdatingRatings))">Ratings</value>
+    </variable>
+    <variable name="_Overlay_IsUpdating_Artwork">
+        <value condition="!String.IsEmpty(Window(Home).Property(TMDBHelper.IsUpdatingArtwork))">Artwork</value>
+    </variable>
 
     <include name="Overlay_InfoLabel">
         <definition>
             <control type="button" id="$PARAM[id]">
                 <nested />
-                <texturenofocus colordiffuse="main_bg_70">common/white.png</texturenofocus>
+                <texturenofocus colordiffuse="shadow_full">common/white.png</texturenofocus>
                 <textoffsetx>0</textoffsetx>
                 <aligny>center</aligny>
                 <height>40</height>
-                <font>font_debug</font>
+                <font>font_tiny</font>
                 <align>left</align>
                 <textcolor>magenta</textcolor>
                 <width>auto</width>
@@ -69,13 +78,13 @@
             <control type="grouplist">
                 <itemgap>40</itemgap>
                 <orientation>vertical</orientation>
-                <include>Vert_Red_Line_5</include>
-                <include>Vert_Red_Line_5</include>
-                <include>Vert_Red_Line_5</include>
-                <include>Vert_Red_Line_5</include>
-                <include>Vert_Red_Line_5</include>
-                <include>Vert_Red_Line</include>
-                <include>Vert_Red_Line</include>
+                <include>Vert_Line_5</include>
+                <include>Vert_Line_5</include>
+                <include>Vert_Line_5</include>
+                <include>Vert_Line_5</include>
+                <include>Vert_Line_5</include>
+                <include>Vert_Line</include>
+                <include>Vert_Line</include>
             </control>
 
             <!-- Horizontal 40 px lines -->
@@ -147,101 +156,53 @@
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
             <control type="image">
-                <left>view_side</left>
+                <left>view_pad</left>
                 <width>1</width>
                 <texture colordiffuse="red">common/white.png</texture>
             </control>
 
-            <!-- View Border Lines -->
-            <control type="image">
-                <top>520</top>
-                <height>1</height>
-                <texture colordiffuse="red">common/white.png</texture>
-            </control>
-            <control type="image">
-                <bottom>520</bottom>
-                <height>1</height>
-                <texture colordiffuse="red">common/white.png</texture>
+            <control type="group">
+                <top>240</top>
+                <height>view_poster_item_h</height>
+                <control type="image">
+                    <top>-40</top>
+                    <height>1</height>
+                    <texture colordiffuse="cyan">common/white.png</texture>
+                </control>
+                <control type="image">
+                    <top>0</top>
+                    <height>1</height>
+                    <texture colordiffuse="cyan">common/white.png</texture>
+                </control>
+                <control type="image">
+                    <bottom>0</bottom>
+                    <height>1</height>
+                    <texture colordiffuse="cyan">common/white.png</texture>
+                </control>
             </control>
 
-            <!-- Trough Lines -->
             <control type="group">
-                <height>view_top</height>
-                <control type="group">
-                    <centertop>50%</centertop>
-                    <height>view_bar</height>
-                    <control type="image">
-                        <top>-10</top>
-                        <height>1</height>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <bottom>-10</bottom>
-                        <height>1</height>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
+                <bottom>180</bottom>
+                <height>view_poster_item_h</height>
+                <control type="image">
+                    <top>0</top>
+                    <height>1</height>
+                    <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
-            </control>
-            <control type="group">
-                <bottom>0</bottom>
-                <height>view_top</height>
-                <control type="group">
-                    <centertop>50%</centertop>
-                    <height>view_bar</height>
-                    <control type="image">
-                        <top>-10</top>
-                        <height>1</height>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <bottom>-10</bottom>
-                        <height>1</height>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
-                </control>
-            </control>
-            <control type="group">
-                <left>0</left>
-                <width>view_side</width>
-                <control type="group">
-                    <centerleft>50%</centerleft>
-                    <width>view_bar</width>
-                    <control type="image">
-                        <right>-10</right>
-                        <width>1</width>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
-                    <control type="image">
-                        <left>-10</left>
-                        <width>1</width>
-                        <texture colordiffuse="green">common/white.png</texture>
-                    </control>
+                <control type="image">
+                    <bottom>0</bottom>
+                    <height>1</height>
+                    <texture colordiffuse="cyan">common/white.png</texture>
                 </control>
             </control>
 
             <control type="image">
-                <bottom>494</bottom>
+                <bottom>90</bottom>
                 <height>1</height>
                 <texture colordiffuse="cyan">common/white.png</texture>
             </control>
             <control type="image">
-                <bottom>280</bottom>
-                <height>1</height>
-                <texture colordiffuse="cyan">common/white.png</texture>
-            </control>
-            <control type="image">
-                <bottom>200</bottom>
-                <height>1</height>
-                <texture colordiffuse="cyan">common/white.png</texture>
-            </control>
-
-            <control type="image">
-                <bottom>113</bottom>
-                <height>1</height>
-                <texture colordiffuse="cyan">common/white.png</texture>
-            </control>
-            <control type="image">
-                <bottom>87</bottom>
+                <bottom>50</bottom>
                 <height>1</height>
                 <texture colordiffuse="cyan">common/white.png</texture>
             </control>
@@ -257,56 +218,111 @@
                 <width>1</width>
                 <texture colordiffuse="blue">common/white.png</texture>
             </control>
-            <control type="group">
-                <left>view_side</left>
-                <right>view_pad</right>
-                <control type="image">
-                    <centerleft>50%</centerleft>
-                    <width>1</width>
-                    <texture colordiffuse="green">common/white.png</texture>
-                </control>
+            <control type="image">
+                <centerleft>25%</centerleft>
+                <width>1</width>
+                <texture colordiffuse="550000ff">common/white.png</texture>
+            </control>
+            <control type="image">
+                <centerleft>75%</centerleft>
+                <width>1</width>
+                <texture colordiffuse="550000ff">common/white.png</texture>
             </control>
 
         </control>
     </include>
 
+    <variable name="Overlay_WidgetContainer">
+        <value condition="Window.IsVisible(10000)">$INFO[Window(10000).Property(TMDbHelper.WidgetContainer),, ](10000)</value>
+        <value condition="Window.IsVisible(11101)">$INFO[Window(11101).Property(TMDbHelper.WidgetContainer),, ](11101)</value>
+        <value condition="Window.IsVisible(11102)">$INFO[Window(11102).Property(TMDbHelper.WidgetContainer),, ](11102)</value>
+        <value condition="Window.IsVisible(11103)">$INFO[Window(11103).Property(TMDbHelper.WidgetContainer),, ](11103)</value>
+        <value condition="Window.IsVisible(11104)">$INFO[Window(11104).Property(TMDbHelper.WidgetContainer),, ](11104)</value>
+        <value condition="Window.IsVisible(11106)">$INFO[Window(11106).Property(TMDbHelper.WidgetContainer),, ](11106)</value>
+        <value condition="Window.IsVisible(11107)">$INFO[Window(11107).Property(TMDbHelper.WidgetContainer),, ](11107)</value>
+        <value condition="Window.IsVisible(11108)">$INFO[Window(11108).Property(TMDbHelper.WidgetContainer),, ](11108)</value>
+        <value condition="Window.IsVisible(11109)">$INFO[Window(11109).Property(TMDbHelper.WidgetContainer),, ](11109)</value>
+        <value condition="Window.IsVisible(11110)">$INFO[Window(11110).Property(TMDbHelper.WidgetContainer),, ](11110)</value>
+        <value condition="Window.IsVisible(11112)">$INFO[Window(11112).Property(TMDbHelper.WidgetContainer),, ](11112)</value>
+        <value condition="Window.IsVisible(11114)">$INFO[Window(11114).Property(TMDbHelper.WidgetContainer),, ](11114)</value>
+        <value condition="Window.IsVisible(11125)">$INFO[Window(11125).Property(TMDbHelper.WidgetContainer),, ](11125)</value>
+        <value condition="Window.IsVisible(11126)">$INFO[Window(11126).Property(TMDbHelper.WidgetContainer),, ](11126)</value>
+        <value condition="Window.IsVisible(11127)">$INFO[Window(11127).Property(TMDbHelper.WidgetContainer),, ](11127)</value>
+        <value condition="Window.IsVisible(videos)">$INFO[Window(videos).Property(TMDbHelper.WidgetContainer)],, (videos)</value>
+        <value condition="Window.IsVisible(music)">$INFO[Window(music).Property(TMDbHelper.WidgetContainer),, ](music)</value>
+        <value condition="Window.IsVisible(pictures)">$INFO[Window(pictures).Property(TMDbHelper.WidgetContainer)](p,, ictures)</value>
+        <value condition="Window.IsVisible(programs)">$INFO[Window(programs).Property(TMDbHelper.WidgetContainer)](p,, rograms)</value>
+        <value condition="Window.IsVisible(games)">$INFO[Window(games).Property(TMDbHelper.WidgetContainer),, ](games)</value>
+        <value condition="Window.IsVisible(tvchannels)">$INFO[Window(tvchannels).Property(TMDbHelper.WidgetContainer)](tvc,, hannels)</value>
+        <value condition="Window.IsVisible(tvsearch)">$INFO[Window(tvsearch).Property(TMDbHelper.WidgetContainer)](t,, vsearch)</value>
+        <value condition="Window.IsVisible(tvguide)">$INFO[Window(tvguide).Property(TMDbHelper.WidgetContainer)](,, tvguide)</value>
+        <value condition="Window.IsVisible(tvrecordings)">$INFO[Window(tvrecordings).Property(TMDbHelper.WidgetContainer)](tvrec,, ordings)</value>
+        <value condition="Window.IsVisible(tvtimers)">$INFO[Window(tvtimers).Property(TMDbHelper.WidgetContainer)](t,, vtimers)</value>
+    </variable>
+
     <include name="Overlay_DebugInfo">
         <control type="group">
+            <control type="grouplist">
+                <align>bottom</align>
+                <orientation>vertical</orientation>
+                <control type="grouplist">
+                    <height>40</height>
+                    <align>right</align>
+                    <orientation>horizontal</orientation>
+                    <include content="Overlay_InfoLabel">
+                        <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.base_title),title: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_year),year: , ]</label>
+                        <textcolor>magenta</textcolor>
+                    </include>
+                </control>
+                <control type="grouplist">
+                    <height>40</height>
+                    <align>right</align>
+                    <orientation>horizontal</orientation>
+                    <include content="Overlay_InfoLabel">
+                        <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.Title),title: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Year),year: , ]</label>
+                        <textcolor>cyan</textcolor>
+                    </include>
+                </control>
+                <control type="grouplist">
+                    <height>40</height>
+                    <align>right</align>
+                    <orientation>horizontal</orientation>
+                    <include content="Overlay_InfoLabel">
+                        <label>$INFO[Window(Home).Property(TMDbHelper.ListItem.base_tmdb_id),tmdb_id: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_imdb_id),imdb_id: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_tvdb_id),tvdb_id: , ]</label>
+                        <textcolor>magenta</textcolor>
+                    </include>
+                </control>
+                <control type="grouplist">
+                    <height>40</height>
+                    <align>right</align>
+                    <orientation>horizontal</orientation>
+                    <include content="Overlay_InfoLabel">
+                        <label>$INFO[System.CurrentControl, , ]</label>
+                        <textcolor>blueviolet</textcolor>
+                    </include>
+                </control>
+            </control>
             <control type="grouplist">
                 <align>top</align>
                 <orientation>vertical</orientation>
                 <include content="Overlay_InfoLabel">
-                    <label> -system.currentcontrolid: $INFO[System.CurrentControlID,, | ]$INFO[System.CurrentControl,, | ]$INFO[System.CurrentWindow]</label>
+                    <label> -system.currentcontrolid: $INFO[System.CurrentControlID,, | ]$INFO[System.CurrentControl,, | ]$INFO[System.CurrentWindow,, | ]$VAR[Overlay_InfoLabel_HasModal,has_modal: ,]</label>
                     <textcolor>yellowgreen</textcolor>
                 </include>
                 <include content="Overlay_InfoLabel">
-                    <label> -tmdbhelper.windowmanager: $INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID),TMDb_ID: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),TMDb_Type: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Season),Season: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.Episode),Episode: , ]$INFO[Window(Home).Property(TMDbHelper.Instance),instance: , ]$INFO[Window(Home).Property(TMDbHelper.Position),position: , ]</label>
+                    <label> -tmdbhelper.windowmanager: $INFO[Window(Home).Property(TMDBHelper.ListItem.Monitor.TMDb_ID),TMDb_ID: , ]$INFO[Window(Home).Property(TMDBHelper.ListItem.Monitor.TMDb_Type),TMDb_Type: , ]$INFO[Window(Home).Property(TMDBHelper.ListItem.Monitor.Season),Season: , ]$INFO[Window(Home).Property(TMDBHelper.ListItem.Monitor.Episode),Episode: , ]$INFO[Window(Home).Property(TMDbHelper.Instance),instance: , ]$INFO[Window(Home).Property(TMDBHelper.Position),position: , ]</label>
                     <textcolor>yellowgreen</textcolor>
                 </include>
                 <include content="Overlay_InfoLabel">
-                    <label> -tmdbhelper.isupdating: $VAR[Overlay_InfoLabel_WidgetContainer,widget: , ]$INFO[Window(Home).Property(TMDbHelper.CurrentWindow),window: , ]$INFO[Window(Home).Property(TMDbHelper.IsUpdating),details: , ]$INFO[Window(Home).Property(TMDbHelper.IsUpdatingRatings),ratings: , ]</label>
+                    <label> -tmdbhelper.isupdating: $INFO[Window(Home).Property(TMDBHelper.CurrentWindow),window: , ]$VAR[Overlay_WidgetContainer,widget: , ]$VAR[Overlay_IsUpdating,service: , ]</label>
                     <textcolor>yellowgreen</textcolor>
-                </include>
-                <include content="Overlay_InfoLabel" condition="Skin.HasSetting(debuginfo.timers)">
-                    <height>160</height>
-                    <label> -timeridle: $INFO[Skin.TimerElapsedSecs(idle_spotlight_trailer)][CR] -timerplay: $INFO[Skin.TimerElapsedSecs(play_spotlight_trailer)][CR]AT_Title: $INFO[Window(Home).Property(AutoTrailerTitle)][CR]PT_Title: $INFO[Window(Home).Property(PlayTrailerTitle)]</label>
-                    <textcolor>yellowgreen</textcolor>
-                    <visible>!Skin.TimerIsRunning(idle_spotlight_trailer)</visible>
-                    <visible>Skin.HasSetting(Trailers.EnableAutoPlayback)</visible>
-                </include>
-                <include content="Overlay_InfoLabel" condition="Skin.HasSetting(debuginfo.timers)">
-                    <height>160</height>
-                    <label> -timeridle: $INFO[Skin.TimerElapsedSecs(idle_spotlight_trailer)][CR] -timerplay: $INFO[Skin.TimerElapsedSecs(play_spotlight_trailer)][CR]AT_Title: $INFO[Window(Home).Property(AutoTrailerTitle)][CR]PT_Title: $INFO[Window(Home).Property(PlayTrailerTitle)]</label>
-                    <textcolor>magenta</textcolor>
-                    <visible>Skin.TimerIsRunning(idle_spotlight_trailer)</visible>
-                    <visible>Skin.HasSetting(Trailers.EnableAutoPlayback)</visible>
                 </include>
             </control>
             <control type="grouplist">
                 <align>bottom</align>
                 <orientation>vertical</orientation>
                 <include content="Overlay_InfoLabel">
-                    <label> -content.dbtype:$INFO[Container.Content, container: , |]$INFO[ListItem.DBType, listitem: ,]$INFO[ListItem.Property(tmdb_type), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_dbtype), | TMDbHelper: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),(,)]$INFO[Container(55).ListItem.Property(param.info)]</label>
+                    <label> -content.dbtype:$INFO[Container.Content, container: , |]$INFO[ListItem.DBType, listitem: ,]$INFO[ListItem.Property(tmdb_type), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_dbtype), | TMDbHelper: , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),(,)]</label>
                     <textcolor>cyan</textcolor>
                 </include>
                 <include content="Overlay_InfoLabel">
