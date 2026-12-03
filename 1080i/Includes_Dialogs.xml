@@ -315,13 +315,15 @@
         <param name="onclick">Close</param>
         <param name="icon">special://skin/extras/icons/xmark.png</param>
         <param name="flipped">false</param>
+        <param name="right">60</param>
+        <param name="action_include">Object_Null</param>
         <definition>
             <control type="group">
                 <include content="Object_CenterLeft" condition="$PARAM[flipped]">
-                    <param name="centerleft">60</param>
+                    <param name="centerleft">$PARAM[right]</param>
                 </include>
                 <include content="Object_CenterRight" condition="![$PARAM[flipped]]">
-                    <param name="centerright">60</param>
+                    <param name="centerright">$PARAM[right]</param>
                 </include>
                 <centertop>50%</centertop>
                 <height>80</height>
@@ -330,13 +332,17 @@
                     <include>Texture_Circle_Highlight_Focus_V</include>
                     <texturenofocus />
                     <onclick>$PARAM[onclick]</onclick>
-                    <onleft>$PARAM[onmove]</onleft>
-                    <onright>$PARAM[onmove]</onright>
-                    <onup>$PARAM[onmove]</onup>
-                    <ondown>$PARAM[onmove]</ondown>
+                    <include>$PARAM[action_include]</include>
+                    <onleft>$PARAM[onleft]</onleft>
+                    <onright>$PARAM[onright]</onright>
+                    <onup>$PARAM[onup]</onup>
+                    <ondown>$PARAM[ondown]</ondown>
+                    <oninfo>$PARAM[oninfo]</oninfo>
+                    <onback>$PARAM[onback]</onback>
                 </control>
                 <include content="OSD_Button_Icon_Overlay">
                     <param name="icon">$PARAM[icon]</param>
+                    <param name="bordersize">$PARAM[bordersize]</param>
                     <param name="id">$PARAM[id]</param>
                     <param name="groupid">$PARAM[groupid]</param>
                     <param name="itemgap">80</param>
@@ -1643,30 +1649,280 @@
         </definition>
     </include>
 
+    <include name="DialogViewCrew">
+        <param name="header">$VAR[Label_Header_DialogViewCrew]</param>
+        <param name="include_listitems">DialogViewCrew_Items</param>
+        <param name="onback">PreviousMenu</param>
+        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
+        <definition>
+            <include>Dialog_Dim_Overlay</include>
+            <control type="group">
+                <include>Animation_BounceIn_Dialog</include>
+                <include content="DialogViewCrew_CrewView">
+                    <param name="header">$PARAM[header]</param>
+                    <param name="include_listitems">$PARAM[include_listitems]</param>
+                    <param name="onback">$PARAM[onback]</param>
+                    <param name="flip">$PARAM[flip]</param>
+                </include>
+                <include content="DialogViewCrew_PersonView">
+                    <param name="flip">$PARAM[flip]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogViewCrew_CrewView">
+        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
+        <definition>
+            <control type="group">
+                <include>Dimension_DialogFlipMenu</include>
+                <include content="Animation_DialogStretch">
+                    <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                    <param name="delay">300</param>
+                    <param name="time">1</param>
+                </include>
+
+                <control type="group">
+                    <include content="Animation_DialogStretch">
+                        <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                        <param name="effect">zoom</param>
+                        <param name="start">100,100</param>
+                        <param name="end">135.71,100</param>
+                    </include>
+                    <include content="Dialog_Background_Panel">
+                        <param name="dialog_size">Dimension_DialogFlipMenu</param>
+                    </include>
+                </control>
+
+                <!-- Content -->
+                <control type="group">
+                    <include>Size_Dialog_Pad</include>
+
+                    <control type="group">
+                        <include content="Object_Right" condition="!$PARAM[flip]">
+                            <param name="right">0</param>
+                        </include>
+                        <include condition="!$PARAM[flip]">Dialog_Panel</include>
+                        <include>Size_LeftGroup_Large</include>
+                        <include content="Animation_DialogStretch" condition="!$PARAM[flip]">
+                            <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                            <param name="effect">slide</param>
+                            <param name="start">0,0</param>
+                            <param name="end">200,0</param>
+                        </include>
+                        <include content="Animation_DialogStretch" condition="$PARAM[flip]">
+                            <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                            <param name="effect">slide</param>
+                            <param name="start">0,0</param>
+                            <param name="end">-200,0</param>
+                        </include>
+                        <include content="DialogPlot_Artwork">
+                            <param name="poster_icon">$VAR[Image_1129_Poster]</param>
+                            <param name="poster_id">99983</param>
+                            <param name="square_id">99984</param>
+                        </include>
+                    </control>
+
+                    <!-- Right -->
+                    <control type="group">
+                        <include condition="!$PARAM[flip]">Size_RightGroup_Flipped_Large</include>
+                        <include condition="$PARAM[flip]">Size_RightGroup_Large</include>
+                        <include condition="$PARAM[flip]">Dialog_Panel</include>
+                        <control type="group">
+                            <include content="Animation_DialogStretch">
+                                <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                                <param name="effect">zoom</param>
+                                <param name="start">100,100</param>
+                                <param name="end">171.43,100</param>
+                            </include>
+                            <include>Dialog_Panel</include>
+                        </control>
+                        <control type="group">
+                            <include content="Animation_DialogStretch">
+                                <param name="condition">$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                                <param name="time">150</param>
+                            </include>
+                            <control type="group">
+                                <include>Size_Group_Head</include>
+                                <include content="Dialog_Head">
+                                    <param name="label">$PARAM[header]</param>
+                                </include>
+                                <include content="Dialog_ItemPage">
+                                    <param name="id">7100</param>
+                                </include>
+                                <include content="Dialog_CloseButton">
+                                    <param name="id">90011</param>
+                                    <param name="groupid">90111</param>
+                                </include>
+                            </control>
+                            <control type="group">
+                                <include>Size_Group_Body</include>
+                                <control type="group">
+                                    <include>Size_Grouplist_Pad</include>
+                                    <include content="List_DialogSelect">
+                                        <param name="id">7100</param>
+                                        <param name="itemlayout_include">Layout_MediaList</param>
+                                        <param name="textcolor">dialog_fg</param>
+                                        <param name="include_detailed_labels">true</param>
+                                        <include>DialogViewCrew_Definition</include>
+                                        <orientation>vertical</orientation>
+                                        <pagecontrol>7110</pagecontrol>
+                                        <onleft>$PARAM[onback]</onleft>
+                                        <onright>7110</onright>
+                                        <onback>$PARAM[onback]</onback>
+                                        <content>
+                                            <include>$PARAM[include_listitems]</include>
+                                        </content>
+                                    </include>
+                                </control>
+                            </control>
+                            <include content="Dialog_Scrollbar">
+                                <param name="id">7110</param>
+                                <onleft>7100</onleft>
+                                <onright>$PARAM[onback]</onright>
+                            </include>
+                        </control>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogViewCrew_PersonView">
+        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
+        <definition>
+            <control type="group">
+                <include>Dimension_DialogFullMenu</include>
+                <include content="Animation_DialogStretch">
+                    <param name="condition">!$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                    <param name="delay">150</param>
+                    <param name="time">1</param>
+                </include>
+                <include content="Dialog_Background_Panel">
+                    <param name="dialog_size">Dimension_DialogFullMenu</param>
+                </include>
+
+                <!-- Content -->
+                <control type="group">
+                    <include>Size_Dialog_Pad</include>
+
+                    <!-- Right -->
+                    <control type="group">
+                        <include content="Object_Right" condition="!$PARAM[flip]">
+                            <param name="right">0</param>
+                        </include>
+                        <include condition="!$PARAM[flip]">Dialog_Panel</include>
+                        <include>Size_LeftGroup_Large</include>
+                        <include content="DialogPlot_Artwork">
+                            <param name="poster_icon">$VAR[Image_1128_Poster]</param>
+                            <param name="square_icon">$VAR[Image_1128_Icon]</param>
+                            <param name="c_logo_icon">$VAR[Image_1128_Clearlogo]</param>
+                        </include>
+                    </control>
+
+                    <!-- Left -->
+                    <control type="group">
+                        <include condition="!$PARAM[flip]">Size_RightGroup_Flipped_Large</include>
+                        <include condition="$PARAM[flip]">Size_RightGroup_Large</include>
+                        <include condition="$PARAM[flip]">Dialog_Panel</include>
+                        <control type="group">
+                            <include content="Animation_DialogStretch">
+                                <param name="condition">!$EXP[Exp_DialogViewCrew_IsPerson]</param>
+                                <param name="time">150</param>
+                            </include>
+                            <include content="DialogCustomPlot_Textbox">
+                                <param name="head_id">9999</param>
+                                <param name="header">$VAR[Label_Overlay_Header_1128_PlotBox]</param>
+                                <param name="textbox">$INFO[Control.GetLabel(7006)]</param>
+                                <param name="textbox_visible">$EXP[Exp_DialogCustomPlot_Info_IsSelected]</param>
+                                <param name="include_plotbox">DialogCustomPlot_Plotbox</param>
+                                <param name="plotbox_visible">$EXP[Exp_DialogCustomPlot_Details_IsLoaded]</param>
+                                <param name="include_movement">DialogCustomPlot_OnMove</param>
+                                <param name="include_divider">false</param>
+                                <param name="include_top">true</param>
+                                <param name="include_closebutton">false</param>
+                                <param name="onback">7100</param>
+                            </include>
+                            <include content="DialogCustomPlot_Lists">
+                                <param name="onback">7100</param>
+                                <param name="include_person">true</param>
+                                <param name="include_video">false</param>
+                            </include>
+                            <include content="DialogCustomPlot_Switcher">
+                                <param name="onback">7100</param>
+                                <param name="close_onclick">SetFocus(7100)</param>
+                                <param name="include_person">true</param>
+                                <param name="include_video">false</param>
+                            </include>
+                        </control>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogViewCrew_Definition">
+        <right>-20</right>
+        <onfocus>ClearProperty(person)</onfocus>
+        <include content="DialogInfo_Details_Action_Wall">
+            <param name="header">$INFO[Container(7100).ListItem.Label]</param>
+            <param name="poster">$VAR[Image_1129_Poster]</param>
+            <param name="path">plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=$INFO[Container(7100).ListItem.Property(tmdb_type)]&amp;tmdb_id=$INFO[Container(7100).ListItem.Property(tmdb_id)]</param>
+            <param name="tmdb_id">$INFO[Container(7100).ListItem.Property(tmdb_id)]</param>
+            <param name="tmdb_type">$INFO[Container(7100).ListItem.Property(tmdb_type)]</param>
+            <param name="window">1129</param>
+            <param name="activate">false</param>
+        </include>
+        <onclick>ClearProperty(ModeList)</onclick>
+        <onclick>SetProperty(person,True)</onclick>
+        <onclick>SetFocus(90002)</onclick>
+    </include>
+
     <variable name="Label_Header_DialogViewCrew">
+        <value condition="!String.IsEmpty(Window.Property(crew_type))">$INFO[Window.Property(crew_label)]</value>
         <value condition="String.IsEqual(Window.Property(type),Writer)">$LOCALIZE[20417]</value>
         <value condition="String.IsEqual(Window.Property(type),Director)">$LOCALIZE[20339]</value>
         <value condition="String.IsEqual(Window.Property(type),Creator)">$LOCALIZE[31065]</value>
     </variable>
 
-    <include name="DialogViewCrew_Definition">
-        <onclick>Close</onclick>
-        <right>-20</right>
-        <include content="DialogInfo_Details_Action_Wall">
-            <param name="header">$INFO[Container(7000).ListItem.Label]</param>
-            <param name="poster">$INFO[Container(7000).ListItem.Icon]</param>
-            <param name="path">plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=$INFO[Container(7000).ListItem.Property(tmdb_type)]&amp;tmdb_id=$INFO[Container(7000).ListItem.Property(tmdb_id)]</param>
-            <param name="tmdb_id">$INFO[Container(7000).ListItem.Property(tmdb_id)]</param>
-            <param name="tmdb_type">$INFO[Container(7000).ListItem.Property(tmdb_type)]</param>
+    <include name="DialogViewCrew_Items">
+        <include condition="!String.IsEmpty(Window.Property(crew_type))">DialogViewCrew_CategoryItems</include>
+        <include condition="String.IsEmpty(Window.Property(crew_type))">DialogViewCrew_DetailsItems</include>
+    </include>
+
+    <include name="DialogViewCrew_CategoryItems">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Director)">
+            <param name="type">Director</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Writer)">
+            <param name="type">Writer</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Creator)">
+            <param name="type">Creator</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Producer)">
+            <param name="type">Producer</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Sound_Department)">
+            <param name="type">Sound_Department</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Art_Department)">
+            <param name="type">Art_Department</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Photography)">
+            <param name="type">Photography</param>
+        </include>
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(crew_type),Editor)">
+            <param name="type">Editor</param>
         </include>
     </include>
 
-    <include name="Items_DialogViewCrew">
+    <include name="DialogViewCrew_DetailsItems">
         <!-- Writer / Composer -->
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Writer)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Writer)">
             <param name="type">Writer</param>
         </include>
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Writer)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Writer)">
             <param name="type">Sound_Department</param>
             <param name="include_filter">true</param>
             <param name="filter_value">Composer</param>
@@ -1674,16 +1930,16 @@
         </include>
 
         <!-- Director / Producer -->
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Director)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
             <param name="type">Director</param>
         </include>
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Director)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
             <param name="type">Photography</param>
             <param name="include_filter">true</param>
             <param name="filter_value">Director</param>
             <param name="filter_key">Role</param>
         </include>
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Director)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Director)">
             <param name="type">Producer</param>
             <param name="include_filter">true</param>
             <param name="filter_value">Producer</param>
@@ -1691,7 +1947,7 @@
         </include>
 
         <!-- Creator -->
-        <include content="DialogInfo_CrewItems_Wall" condition="String.IsEqual(Window.Property(type),Creator)">
+        <include content="DialogInfo_CrewItems" condition="String.IsEqual(Window.Property(type),Creator)">
             <param name="type">Creator</param>
         </include>
     </include>

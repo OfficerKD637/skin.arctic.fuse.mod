@@ -243,6 +243,33 @@
         </definition>
     </include>
 
+    <!-- Play action (non-folder items) and Browse action (folder items) overrides for library type items, set for all hubs in the skin settings.
+         Unset leaves the item's own click. Not used by the spotlight. -->
+    <include name="Widget_Action_OnClick">
+        <definition>
+            <include content="Widget_Action_OnClick_Setting">
+                <param name="setting">Widgets.PlayAction</param>
+                <param name="condition">!ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType]</param>
+            </include>
+            <include content="Widget_Action_OnClick_Setting">
+                <param name="setting">Widgets.BrowseAction</param>
+                <param name="condition">ListItem.IsFolder + $EXP[Exp_Widget_Action_IsLibraryType]</param>
+            </include>
+        </definition>
+    </include>
+    <include name="Widget_Action_OnClick_Setting">
+        <definition>
+            <onclick condition="[$PARAM[condition]] + Skin.String($PARAM[setting],info)">Action(Info)</onclick>
+            <onclick condition="[$PARAM[condition]] + Skin.String($PARAM[setting],context)">Action(ContextMenu)</onclick>
+            <include content="DialogInfo_Widgets_Action_Wall">
+                <param name="condition">[$PARAM[condition]] + Skin.String($PARAM[setting],plot)</param>
+                <param name="source">Window(Home).Property</param>
+                <param name="source_prefix">TMDbHelper.ListItem.Monitor.</param>
+                <param name="activate">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1128)</param>
+            </include>
+        </definition>
+    </include>
+
     <include name="Widget_Categories_Navigation">
         <ondown>$PARAM[id]</ondown>
     </include>

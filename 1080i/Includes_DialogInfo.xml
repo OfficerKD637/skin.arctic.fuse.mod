@@ -132,8 +132,8 @@
                 <include content="Object_Left" condition="[Skin.String(Home.SideMenuCollapse,Never) | Skin.HasSetting(Views.DisableItemPeek)]">
                     <param name="left">-120</param>
                 </include>
-                <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="String.IsEqual(ListItem.Property(tmdb_type),person) + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-                <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="String.IsEqual(ListItem.Property(tmdb_type),person) + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+                <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="$EXP[Exp_ListItem_IsPerson] + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+                <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="$EXP[Exp_ListItem_IsPerson] + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
                 <include content="Furniture_Top" condition="Skin.HasSetting(Furniture.EnableLeftHeader) + ![Skin.String(InfoDialog.NavigationStyle,Wall) + Skin.String(InfoDialogWall.Layout,Flip)]">
                     <param name="include_topbar_animation">False</param>
                 </include>
@@ -207,12 +207,12 @@
         <onload>ClearProperty(TMDbHelper.WidgetContainer)</onload>
         <onload>ClearProperty(ReviewsActive)</onload>
 
-        <onload condition="![String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(TMDb_Type),person)]">AlarmClock(reclear,ClearProperty(TMDbHelper.WidgetContainer),00:00,silent)</onload>
-        <onload condition="![String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(TMDb_Type),person)]">AlarmClock(refocus,SetFocus(4001),00:00,silent)</onload>
+        <onload condition="!$EXP[Exp_ListItem_IsPerson]">AlarmClock(reclear,ClearProperty(TMDbHelper.WidgetContainer),00:00,silent)</onload>
+        <onload condition="!$EXP[Exp_ListItem_IsPerson]">AlarmClock(refocus,SetFocus(4001),00:00,silent)</onload>
 
-        <onload condition="[String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(TMDb_Type),person)]">SetProperty(Item_Type,type=person)</onload>
-        <onload condition="[String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(TMDb_Type),person)]">SetProperty(Item_Title,$INFO[ListItem.Label])</onload>
-        <onload condition="[String.IsEqual(ListItem.DBType,actor) | String.IsEqual(ListItem.DBType,director) | String.IsEqual(ListItem.Property(TMDb_Type),person)]">SetProperty(Item_Query,$INFO[ListItem.Label,&amp;query=,])</onload>
+        <onload condition="$EXP[Exp_ListItem_IsPerson]">SetProperty(Item_Type,type=person)</onload>
+        <onload condition="$EXP[Exp_ListItem_IsPerson]">SetProperty(Item_Title,$INFO[ListItem.Label])</onload>
+        <onload condition="$EXP[Exp_ListItem_IsPerson]">SetProperty(Item_Query,$INFO[ListItem.Label,&amp;query=,])</onload>
 
         <onunload>ClearProperty(DetailsView,12003)</onunload>
         <onunload>ClearProperty(Cast_TMDb_ID,12003)</onunload>
@@ -608,60 +608,119 @@
     </include>
 
     <include name="DialogInfo_CrewItem">
-        <item>
-            <label>$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].Name)]</label>
-            <label2>$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].Role)]</label2>
-            <icon>$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].Thumb)]</icon>
-            <property name="fallback.icon">fallback/no-image-actor.png</property>
-            <property name="role">$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].Role)]</property>
-            <property name="department">$PARAM[type]</property>
-            <property name="tmdb_type">person</property>
-            <property name="tmdb_id">$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].TMDb_ID)]</property>
-            <property name="folderpath">$INFO[Container(5506).ListItem.Property($PARAM[type].$PARAM[item].TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=,]</property>
-            <visible>!String.IsEmpty(Container(5506).ListItem.Property($PARAM[type].$PARAM[item].TMDb_ID))</visible>
-        </item>
+        <param name="include_filter">false</param>
+        <param name="source">Window(Home).Property</param>
+        <param name="source_prefix">TMDbHelper.ListItem.</param>
+        <definition>
+            <item>
+                <label>$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].Name)]</label>
+                <label2>$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].Role)]</label2>
+                <icon>$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].Thumb)]</icon>
+                <property name="is_static">true</property>
+                <property name="role">$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].Role)]</property>
+                <property name="department">$PARAM[type]</property>
+                <property name="fallback.icon">fallback/no-image-actor.png</property>
+                <property name="tmdb_type">person</property>
+                <property name="tmdb_id">$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].TMDb_ID)]</property>
+                <property name="folderpath">$INFO[$PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=,]</property>
+                <visible>!String.IsEmpty($PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].TMDb_ID))</visible>
+                <include content="Object_Visible" condition="$PARAM[include_filter]">
+                    <param name="visible">String.Contains($PARAM[source]($PARAM[source_prefix]$PARAM[type].$PARAM[item].$PARAM[filter_key]),$PARAM[filter_value])</param>
+                </include>
+            </item>
+        </definition>
     </include>
 
     <include name="DialogInfo_CrewItems">
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">1</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">2</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">3</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">4</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">5</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">6</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">7</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">8</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">9</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
         <include content="DialogInfo_CrewItem">
+            <param name="source">$PARAM[source]</param>
+            <param name="source_prefix">$PARAM[source_prefix]</param>
             <param name="type">$PARAM[type]</param>
             <param name="item">10</param>
+            <param name="include_filter">$PARAM[include_filter]</param>
+            <param name="filter_value">$PARAM[filter_value]</param>
+            <param name="filter_key">$PARAM[filter_key]</param>
         </include>
     </include>
 
@@ -1069,41 +1128,57 @@
                     <onright condition="![Integer.IsEqual(Container(515).NumItems,0) | Container(515).IsUpdating]">SetFocus(515,0,absolute)</onright>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Director</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Writer</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Creator</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Producer</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Photography</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Editor</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Sound_Department</param>
                         </include>
                     </content>
                     <content target="videos">
                         <include content="DialogInfo_CrewItems">
+                            <param name="source">Container(5506).ListItem.Property</param>
+                            <param name="source_prefix" />
                             <param name="type">Art_Department</param>
                         </include>
                     </content>
@@ -1659,8 +1734,8 @@
                     <visible>!String.IsEmpty(ListItem.Art(artist.landscape))</visible>
                 </item>
             </content>
-            <include condition="Window.IsVisible(DialogVideoInfo.xml) + !String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(InfoDialog.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_VideoFanartContent</include>
-            <include condition="Window.IsVisible(DialogVideoInfo.xml) + String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(InfoDialog.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_PersonImageContent</include>
+            <include condition="Window.IsVisible(DialogVideoInfo.xml) + !$EXP[Exp_ListItem_IsPerson] + !Skin.HasSetting(InfoDialog.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_VideoFanartContent</include>
+            <include condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[Exp_ListItem_IsPerson] + !Skin.HasSetting(InfoDialog.DisableOnlineGallery) + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_PersonImageContent</include>
 
             <visible>String.IsEqual(Window.Property(DetailsView),Artwork) + !Control.HasFocus(7003)</visible>
         </include>
@@ -1750,11 +1825,12 @@
                     <right>view_pad</right>
                     <bottom>view_top</bottom>
                     <include content="Info_Panel">
-                        <param name="mainlogo_texture">$INFO[Window(Home).Property(TMDbHelper.ListItem.Current.CropImage)]</param>
-                        <param name="mainlogo_visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Current.CropImage))</param>
                         <param name="plotheight">550</param>
                         <param name="plotwidth">70%</param>
                         <param name="plotautoheight">false</param>
+                        <param name="biography_height">240</param>
+                        <param name="mainlogo_visible">false</param>
+                        <param name="mainlogo_texture" />
                         <animation effect="fade" tween="quadratic" reversible="false" time="400" start="100" end="0" condition="[!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
                         <animation effect="fade" tween="quadratic" reversible="false" time="400" end="100" start="0" condition="![!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
                         <include>Animation_Transition_InfoPanel_Open</include>
@@ -1797,14 +1873,14 @@
                     <animation effect="fade" tween="quadratic" reversible="false" time="400" end="0" start="100" condition="![!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
                 </include>
                 <control type="group">
-                    <top>420</top>
-                    <bottom>-420</bottom>
-                    <animation effect="slide" tween="quadratic" reversible="false" time="400" start="0" end="0,-420" condition="[!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
-                    <animation effect="slide" tween="quadratic" reversible="false" time="400" end="0" start="0,-420" condition="![!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
+                    <top>440</top>
+                    <bottom>-440</bottom>
+                    <animation effect="slide" tween="quadratic" reversible="false" time="400" start="0" end="0,-440" condition="[!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
+                    <animation effect="slide" tween="quadratic" reversible="false" time="400" end="0" start="0,-440" condition="![!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
 
                     <control type="group">
                         <include content="Object_Top" condition="![!Skin.HasSetting(Furniture.EnableLeftHeader) + !Skin.HasSetting(Furniture.EnableClock) + !String.IsEmpty(Skin.String(Furniture.EnableClock.TopLeft))]">
-                            <param name="top">-322</param>
+                            <param name="top">-320</param>
                         </include>
                         <top>-270</top>
                         <right>-40</right>
@@ -1831,9 +1907,9 @@
                         <onfocus>ClearProperty(ReviewsActive)</onfocus>
                         <onfocus>SetProperty(TMDbHelper.WidgetContainer,5203)</onfocus>
                         <ondown>SetFocus(5000)</ondown>
-                        <onleft condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onleft>
-                        <onright condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onright>
-                        <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onup>
+                        <onleft condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onleft>
+                        <onright condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onright>
+                        <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
                     </include>
                     <include content="DialogInfo_Recommendations_Widgets_Grouplist" condition="$EXP[Exp_TMDbHelper_IsData]">
                         <param name="onup">5098</param>
@@ -1884,6 +1960,13 @@
                     </include>
                 </control>
             </include>
+            <control type="group">
+                <left>40</left>
+                <top>500</top>
+                <animation effect="fade" tween="quadratic" reversible="false" time="400" start="100" end="0" condition="[!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
+                <animation effect="fade" tween="quadratic" reversible="false" time="400" end="100" start="0" condition="![!Control.HasFocus(5098) + [ControlGroup(5000).HasFocus() | ControlGroup(303).HasFocus() | Control.HasFocus(330)]]">Conditional</animation>
+                <include condition="$EXP[Exp_ListItem_IsPerson]">DialogInfo_PersonDetails</include>
+            </control>
 
             <include condition="$EXP[Exp_TMDbHelper_IsData]">DialogInfo_ButtonGroup_Recommendations</include>
             <include content="View_Bumper">
@@ -2047,10 +2130,10 @@
                     <param name="itemgap">$PARAM[itemgap]</param>
                 </include>
 
-                <onleft condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onleft>
+                <onleft condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onleft>
                 <onright>5000</onright>
-                <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onup>
-                <ondown condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</ondown>
+                <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
+                <ondown condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</ondown>
                 <visible>$PARAM[visible]</visible>
             </control>
         </definition>
@@ -2550,7 +2633,7 @@
                     <orientation>horizontal</orientation>
                     <top>-120</top>
                     <height>160</height>
-                    <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onup>
+                    <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
                     <onback>Dialog.Close(movieinformation)</onback>
                     <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
 
@@ -3214,7 +3297,7 @@
                 <top>-120</top>
                 <height>160</height>
                 <include>DialogInfo_ButtonGroup_OnDown</include>
-                <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True)</onup>
+                <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
                 <onback>Dialog.Close(movieinformation)</onback>
 
                 <include content="DialogInfo_Button_Expansion">
@@ -3398,92 +3481,111 @@
     </include>
 
     <include name="DialogPlot_Plotbox_TMDbHelper">
-        <include content="DialogPlot_Plotbox_Quick_Object">
-            <param name="head">$LOCALIZE[202]</param>
-            <param name="text">Window(Home).Property(TMDbHelper.ListItem.Tagline)</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$LOCALIZE[31028]</param>
-            <param name="text">$VAR[Label_Plot_TMDbHelper]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.biography))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$LOCALIZE[31024]</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_consensus),, ]$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_reviewsfresh),$LOCALIZE[31054] , ]$INFO[Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_reviewstotal),$LOCALIZE[31055] , $LOCALIZE[31056] ]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.rottentomatoes_consensus))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31038]</param>
-            <param name="role">Director</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31039]</param>
-            <param name="role">Writer</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31076]</param>
-            <param name="role">Cast</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31383]</param>
-            <param name="role">Producer</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31052]</param>
-            <param name="role">Sound_Department</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31072]</param>
-            <param name="role">Art_Department</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31067]</param>
-            <param name="role">Photography</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Person_Object">
-            <param name="head">$LOCALIZE[31075]</param>
-            <param name="role">Editor</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Quick_Object">
-            <param name="head">$LOCALIZE[31064]</param>
-            <param name="text">Window(Home).Property(TMDbHelper.ListItem.Awards)</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$LOCALIZE[31286]$INFO[Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Won), ,] $LOCALIZE[31064]</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards_Won_CR)]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Won))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$LOCALIZE[31287]$INFO[Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Nominated), ,] $LOCALIZE[31064]</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards_Nominated_CR)]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Total_Awards_Nominated))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">JustWatch</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.1.Name)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.2.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.3.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.4.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.5.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.6.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.7.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.8.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.9.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.10.Name),[CR],]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Provider.1.Name))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$INFO[Window(Home).Property(TMDbHelper.ListItem.PlayCount),$LOCALIZE[16102] , $LOCALIZE[31183]]</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.LastPlayed),$LOCALIZE[568] ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.base_dateadded),[CR]$LOCALIZE[31200] ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.collected_date),[CR]$LOCALIZE[31200] , (Trakt $LOCALIZE[31236])]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.PlayCount))</param>
-        </include>
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$VAR[Label_Header_Plot_ProviderPath]</param>
-            <param name="text">$VAR[Label_Plot_ProviderPath]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath))</param>
-        </include>
+        <param name="source">Window(Home).Property</param>
+        <param name="source_prefix">TMDbHelper.ListItem.</param>
+        <param name="tagline">Window(Home).Property(TMDbHelper.ListItem.Tagline)</param>
+        <param name="plot">$VAR[Label_Plot_TMDbHelper]</param>
+        <param name="filenameandpath">Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath)</param>
+        <param name="plot_visible">!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.base_plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.biography))</param>
+        <definition>
+            <include content="DialogPlot_Plotbox_Quick_Object">
+                <param name="head">$LOCALIZE[202]</param>
+                <param name="text">$PARAM[tagline]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31028]</param>
+                <param name="text">$PARAM[plot]</param>
+                <param name="visible">$PARAM[plot_visible]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31024]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus),, ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewsfresh),$LOCALIZE[31054] , ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewstotal),$LOCALIZE[31055] , $LOCALIZE[31056] ]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31038]</param>
+                <param name="role">Director</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31039]</param>
+                <param name="role">Writer</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31076]</param>
+                <param name="role">Cast</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31383]</param>
+                <param name="role">Producer</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31052]</param>
+                <param name="role">Sound_Department</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31072]</param>
+                <param name="role">Art_Department</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31067]</param>
+                <param name="role">Photography</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31075]</param>
+                <param name="role">Editor</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Quick_Object">
+                <param name="head">$LOCALIZE[31064]</param>
+                <param name="text">$PARAM[source]($PARAM[source_prefix]Awards)</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31286]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Won), ,] $LOCALIZE[31064]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Won_CR)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Won))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31287]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated), ,] $LOCALIZE[31064]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Nominated_CR)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">JustWatch</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Provider.1.Name)]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.2.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.3.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.4.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.5.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.6.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.7.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.8.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.9.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.10.Name),[CR],]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Provider.1.Name))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$INFO[$PARAM[source]($PARAM[source_prefix]PlayCount),$LOCALIZE[16102] , $LOCALIZE[31183]]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]LastPlayed),$LOCALIZE[568] ,]$INFO[$PARAM[source]($PARAM[source_prefix]base_dateadded),[CR]$LOCALIZE[31200] ,]$INFO[$PARAM[source]($PARAM[source_prefix]collected_date),[CR]$LOCALIZE[31200] , (Trakt $LOCALIZE[31236])]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]PlayCount))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[24000]</param>
+                <param name="text">$INFO[Window(Home).Property(ListItem.SourceName)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[561]</param>
+                <param name="text">$INFO[$PARAM[filenameandpath]]</param>
+                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + ![String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))]</param>
+            </include>
+        </definition>
     </include>
-
-    <variable name="Label_Plot_ProviderPath">
-        <value condition="String.StartsWith(Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath),plugin://)">$INFO[Window(Home).Property(ListItem.SourceName)]</value>
-        <value>$INFO[Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath)]</value>
-    </variable>
-
-    <variable name="Label_Header_Plot_ProviderPath">
-        <value condition="String.StartsWith(Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath),plugin://)">$LOCALIZE[24000]</value>
-        <value>$LOCALIZE[561]</value>
-    </variable>
 
     <include name="DialogPlot_Plotbox">
         <param name="textbox_visible">true</param>
@@ -3491,7 +3593,7 @@
         <param name="include_top">false</param>
         <param name="include_closebutton">true</param>
         <param name="include_ratings">false</param>
-        <param name="button_id">5</param>
+        <param name="reset_id">5</param>
         <definition>
             <control type="group">
                 <include>Size_Group_Head</include>
@@ -3524,7 +3626,7 @@
                         <orientation>vertical</orientation>
                         <include>Size_Group_PlotText</include>
                         <!-- Reset focus -->
-                        <control type="button" id="$PARAM[button_id]">
+                        <control type="button" id="$PARAM[reset_id]">
                             <texturenofocus />
                             <texturefocus />
                             <height>0</height>
@@ -3537,8 +3639,62 @@
                         <param name="id">61</param>
                         <param name="inset">false</param>
                         <include content="$PARAM[include_movement]">
-                            <param name="button_id">$PARAM[button_id]</param>
+                            <param name="reset_id">$PARAM[reset_id]</param>
                         </include>
+                        <visible>$PARAM[textbox_visible]</visible>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogCustomPlot_Textbox">
+        <param name="textbox_visible">true</param>
+        <param name="include_divider">true</param>
+        <param name="include_top">false</param>
+        <param name="include_closebutton">true</param>
+        <param name="closebutton_onmove" />
+        <param name="onback" />
+        <param name="include_plotbox">Object_Null</param>
+        <param name="plotbox_visible">false</param>
+        <definition>
+            <control type="group">
+                <include>Size_Group_Head</include>
+                <include content="Dialog_Head">
+                    <param name="id">$PARAM[head_id]</param>
+                    <param name="label">$PARAM[header]</param>
+                    <param name="right">$PARAM[header_right]</param>
+                </include>
+                <include condition="$PARAM[include_divider]">Dialog_Line</include>
+                <include content="Dialog_Head_CloseButton" condition="$PARAM[include_closebutton]">
+                    <param name="onleft">$PARAM[closebutton_onmove]</param>
+                    <param name="onright">$PARAM[closebutton_onmove]</param>
+                    <param name="onup">$PARAM[closebutton_onmove]</param>
+                    <param name="ondown">$PARAM[closebutton_onmove]</param>
+                </include>
+            </control>
+            <control type="group">
+                <include>Size_Group_Body</include>
+                <control type="group">
+                    <include content="Object_Top" condition="$PARAM[include_top]">
+                        <param name="top">60</param>
+                    </include>
+                    <include content="Dialog_PlotText">
+                        <param name="id">$PARAM[text_id]</param>
+                        <param name="textbox">$PARAM[textbox]</param>
+                        <visible>$PARAM[textbox_visible] + ![$PARAM[plotbox_visible]]</visible>
+                    </include>
+                    <control type="group">
+                        <visible>$PARAM[textbox_visible] + $PARAM[plotbox_visible]</visible>
+                        <include content="$PARAM[include_plotbox]">
+                            <param name="reset_id">$PARAM[reset_id]</param>
+                        </include>
+                    </control>
+                    <include content="Dialog_Scrollbar_Max">
+                        <param name="id">61</param>
+                        <param name="inset">false</param>
+                        <include>$PARAM[include_movement]</include>
+                        <onback>$PARAM[onback]</onback>
                         <visible>$PARAM[textbox_visible]</visible>
                     </include>
                 </control>
@@ -3663,16 +3819,18 @@
         <param name="square_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_icon)]</param>
         <param name="c_logo_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_clearlogo)]</param>
         <param name="hidden_icon">true</param>
+        <param name="poster_id">99981</param>
+        <param name="square_id">99982</param>
         <definition>
             <control type="group">
                 <include>Size_Dialog_Pad</include>
 
                 <!-- Hidden Images to Test Availability -->
-                <control type="image" id="99981">
+                <control type="image" id="$PARAM[poster_id]">
                     <texture background="true" colordiffuse="00ffffff">$PARAM[poster_icon]</texture>
                     <visible>$PARAM[hidden_icon]</visible>
                 </control>
-                <control type="image" id="99982">
+                <control type="image" id="$PARAM[square_id]">
                     <texture background="true" colordiffuse="00ffffff">$PARAM[square_icon]</texture>
                     <visible>$PARAM[hidden_icon]</visible>
                 </control>
@@ -3683,7 +3841,7 @@
                     <itemgap>40</itemgap>
                     <control type="group">
                         <height>720</height>
-                        <visible>!String.IsEmpty(Control.GetLabel(99981))</visible>
+                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
                         <include content="Dialog_Outline_InnerBox">
                             <control type="image">
                                 <aspectratio scalediffuse="false">scale</aspectratio>
@@ -3693,8 +3851,8 @@
                     </control>
                     <control type="group">
                         <height>480</height>
-                        <visible>String.IsEmpty(Control.GetLabel(99981))</visible>
-                        <visible>!String.IsEmpty(Control.GetLabel(99982))</visible>
+                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
+                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[square_id]))</visible>
                         <include content="Dialog_Outline_InnerBox">
                             <control type="image">
                                 <aspectratio scalediffuse="false">keep</aspectratio>
@@ -3704,7 +3862,7 @@
                     </control>
                     <control type="group">
                         <height>200</height>
-                        <visible>String.IsEmpty(Control.GetLabel(99981))</visible>
+                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
                         <control type="image">
                             <aspectratio scalediffuse="false" aligny="center">keep</aspectratio>
                             <texture background="true">$PARAM[c_logo_icon]</texture>
@@ -3716,9 +3874,9 @@
     </include>
 
     <include name="DialogPlot_OnMove">
-        <onright>$PARAM[button_id]</onright>
-        <onleft>$PARAM[button_id]</onleft>
-        <onback>$PARAM[button_id]</onback>
+        <onright>$PARAM[reset_id]</onright>
+        <onleft>$PARAM[reset_id]</onleft>
+        <onback>$PARAM[reset_id]</onback>
         <showonepage>true</showonepage>
     </include>
 
@@ -3978,8 +4136,8 @@
                                 <visible>!String.IsEmpty(ListItem.Art(artist.landscape))</visible>
                             </item>
                         </content>
-                        <include condition="Window.IsVisible(DialogVideoInfo.xml) + !String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(InfoDialog.DisableOnlineGallery)">DialogInfo_VideoFanartContent</include>
-                        <include condition="Window.IsVisible(DialogVideoInfo.xml) + String.IsEqual(ListItem.Property(tmdb_type),person) + !Skin.HasSetting(InfoDialog.DisableOnlineGallery)">DialogInfo_PersonImageContent</include>
+                        <include condition="Window.IsVisible(DialogVideoInfo.xml) + !$EXP[Exp_ListItem_IsPerson] + !Skin.HasSetting(InfoDialog.DisableOnlineGallery)">DialogInfo_VideoFanartContent</include>
+                        <include condition="Window.IsVisible(DialogVideoInfo.xml) + $EXP[Exp_ListItem_IsPerson] + !Skin.HasSetting(InfoDialog.DisableOnlineGallery)">DialogInfo_PersonImageContent</include>
                     </control>
                 </control>
             </control>

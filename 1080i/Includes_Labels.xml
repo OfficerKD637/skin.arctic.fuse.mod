@@ -236,6 +236,20 @@
         <value>$LOCALIZE[19218]</value>
     </variable>
 
+    <variable name="Label_Setting_WidgetPlayAction">
+        <value condition="Skin.String(Widgets.PlayAction,info)">$LOCALIZE[19033]</value>
+        <value condition="Skin.String(Widgets.PlayAction,context)">$LOCALIZE[10106]</value>
+        <value condition="Skin.String(Widgets.PlayAction,plot)">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
+    <variable name="Label_Setting_WidgetBrowseAction">
+        <value condition="Skin.String(Widgets.BrowseAction,info)">$LOCALIZE[19033]</value>
+        <value condition="Skin.String(Widgets.BrowseAction,context)">$LOCALIZE[10106]</value>
+        <value condition="Skin.String(Widgets.BrowseAction,plot)">$LOCALIZE[207]</value>
+        <value>$LOCALIZE[571]</value>
+    </variable>
+
     <variable name="Label_Setting_Home_FirstFocus">
         <value condition="Skin.HasSetting(SideMenu.FocusWidgetsFirst)">$LOCALIZE[31103]</value>
         <value>$LOCALIZE[31150]</value>
@@ -281,6 +295,7 @@
 
     <variable name="Label_Setting_NavigationOnDown">
         <value condition="Skin.String(Navigation.Global.OnDown,Filter)">$LOCALIZE[587]</value>
+        <value condition="Skin.String(Navigation.Global.OnDown,Bump)">$LOCALIZE[231]</value>
         <value>$INFO[Skin.String(Navigation.Global.OnDown)]</value>
     </variable>
 
@@ -2154,6 +2169,36 @@
         <value>$LOCALIZE[13205]</value>
     </variable>
 
+    <variable name="Label_C7000_Status">
+        <!-- Canceled -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Canceled)">$LOCALIZE[31490]</value>
+        <!-- Ended -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Ended)">$LOCALIZE[31493]</value>
+        <!-- Premiered (Movies) -->
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + String.IsEqual(Container(7000).ListItem.Status,Released) + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Premiered.Days_From_Aired),31)">$LOCALIZE[20473]</value>
+         <!-- Released (Movies) -->
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + String.IsEqual(Container(7000).ListItem.Status,Released) + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired))">$LOCALIZE[31498]</value>
+        <!-- Premiering (Movies) -->
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + [[String.IsEqual(Container(7000).ListItem.Status,Released) + String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired))] | String.IsEqual(Container(7000).ListItem.Status,In Production) | String.IsEqual(Container(7000).ListItem.Status,Post Production)] + Integer.IsEqual(Container(7000).ListItem.Year,System.Date(yyyy))">$LOCALIZE[31545]</value>
+        <!-- In-Production -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,In Production) | String.IsEqual(Container(7000).ListItem.Status,Post Production)">$LOCALIZE[31499]</value>
+        <!-- Planned -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Planned)">$LOCALIZE[31504]</value>
+        <!-- Premiering (TV Shows) -->
+        <value condition="[String.IsEqual(Container(7000).ListItem.Status,Pilot) | [String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1) + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Season),1) + String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))]]">$LOCALIZE[31545]</value>
+        <!-- Premiered (TV Shows) -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + String.IsEmpty(Container(7000).ListItem.Property(Next_Aired)) + Integer.IsEqual(Container(7000).ListItem.Property(Last_Aired.Season),1) + Integer.IsLess(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),7) + String.IsEqual(Container(7000).ListItem.Property(Last_Aired),Container(7000).ListItem.Premiered)">$LOCALIZE[20473]</value>
+         <!-- Airing -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),7) + Integer.IsLess(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),8)">$LOCALIZE[31544]</value>
+        <!-- Returning -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + [Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Episode),1) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired)) | !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)]">$LOCALIZE[31381]</value>
+        <!-- Rumored (Movies) -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Rumored)">$LOCALIZE[31577]</value>
+        <!-- Last Aired -->
+        <value condition="String.IsEqual(Container(7000).ListItem.Status,Returning Series) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates)">$LOCALIZE[31555]</value>
+        <value>$LOCALIZE[13205]</value>
+    </variable>
+
     <variable name="Label_ListItem_StatusDate_Short">
         <value condition="!Skin.HasSetting(CustomRating.EnablePremiereStatusDates)" />
 
@@ -2242,6 +2287,52 @@
         <value condition="Skin.String(CustomStatus.DateStyle,Long) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Next_Aired))">$INFO[Window(Home).Property(TMDbHelper.Player.Next_Aired)]</value>
         <value condition="Skin.String(CustomStatus.DateStyle,Long) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Last_Aired))">$INFO[Window(Home).Property(TMDbHelper.Player.Last_Aired)]</value>
         <value condition="VideoPlayer.Content(movies) + !String.IsEmpty(Window(Home).Property(TMDbHelper.Player.Premiered))">$INFO[Window(Home).Property(TMDbHelper.Player.Premiered)]</value>
+        <value />
+    </variable>
+
+    <variable name="Label_C7000_StatusDate_Short">
+        <value condition="!Skin.HasSetting(CustomRating.EnablePremiereStatusDates)" />
+
+        <!-- TV SHOWS / SEASONS / EPISODES -->
+        <!-- Next Aired -->
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),0)">$LOCALIZE[33006]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),1)">$LOCALIZE[33007]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))] + Integer.IsLess(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired),7)">$INFO[Container(7000).ListItem.Property(Next_Aired.Day)]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Next_Aired.Year),System.Date(yyyy))">$INFO[Container(7000).ListItem.Property(Next_Aired.Short)]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired.Days_Until_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))]">$INFO[Container(7000).ListItem.Property(Next_Aired.Short)] $INFO[Container(7000).ListItem.Property(Next_Aired.Year)]</value>
+
+        <!-- Last Aired -->
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),0)">$LOCALIZE[33006]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),1)">$LOCALIZE[31547]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))] + Integer.IsLess(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired),7)">$INFO[Container(7000).ListItem.Property(Last_Aired.Day)]</value>
+
+        <!-- Only show last aired date in detailed if recent and show is not officially 'Cancelled' else show year to avoid confusion about Cancelled dates meaning -->
+        <value condition="!String.IsEqual(Container(7000).ListItem.Status,Canceled) + [!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))] + Integer.IsEqual(Container(7000).ListItem.Property(Last_Aired.Year),System.Date(yyyy))">$INFO[Container(7000).ListItem.Property(Last_Aired.Short)]</value>
+        <value condition="[!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired.Days_From_Aired)) | !String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))]">$INFO[Container(7000).ListItem.Property(Last_Aired.Year)]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.Status,Returning Series) | String.IsEqual(Container(7000).ListItem.Status,In Production) | String.IsEqual(Container(7000).ListItem.Status,Post Production) | String.IsEqual(Container(7000).ListItem.Status,Planned)] + [String.IsEmpty(Container(7000).ListItem.Property(Last_Aired)) | String.IsEmpty(Container(7000).ListItem.Property(Next_Aired)) | String.IsEmpty(Container(7000).ListItem.Year) | String.IsEmpty(Container(7000).ListItem.Premiered)]">$LOCALIZE[31546]</value> <!-- TBC -->
+
+        <!-- MOVIES -->
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_Until_Aired)) + Integer.IsEqual(Container(7000).ListItem.Property(Premiered.Days_Until_Aired),0)">$LOCALIZE[33006]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_Until_Aired)) + Integer.IsEqual(Container(7000).ListItem.Property(Premiered.Days_Until_Aired),1)">$LOCALIZE[33007]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_Until_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Premiered.Days_Until_Aired),7)">$INFO[Container(7000).ListItem.Property(Premiered.Day)]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_Until_Aired))">$INFO[Container(7000).ListItem.Property(Premiered.Short)] $INFO[Container(7000).ListItem.Property(Premiered.Year)]</value>
+
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired)) + Integer.IsEqual(Container(7000).ListItem.Property(Premiered.Days_From_Aired),0)">$LOCALIZE[33006]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired)) + Integer.IsEqual(Container(7000).ListItem.Property(Premiered.Days_From_Aired),1)">$LOCALIZE[31547]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Days_From_Aired)) + Integer.IsLess(Container(7000).ListItem.Property(Premiered.Days_From_Aired),7)">$INFO[Container(7000).ListItem.Property(Premiered.Day)]</value>
+
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Property(Premiered.Year)) + Integer.IsEqual(Container(7000).ListItem.Property(Premiered.Year),System.Date(yyyy))">$INFO[Container(7000).ListItem.Property(Premiered.Short)]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Year)">$INFO[Container(7000).ListItem.Year]</value>
+
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + String.IsEmpty(Container(7000).ListItem.Year)">$LOCALIZE[31546]</value> <!-- TBC -->
+        <value />
+    </variable>
+
+    <variable name="Label_C7000_StatusDate_Long">
+        <value condition="!Skin.HasSetting(CustomRating.EnablePremiereStatusDates)" />
+        <value condition="!String.IsEmpty(Container(7000).ListItem.Property(Next_Aired))">$INFO[Container(7000).ListItem.Property(Next_Aired)]</value>
+        <value condition="!String.IsEmpty(Container(7000).ListItem.Property(Last_Aired))">$INFO[Container(7000).ListItem.Property(Last_Aired)]</value>
+        <value condition="[String.IsEqual(Container(7000).ListItem.DBType,movie) | [String.IsEmpty(Container(7000).ListItem.DBType) + String.IsEmpty(Container(7000).ListItem.TVShowTitle)]] + !String.IsEmpty(Container(7000).ListItem.Premiered)">$INFO[Container(7000).ListItem.Premiered]</value>
         <value />
     </variable>
 
@@ -2451,7 +2542,7 @@
     </variable>
 
     <variable name="Label_Overlay_1128_PlotBox">
-        <value condition="Container(7000).IsUpdating | String.IsEmpty(Window.Property(tmdb_type)) | String.IsEmpty(Window.Property(tmdb_id)) | Integer.IsEqual(Container(7000).NumItems,0)">$INFO[Window.Property(textbox)]</value>
+        <value condition="!$EXP[Exp_DialogCustomPlot_Details_IsLoaded]">$INFO[Window.Property(textbox)]</value>
         <value>$VAR[Label_PlotBox_C7000]</value>
     </variable>
 
