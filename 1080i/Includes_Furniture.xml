@@ -48,12 +48,35 @@
 
     <include name="Furniture_Bottom_Right">
         <param name="enabled">!Skin.HasSetting(Furniture.BottomRight.Disable)</param>
+        <param name="show_busy">false</param>
         <definition>
-            <include content="RSS_Furniture_Bottom_Right" condition="Skin.HasSetting(RSS.LeftFooter) + System.GetBool(lookandfeel.enablerssfeeds) + [[String.IsEmpty(Skin.String(Furniture.BottomLeft.Enable)) + Window.IsVisible(DialogVideoInfo.xml)] | [Skin.String(Furniture.BottomLeft.Enable,Library) + [Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(MyVideoNav.xml)]] | Skin.String(Furniture.BottomLeft.Enable,Always)]">
-            </include>
-            <include content="_Furniture_Bottom_Right" condition="$PARAM[enabled]">
-            </include>
+            <control type="group">
+                <include content="Furniture_Bottom_HideOnBusy">
+                    <param name="show_busy">$PARAM[show_busy]</param>
+                </include>
+                <include content="RSS_Furniture_Bottom_Right" condition="Skin.HasSetting(RSS.LeftFooter) + System.GetBool(lookandfeel.enablerssfeeds) + [[String.IsEmpty(Skin.String(Furniture.BottomLeft.Enable)) + Window.IsVisible(DialogVideoInfo.xml)] | [Skin.String(Furniture.BottomLeft.Enable,Library) + [Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(MyVideoNav.xml)]] | Skin.String(Furniture.BottomLeft.Enable,Always)]">
+                </include>
+                <include content="_Furniture_Bottom_Right" condition="$PARAM[enabled]">
+                </include>
+            </control>
         </definition>
+    </include>
+
+    <include name="Furniture_Bottom_HideOnBusy">
+        <param name="show_busy">false</param>
+        <definition>
+            <animation effect="fade" start="100" end="0" time="200" condition="$EXP[Exp_FurnitureBusy_Bottom_HideFooter]">Conditional</animation>
+            <animation effect="fade" start="100" end="0" time="200" delay="400" condition="$EXP[Exp_FurnitureBusy_IsBottom] + [$PARAM[show_busy]]">Conditional</animation>
+        </definition>
+    </include>
+
+    <include name="Furniture_Bottom_SlidesOver">
+        <animation effect="slide" start="0" end="-80" tween="back" easing="out" time="400" condition="$EXP[Exp_FurnitureBusy_Bottom_SlidesOver]">Conditional</animation>
+    </include>
+
+    <include name="Furniture_Reposition">
+        <animation effect="slide" start="0" end="0,-70" time="300" tween="sine" easing="inout" condition="Window.IsActive(DialogSeekBar.xml) + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + ![Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(FileBrowser.xml) | Window.IsVisible(DialogContextMenu.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1149) | Window.IsVisible(1193)]">Conditional</animation>
+        <animation effect="slide" start="0" end="0,-80" time="300" tween="sine" easing="inout" condition="[Window.IsVisible(videoosd) | Window.IsVisible(musicosd)] + [Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + ![Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(FileBrowser.xml) | Window.IsVisible(DialogContextMenu.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1149) | Window.IsVisible(1193)]">Conditional</animation>
     </include>
     <include name="_Furniture_Bottom_Right">
         <control type="group">
@@ -62,6 +85,7 @@
                 <include>Dimension_Furniture_Gutters</include>
                 <control type="group">
                     <visible>Skin.HasSetting(Furniture.DisableNowPlaying) | !Player.HasMedia</visible>
+                    <include>Furniture_Bottom_SlidesOver</include>
                     <include content="Info_Studio" condition="![Skin.HasSetting(Furniture.EnableClock) | $EXP[Exp_Furniture_PVR]]">
                         <centertop>50%</centertop>
                         <visible>!$EXP[Exp_SettingsDialogs]</visible>
@@ -181,6 +205,7 @@
                 <height>50</height>
                 <width>50</width>
                 <right>20</right>
+                <animation effect="fade" start="100" end="0" time="200" condition="$EXP[Exp_FurnitureBusy_Bottom_SlidesOver]">Conditional</animation>
                 <include content="Info_FooterItemIcon">
                     <param name="icon">$VAR[Image_NowPlaying_PlayPause]</param>
                     <param name="centered">true</param>
@@ -299,7 +324,7 @@
         </definition>
     </include>
 
-    <include name="Furniture_Right_SlidingFade">
+    <include name="Furniture_Right_SlidingFade_Top">
         <animation effect="slide" start="0" end="-80" tween="back" easing="out" time="400" reversible="false" condition="[!$EXP[Exp_View_562] + [Window.IsVisible(volumebar) | Window.IsVisible(DialogBusy.xml) | [Window.IsVisible(1190) + !$EXP[Exp_InfoDialogs]]]]">Conditional</animation>
         <animation effect="slide" start="-80" end="0" tween="back" easing="out" time="400" reversible="false" condition="![!$EXP[Exp_View_562] + [Window.IsVisible(volumebar) | Window.IsVisible(DialogBusy.xml) | [Window.IsVisible(1190) + !$EXP[Exp_InfoDialogs]]]]">Conditional</animation>
         <animation effect="fade" start="100" end="0" time="200" reversible="false" condition="[Window.IsVisible(DialogNotification.xml) | Window.IsActive(DialogExtendedProgressBar.xml)]">Conditional</animation>
@@ -323,7 +348,7 @@
                 <right>view_pad</right>
                 <height>view_bar</height>
                 <include condition="$PARAM[include_topbar_animation]">Animation_View_Topbar</include>
-                <include>Furniture_Right_SlidingFade</include>
+                <include condition="!$EXP[Exp_FurnitureBusy_IsBottom]">Furniture_Right_SlidingFade_Top</include>
                 <animation effect="fade" start="0" end="100" delay="600" time="1" reversible="true" condition="$PARAM[info_hide]">WindowOpen</animation>
                 <animation effect="slide" start="0" end="0,-40" tween="sine" easing="in" time="200" delay="200" reversible="false" condition="$EXP[Exp_View_562]">Conditional</animation>
                 <animation effect="slide" start="0,-40" end="0" tween="sine" easing="in" time="200" delay="200" reversible="false" condition="!$EXP[Exp_View_562]">Conditional</animation>
@@ -517,7 +542,12 @@
     <include name="Furniture_Busy_Group_Background">
         <definition>
             <control type="group">
-                <top>-320</top>
+                <include content="Object_Top" condition="!$EXP[Exp_FurnitureBusy_IsBottom]">
+                    <param name="top">-320</param>
+                </include>
+                <include content="Object_Bottom" condition="$EXP[Exp_FurnitureBusy_IsBottom]">
+                    <param name="bottom">-320</param>
+                </include>
                 <control type="group">
                     <include>Dialog_Background_Blur</include>
                 </control>
@@ -628,10 +658,13 @@
         <param name="minilabel_id" />
         <definition>
 
-            <include condition="$PARAM[hasbackground]">Dimension_FurnitureBusy_Tabbed</include>
-            <include condition="![$PARAM[hasbackground]]">Dimension_FurnitureBusy_Floating</include>
+            <include condition="[$PARAM[hasbackground]] + !$EXP[Exp_FurnitureBusy_IsBottom]">Dimension_FurnitureBusy_Tabbed</include>
+            <include condition="[$PARAM[hasbackground]] + $EXP[Exp_FurnitureBusy_IsBottom]">Dimension_FurnitureBusy_Tabbed_Bottom</include>
+            <include condition="![$PARAM[hasbackground]] + !$EXP[Exp_FurnitureBusy_IsBottom]">Dimension_FurnitureBusy_Floating</include>
+            <include condition="![$PARAM[hasbackground]] + $EXP[Exp_FurnitureBusy_IsBottom]">Dimension_FurnitureBusy_Floating_Bottom</include>
+            <include condition="$EXP[Exp_FurnitureBusy_IsBottom]">Furniture_Reposition</include>
 
-            <include content="Animation_SlideIn_Dialog">
+            <include content="Animation_SlideIn_Furniture">
                 <param name="visible_delay">$PARAM[visible_delay]</param>
                 <param name="visible_condition">$PARAM[visible_condition]</param>
                 <param name="windowopen_delay">$PARAM[windowopen_delay]</param>
