@@ -197,6 +197,7 @@
         <control type="group">
             <visible>Player.HasMedia</visible>
             <visible>!Player.HasVideo | !Skin.HasSetting(Background.DisableVideo)</visible>
+            <width>720</width>
             <right>-20</right>
             <height>80</height>
             <centertop>50%</centertop>
@@ -244,45 +245,13 @@
                 </control>
             </control>
             <control type="group">
-                <height>80</height>
-                <centertop>50%</centertop>
-                <include>Furniture_NowPlaying_Text</include>
+                <right>0</right>
+                <include content="Furniture_Busy_FloatingText">
+                    <param name="mainlabel">$VAR[Label_NowPlayingTitle]</param>
+                    <param name="minilabel">$VAR[Label_NowPlayingSubLabel]</param>
+                </include>
             </control>
         </control>
-    </include>
-
-    <include name="Furniture_NowPlaying_Text">
-        <param name="title_w">720</param>
-        <param name="sublabel_w">720</param>
-        <param name="visible">true</param>
-        <definition>
-            <control type="group">
-                <visible>$PARAM[visible]</visible>
-                <right>100</right>
-                <control type="grouplist">
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <include content="Object_InfoCircle_Text_Top">
-                        <width max="$PARAM[title_w]">auto</width>
-                        <label>$VAR[Label_NowPlayingTitle]</label>
-                    </include>
-                </control>
-                <control type="grouplist">
-                    <orientation>horizontal</orientation>
-                    <align>right</align>
-                    <itemgap>8</itemgap>
-                    <include content="Furniture_Line_Divider">
-                        <param name="align">right</param>
-                        <param name="width">320</param>
-                    </include>
-                    <include content="Object_InfoCircle_Text_Sub">
-                        <param name="font">font_hint_bold</param>
-                        <label>$VAR[Label_NowPlayingSubLabel]</label>
-                        <width max="$PARAM[sublabel_w]">auto</width>
-                    </include>
-                </control>
-            </control>
-        </definition>
     </include>
 
     <include name="Furniture_Bottom_Left">
@@ -558,36 +527,20 @@
         </definition>
     </include>
 
-    <include name="Furniture_Busy_Text">
-        <definition>
-            <control type="group">
-                <left>20</left>
-                <right>80</right>
-                <include content="Object_InfoCircle_Text_Top">
-                    <param name="id">$PARAM[mainlabel_id]</param>
-                    <label>$PARAM[mainlabel]</label>
-                    <textcolor>dialog_fg_90</textcolor>
-                </include>
-                <include content="Object_InfoCircle_Text_Sub">
-                    <param name="id">$PARAM[minilabel_id]</param>
-                    <param name="font">font_hint_bold</param>
-                    <label>$PARAM[minilabel]</label>
-                    <textcolor>dialog_fg_70</textcolor>
-                </include>
-            </control>
-        </definition>
-    </include>
-
     <include name="Furniture_Busy_FloatingText">
+        <param name="flipped">false</param>
         <definition>
             <control type="group">
                 <left>20</left>
                 <right>100</right>
                 <control type="grouplist">
                     <orientation>horizontal</orientation>
+                    <include content="Object_Align" condition="[$PARAM[flipped]]">
+                        <param name="align">left</param>
+                    </include>
                     <align>right</align>
                     <itemgap>8</itemgap>
-                    <include content="Furniture_Line_Divider">
+                    <include content="Furniture_Line_Divider" condition="![$PARAM[flipped]]">
                         <param name="align">right</param>
                         <param name="width">320</param>
                     </include>
@@ -597,10 +550,17 @@
                         <shadowcolor>main_bg_30</shadowcolor>
                         <label>$PARAM[minilabel]</label>
                         <width>auto</width>
+                        <include content="Object_Align" condition="[$PARAM[flipped]]">
+                            <param name="align">left</param>
+                        </include>
                         <align>right</align>
                         <height>40</height>
                         <centerbottom>25</centerbottom>
                     </control>
+                    <include content="Furniture_Line_Divider" condition="[$PARAM[flipped]]">
+                        <param name="align">left</param>
+                        <param name="width">320</param>
+                    </include>
                 </control>
                 <control type="label" id="$PARAM[mainlabel_id]">
                     <height>40</height>
@@ -609,6 +569,9 @@
                     <textcolor>main_fg_90</textcolor>
                     <shadowcolor>main_bg_30</shadowcolor>
                     <label>$PARAM[mainlabel]</label>
+                    <include content="Object_Align" condition="[$PARAM[flipped]]">
+                        <param name="align">left</param>
+                    </include>
                     <align>right</align>
                 </control>
             </control>
@@ -671,14 +634,8 @@
                 <param name="windowopen_condition">$PARAM[windowopen_condition]</param>
             </include>
 
-            <include content="Furniture_Busy_Text" condition="$PARAM[haslabel] + $PARAM[hasbackground]">
-                <param name="mainlabel_id">$PARAM[mainlabel_id]</param>
-                <param name="mainlabel">$PARAM[mainlabel]</param>
-                <param name="minilabel_id">$PARAM[minilabel_id]</param>
-                <param name="minilabel">$PARAM[minilabel]</param>
-            </include>
-
-            <include content="Furniture_Busy_FloatingText" condition="$PARAM[haslabel] + ![$PARAM[hasbackground]]">
+            <include content="Furniture_Busy_FloatingText" condition="$PARAM[haslabel]">
+                <param name="flipped">$PARAM[hasbackground]</param>
                 <param name="mainlabel_id">$PARAM[mainlabel_id]</param>
                 <param name="mainlabel">$PARAM[mainlabel]</param>
                 <param name="minilabel_id">$PARAM[minilabel_id]</param>
