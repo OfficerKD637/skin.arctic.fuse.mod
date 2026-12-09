@@ -184,9 +184,8 @@
         <include>DialogInfo_FileProperties_Onload</include>
         <onload>SetProperty(Poster,$ESCVAR[Image_Poster],managevideoversions)</onload>
         <onload>SetProperty(Poster,$ESCVAR[Image_Poster],managevideoextras)</onload>
-        <!-- 12015 and 12016 are SelectVideoVersion and SelectVideoExtra, Kodi 21 windows -->
-        <onload>SetProperty(Poster,$ESCVAR[Image_Poster],12015)</onload>
-        <onload>SetProperty(Poster,$ESCVAR[Image_Poster],12016)</onload>
+        <onload>SetProperty(Poster,$ESCVAR[Image_Poster],selectvideoversion)</onload>
+        <onload>SetProperty(Poster,$ESCVAR[Image_Poster],selectvideoextra)</onload>
         <onload condition="String.IsEmpty(Skin.String(VideoInfo.PersonCredits.SortKey))">Skin.SetString(VideoInfo.PersonCredits.SortKey,popular)</onload>
         <onload condition="String.IsEmpty(Skin.String(VideoInfo.Year.SortKey))">Skin.SetString(VideoInfo.Year.SortKey,popularity)</onload>
         <onload condition="String.IsEmpty(Skin.String(VideoInfo.Genre.SortKey))">Skin.SetString(VideoInfo.Genre.SortKey,popularity)</onload>
@@ -2575,6 +2574,7 @@
         <onfocus condition="$EXP[Exp_TMDbHelper_IsData] + String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,Trakt)">SetProperty(DetailsView,Reviews)</onfocus>
         <onfocus condition="String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[39123])">SetProperty(DetailsView,Artwork)</onfocus>
         <onfocus condition="!$EXP[Exp_TMDbHelper_IsData] + [String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[20410]) | String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,YouTube) | String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,Trakt)]">ClearProperty(DetailsView)</onfocus>
+        <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
         <onfocus>ClearProperty(ReviewsActive)</onfocus>
         <include>DialogInfo_ButtonGroup_OnDown</include>
     </include>
@@ -2611,7 +2611,6 @@
                 <height>160</height>
                 <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
                 <onback>Dialog.Close(movieinformation)</onback>
-                <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
 
                 <include content="DialogInfo_Button_Expanded">
                     <param name="backing">true</param>
@@ -2628,6 +2627,7 @@
 
                     <onfocus>ClearProperty(DetailsView)</onfocus>
                     <onfocus>ClearProperty(ReviewsActive)</onfocus>
+                    <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
 
                     <include content="Action_VideoInfo_Main_OnDown" condition="$EXP[Exp_TMDbHelper_IsData]">
                         <param name="condition">[True]</param>
