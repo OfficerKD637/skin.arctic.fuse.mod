@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <include name="DialogInfo_ButtonGroup_Recommendations">
+        <control type="group">
+            <include>Animation_Home_Topbar</include>
+            <include content="DialogInfo_ButtonGroup_Basic">
+                <param name="include">Items_PersonCredits</param>
+                <param name="vertical">true</param>
+                <param name="id">303</param>
+            </include>
+        </control>
+    </include>
+
+    <include name="DialogInfo_Recommendations_BackgroundLoader">
+        <include content="View_Bumper">
+            <param name="groupid">5000</param>
+        </include>
+
+        <include content="Object_Hidden_Button">
+            <param name="id">7000</param>
+            <onfocus>SetFocus(4000)</onfocus>
+        </include>
+
+        <include>Defs_Background_Loader</include>
+    </include>
+
+    <include name="DialogInfo_Recommendations_Furniture">
+        <param name="header">$LOCALIZE[31148]</param>
+        <param name="onlist">5000</param>
+        <param name="header_visible">true</param>
+        <param name="include_homemenu">true</param>
+        <definition>
+            <include content="Home_Menu" condition="$PARAM[include_homemenu]">
+                <param name="onlist">$PARAM[onlist]</param>
+            </include>
+
+            <control type="group">
+                <include>Animation_Group_Bumper</include>
+                <control type="group">
+                    <include>Animation_View_WindowChange</include>
+                    <control type="group">
+                        <include content="Furniture_DateLabel_TopRight" condition="!Skin.HasSetting(Furniture.EnableLeftHeader)">
+                            <param name="info_hide">!Window.Previous(1105) + !Window.Previous(1185)</param>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <left>0</left>
+                        <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(SideMenu.HasFocus))" reversible="false">Conditional</animation>
+                        <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(SideMenu.HasFocus))" reversible="false">Conditional</animation>
+                        <control type="group">
+                            <visible>$PARAM[header_visible]</visible>
+                            <include content="Furniture_Top" condition="Skin.HasSetting(Furniture.EnableLeftHeader)">
+                                <param name="label">$PARAM[header]</param>
+                                <param name="include_topbar_animation">false</param>
+                            </include>
+                        </control>
+                        <control type="group">
+                            <include content="Hub_Widgets_Group_Furniture">
+                                <param name="visible">true</param>
+                                <param name="include_conditionalfade">false</param>
+                            </include>
+                        </control>
+                    </control>
+                </control>
+                <control type="group">
+                    <include>Furniture_Bottom_Right</include>
+                </control>
+            </control>
+            <include content="Hub_Widgets_HintArrows" condition="Skin.HasSetting(Views.DisableItemPeek)">
+                <param name="id">$PARAM[onlist]</param>
+                <param name="visible">true</param>
+                <param name="visible_hasnext">[False]</param>
+                <param name="visible_hasprevious">[True]</param>
+                <param name="bottom">0</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogInfo_Recommendations_Widgets_Grouplist">
+        <param name="onup">PreviousMenu</param>
+        <param name="ondown">330</param>
+        <param name="top">hub_recommendations_widgets_grouplist_t</param>
+        <param name="bottom">hub_recommendations_widgets_grouplist_b</param>
+        <param name="height">widget_tbump_h</param>
+        <definition>
+            <control type="grouplist" id="5000">
+                <onup>$PARAM[onup]</onup>
+                <ondown>$PARAM[ondown]</ondown>
+                <orientation>vertical</orientation>
+                <control type="group" id="5999">
+                    <height>$PARAM[height]</height>
+                </control>
+                <top>$PARAM[top]</top>
+                <bottom>$PARAM[bottom]</bottom>
+                <right>-120</right>
+                <nested />
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogInfo_Recommendations_Widgets">
+        <param name="include_onclick">true</param>
+        <param name="target">videos</param>
+        <definition>
+
+            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Year)) + String.IsEqual(Window.Property(Item_Type),type=movie)">
+                <param name="id">01</param>
+                <param name="label">$LOCALIZE[345]$INFO[Window.Property(Item_Year), (,)]</param>
+                <param name="visible">!String.IsEmpty(Window.Property(Item_Year))</param>
+                <param name="widgetfade_include">true</param>
+                <param name="include_movement">false</param>
+                <content target="$PARAM[target]">$INFO[Window.Property(Item_Year),plugin://plugin.video.themoviedb.helper/?info=discover&amp;primary_release_year=,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
+                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
+                    <param name="id">5001</param>
+                </include>
+            </include>
+
+            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Year)) + String.IsEqual(Window.Property(Item_Type),type=tv)">
+                <param name="id">01</param>
+                <param name="label">$LOCALIZE[345]$INFO[Window.Property(Item_Year), (,)]</param>
+                <param name="visible">!String.IsEmpty(Window.Property(Item_Year))</param>
+                <param name="widgetfade_include">true</param>
+                <param name="include_movement">false</param>
+                <content target="$PARAM[target]">$INFO[Window.Property(Item_Year),plugin://plugin.video.themoviedb.helper/?info=discover&amp;first_air_date_year=,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
+                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
+                    <param name="id">5001</param>
+                </include>
+            </include>
+
+            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Genre_Title))">
+                <param name="id">02</param>
+                <param name="label">$LOCALIZE[515]$INFO[Window.Property(Genre_Title), (,)]</param>
+                <param name="visible">!String.IsEmpty(Window.Property(Genre_Query))</param>
+                <param name="widgetfade_include">true</param>
+                <param name="include_movement">false</param>
+                <content target="$PARAM[target]">$INFO[Window.Property(Genre_Query),plugin://plugin.video.themoviedb.helper/?info=discover,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
+                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
+                    <param name="id">5002</param>
+                </include>
+            </include>
+
+            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Query))">
+                <param name="id">03</param>
+                <param name="label">$LOCALIZE[31018]$INFO[Window.Property(Item_Title), (,)]</param>
+                <param name="visible">!String.IsEmpty(Window.Property(Item_Query))</param>
+                <param name="widgetfade_include">true</param>
+                <param name="include_movement">false</param>
+                <content target="$PARAM[target]">$INFO[Window.Property(Item_Query),plugin://plugin.video.themoviedb.helper/?info=recommendations,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</content>
+                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
+                    <param name="id">5003</param>
+                </include>
+            </include>
+
+
+        </definition>
+    </include>
+
+    <include name="DialogInfo_Recommendations_InfoPanel">
+        <param name="dimensions">Dimension_Info</param>
+        <param name="include_slideup">false</param>
+        <param name="container">Container.</param>
+        <definition>
+        <control type="group">
+            <nested />
+            <include>$PARAM[dimensions]</include>
+            <include content="Info_Panel">
+                <param name="croplogo">$PARAM[croplogo]</param>
+                <param name="container">$PARAM[container]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <width>info_panel_w</width>
+                <animation effect="slide" start="0" end="0,-80" condition="!Skin.HasSetting(Furniture.EnableLeftHeader) + $PARAM[include_slideup]" reversible="false">Conditional</animation>
+            </include>
+        </control>
+        </definition>
+    </include>
+
+    <include name="DialogInfo_Recommendations_Group">
+        <param name="include_slideover">true</param>
+        <param name="include_slideover_2">false</param>
+        <definition>
+        <control type="image">
+            <left>40</left>
+            <width>1080</width>
+            <height>1080</height>
+            <visible>[ControlGroup(303).HasFocus()] | $EXP[Exp_HomeMenu_HasFocusBG]</visible>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+                <param name="time">200</param>
+            </include>
+            <include content="Animation_Fade_Out">
+                <param name="type">Hidden</param>
+                <param name="time">400</param>
+                <param name="delay">0</param>
+            </include>
+            <texture colordiffuse="$VAR[ColorBackground]">special://skin/extras/backgrounds/overlay/combined_sidemenu.png</texture>
+            <include content="Animation_View_SlideOver" condition="$PARAM[include_slideover]" />
+            <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+            <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+        </control>
+        <control type="group">
+            <include content="Animation_View_SlideOver" condition="$PARAM[include_slideover]" />
+            <animation effect="slide" start="0" end="-120" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+            <animation effect="slide" start="-120" end="0" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+            <include>Animation_View_WindowChange</include>
+            <include>Animation_Group_Bumper</include>
+            <nested />
+        </control>
+        <include content="Object_Control" condition="$PARAM[include_slideover_2]">
+            <param name="control">image</param>
+            <width>160</width>
+            <left>-120</left>
+            <visible>[ControlGroup(303).HasFocus()]</visible>
+            <include content="Animation_Fade_In">
+                <param name="type">Visible</param>
+                <param name="time">200</param>
+            </include>
+            <include content="Animation_Fade_Out">
+                <param name="type">Hidden</param>
+                <param name="time">400</param>
+                <param name="delay">0</param>
+            </include>
+            <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+            <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="[ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
+            <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
+        </include>
+        </definition>
+    </include>
+
+</includes>

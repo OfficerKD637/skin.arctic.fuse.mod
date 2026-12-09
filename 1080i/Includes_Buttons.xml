@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <include name="Button_Divider_Label">
+        <definition>
+            <control type="label" id="$PARAM[id]">
+                <nested />
+                <align>left</align>
+                <font>font_hint_bold</font>
+                <top>40</top>
+                <height>40</height>
+                <textoffsetx>20</textoffsetx>
+                <textcolor>dialog_fg_30</textcolor>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Dialog_Setting">
+        <param name="control">button</param>
+        <param name="dialog">true</param>
+        <param name="istext">false</param>
+        <param name="top">-80</param>
+        <param name="font">font_main</param>
+        <definition>
+            <include content="Button_Dialog">
+                <param name="id">$PARAM[id]</param>
+                <param name="groupid">$PARAM[groupid]</param>
+                <param name="control">$PARAM[control]</param>
+                <param name="dialog">$PARAM[dialog]</param>
+                <param name="label">$PARAM[label]</param>
+                <param name="icon">$PARAM[icon]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="istext">$PARAM[istext]</param>
+                <param name="has_label2">$PARAM[has_label2]</param>
+                <param name="label2">$PARAM[label2]</param>
+                <label>$PARAM[label]</label>
+                <label2>$PARAM[label2]</label2>
+                <texturenofocus />
+                <nested />
+            </include>
+        </definition>
+    </include>
+
+    <include name="Button_Dialog">
+        <param name="control">button</param>
+        <param name="dialog">true</param>
+        <param name="istext">false</param>
+        <param name="image_visible">true</param>
+        <param name="text_visible">true</param>
+        <definition>
+            <include content="Button_Control">
+                <param name="id">$PARAM[id]</param>
+                <param name="control">$PARAM[control]</param>
+                <param name="dialog">$PARAM[dialog]</param>
+                <radioposx>-2</radioposx>
+                <font />
+                <nested />
+            </include>
+            <include content="Button_Image" condition="![$PARAM[istext]]">
+                <param name="id">$PARAM[groupid]</param>
+                <param name="buttonid">$PARAM[id]</param>
+                <param name="visible">$PARAM[image_visible]</param>
+                <param name="icon">$PARAM[icon]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="has_label2">$PARAM[has_label2]</param>
+                <param name="label2">$PARAM[label2]</param>
+            </include>
+            <include content="Button_Label" condition="$PARAM[istext]">
+                <param name="id">$PARAM[groupid]</param>
+                <param name="buttonid">$PARAM[id]</param>
+                <param name="visible">$PARAM[text_visible]</param>
+                <param name="label">$PARAM[label]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="top">$PARAM[top]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="has_label2">$PARAM[has_label2]</param>
+                <param name="label2">$PARAM[label2]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Button_Control">
+        <param name="control">button</param>
+        <param name="dialog">false</param>
+        <param name="window" />
+        <param name="reload">false</param>
+        <param name="slevel">0</param>
+        <definition>
+            <control type="$PARAM[control]" id="$PARAM[baseid]$PARAM[id]">
+                <nested />
+                <align>left</align>
+                <font>font_main</font>
+                <height>80</height>
+                <textoffsetx>80</textoffsetx>
+                <include condition="$PARAM[dialog]">defs_dialog_$PARAM[control]</include>
+                <include content="Settings_Button_$PARAM[window]">
+                    <param name="id">$PARAM[id]</param>
+                    <param name="baseid">$PARAM[baseid]</param>
+                    <param name="reload">$PARAM[reload]</param>
+                    <param name="slevel">$PARAM[slevel]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Label_Controls_Objects">
+        <param name="visible">true</param>
+        <definition>
+            <control type="$PARAM[control]">
+                <aligny>center</aligny>
+                <align>$PARAM[align]</align>
+                <font>$PARAM[font]</font>
+                <textcolor>dialog_fg_70</textcolor>
+                <label>$PARAM[label]</label>
+                <visible>!Control.HasFocus($PARAM[buttonid])</visible>
+                <visible>$PARAM[visible]</visible>
+            </control>
+            <control type="$PARAM[control]">
+                <aligny>center</aligny>
+                <align>$PARAM[align]</align>
+                <font>$PARAM[font]</font>
+                <textcolor>$VAR[ColorSelected]</textcolor>
+                <label>$PARAM[label]</label>
+                <visible>Control.HasFocus($PARAM[buttonid])</visible>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Label_Controls">
+        <param name="control">textbox</param>
+        <param name="font">font_mini_bold</param>
+        <param name="left">20</param>
+        <param name="has_label2">false</param>
+        <definition>
+            <control type="group">
+                <left>$PARAM[left]</left>
+                <control type="group">
+                    <centertop>50%</centertop>
+                    <left>60</left>
+                    <height>80</height>
+                    <right>30</right>
+                    <include content="Button_Label_Controls_Objects" condition="![$PARAM[has_label2]]">
+                        <param name="control">$PARAM[control]</param>
+                        <param name="font">$PARAM[font]</param>
+                        <param name="label">$PARAM[label]</param>
+                        <param name="buttonid">$PARAM[buttonid]</param>
+                        <param name="align">left</param>
+                        <param name="visible">$PARAM[visible]</param>
+                    </include>
+                    <include content="Button_Label_Controls_Objects" condition="$PARAM[has_label2]">
+                        <param name="control">label</param>
+                        <param name="font">$PARAM[font]</param>
+                        <param name="label">$PARAM[label]</param>
+                        <param name="buttonid">$PARAM[buttonid]</param>
+                        <param name="align">left</param>
+                        <param name="visible">$PARAM[visible]</param>
+                    </include>
+                    <include content="Button_Label_Controls_Objects" condition="$PARAM[has_label2]">
+                        <param name="control">label</param>
+                        <param name="font">$PARAM[font]</param>
+                        <param name="label">$PARAM[label2]</param>
+                        <param name="buttonid">$PARAM[buttonid]</param>
+                        <param name="align">right</param>
+                        <param name="visible">$PARAM[visible]</param>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Image">
+        <param name="top">-100</param>
+        <param name="left">20</param>
+        <param name="visible">true</param>
+        <param name="getlabel">true</param>
+        <definition>
+            <control type="group" id="$PARAM[id]">
+                <top>$PARAM[top]</top>
+                <height>80</height>
+                <visible>Control.IsVisible($PARAM[buttonid])</visible>
+                <visible>$PARAM[visible]</visible>
+                <control type="group">
+                    <centertop>50%</centertop>
+                    <left>$PARAM[left]</left>
+                    <width>40</width>
+                    <height>40</height>
+                    <control type="image">
+                        <bordersize>icon_home_bordersize</bordersize>
+                        <texture colordiffuse="dialog_fg_70">$PARAM[icon]</texture>
+                        <visible>!Control.HasFocus($PARAM[buttonid])</visible>
+                    </control>
+                    <control type="image">
+                        <bordersize>icon_home_bordersize</bordersize>
+                        <texture colordiffuse="$VAR[ColorSelected]">$PARAM[icon]</texture>
+                        <visible>Control.HasFocus($PARAM[buttonid])</visible>
+                    </control>
+                </control>
+                <include content="Button_Label_Controls" condition="$PARAM[getlabel]">
+                    <param name="label">$INFO[Control.GetLabel($PARAM[buttonid])]</param>
+                    <param name="buttonid">$PARAM[buttonid]</param>
+                    <param name="font">$PARAM[font]</param>
+                    <param name="top">$PARAM[top]</param>
+                    <param name="left">$PARAM[left]</param>
+                    <param name="has_label2">$PARAM[has_label2]</param>
+                    <param name="label2">$PARAM[label2]</param>
+                    <param name="visible">$PARAM[visible]</param>
+                </include>
+                <include content="Button_Label_Controls" condition="![$PARAM[getlabel]]">
+                    <param name="label">$PARAM[label]</param>
+                    <param name="buttonid">$PARAM[buttonid]</param>
+                    <param name="font">$PARAM[font]</param>
+                    <param name="top">$PARAM[top]</param>
+                    <param name="left">$PARAM[left]</param>
+                    <param name="has_label2">$PARAM[has_label2]</param>
+                    <param name="label2">$PARAM[label2]</param>
+                    <param name="visible">$PARAM[visible]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Label">
+        <param name="top">-100</param>
+        <definition>
+            <control type="group" id="$PARAM[id]">
+                <top>$PARAM[top]</top>
+                <height>80</height>
+                <visible>Control.IsVisible($PARAM[buttonid])</visible>
+                <visible>$PARAM[visible]</visible>
+                <include content="Button_Label_Controls">
+                    <param name="label">$PARAM[label]</param>
+                    <param name="buttonid">$PARAM[buttonid]</param>
+                    <param name="font">$PARAM[font]</param>
+                    <param name="has_label2">$PARAM[has_label2]</param>
+                    <param name="label2">$PARAM[label2]</param>
+                    <param name="visible">$PARAM[visible]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Button_Underline_Switcher">
+        <param name="control">togglebutton</param>
+        <definition>
+            <control type="$PARAM[control]" id="$PARAM[id]">
+                <nested />
+                <width>auto</width>
+                <aligny>top</aligny>
+                <textoffsetx>0</textoffsetx>
+                <font>font_main_bold</font>
+                <textcolor>dialog_fg_30</textcolor>
+                <focusedcolor>dialog_fg_100</focusedcolor>
+                <include>Texture_Highlight_Underline_H</include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="ButtonMenu_Side_Button">
+        <param name="vertical">true</param>
+        <param name="textcolor">dialog_fg</param>
+        <param name="id_prefix">0</param>
+        <param name="groupid_prefix">1</param>
+        <param name="baseid">9</param>
+        <param name="include_slide">false</param>
+        <param name="include_hintlabel">!Skin.HasSetting(Options.DisableButtonLabels)</param>
+        <definition>
+            <include content="DialogInfo_Button">
+                <param name="vertical">$PARAM[vertical]</param>
+                <param name="itemgap">$PARAM[itemgap]</param>
+                <param name="id">$PARAM[baseid]$PARAM[id_prefix]$PARAM[id]</param>
+                <param name="groupid">$PARAM[baseid]$PARAM[groupid_prefix]$PARAM[id]</param>
+                <param name="label">$PARAM[label]</param>
+                <param name="icon">$PARAM[icon]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="nf_opacity">$PARAM[nf_opacity]</param>
+                <param name="db_opacity">$PARAM[db_opacity]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="control">$PARAM[control]</param>
+                <param name="radioround">$PARAM[radioround]</param>
+                <param name="radiocross">$PARAM[radiocross]</param>
+                <param name="radiocheck">$PARAM[radiocheck]</param>
+                <param name="include_slide">$PARAM[include_slide]</param>
+                <param name="include_hintlabel">$PARAM[include_hintlabel]</param>
+                <include content="DialogInfo_Button_HintLabel" condition="![$PARAM[include_hintlabel]]">
+                    <param name="textcolor">$PARAM[textcolor]</param>
+                    <param name="label">$PARAM[label]</param>
+                </include>
+                <nested />
+            </include>
+        </definition>
+    </include>
+
+    <include name="ButtonMenu_Menu_Button">
+        <param name="bordersize">16</param>
+        <definition>
+            <include content="Settings_Button">
+                <param name="id">$PARAM[id]</param>
+                <param name="control">$PARAM[control]</param>
+                <visible>Control.IsEnabled($PARAM[id])</visible>
+                <textoffsetx>40</textoffsetx>
+                <textwidth>356</textwidth>
+                <radioposx>340</radioposx>
+                <textcolor>dialog_fg_70</textcolor>
+                <selectedcolor>dialog_fg_70</selectedcolor>
+                <nested />
+            </include>
+            <control type="group" id="$PARAM[groupid]">
+                <width>80</width>
+                <height>80</height>
+                <top>-80</top>
+                <right>20</right>
+                <visible>Control.IsEnabled($PARAM[id]) + Control.IsVisible($PARAM[id])</visible>
+
+                <control type="group">
+                    <height>40</height>
+                    <width>40</width>
+                    <centerleft>50%</centerleft>
+                    <centertop>50%</centertop>
+                    <control type="image">
+                        <bordersize>icon_home_bordersize</bordersize>
+                        <bordersize>$PARAM[bordersize]</bordersize>
+                        <aspectratio align="right">keep</aspectratio>
+                        <texture colordiffuse="dialog_fg_70">$PARAM[icon]</texture>
+                        <visible>!Control.HasFocus($PARAM[id])</visible>
+                    </control>
+                    <control type="image">
+                        <bordersize>icon_home_bordersize</bordersize>
+                        <bordersize>$PARAM[bordersize]</bordersize>
+                        <aspectratio align="right">keep</aspectratio>
+                        <texture colordiffuse="$VAR[ColorSelected]">$PARAM[icon]</texture>
+                        <visible>Control.HasFocus($PARAM[id])</visible>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="_ButtonMenu_Special_Button">
+        <definition>
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <control type="group">
+                    <centertop>50%</centertop>
+                    <height>80</height>
+                    <control type="label">
+                        <font>font_main_bold</font>
+                        <height>40</height>
+                        <include content="Object_Left" condition="$PARAM[icon_withtext]">
+                            <param name="left">100</param>
+                        </include>
+                        <include content="Object_Right" condition="![$PARAM[icon_withtext]]">
+                            <param name="right">100</param>
+                        </include>
+                        <left>40</left>
+                        <right>40</right>
+                        <top>0</top>
+                        <textcolor>$PARAM[textcolor]</textcolor>
+                        <label>$PARAM[toplabel]</label>
+                    </control>
+                    <control type="label">
+                        <font>font_main</font>
+                        <height>40</height>
+                        <include content="Object_Right" condition="![$PARAM[icon_withtext]]">
+                            <param name="right">100</param>
+                        </include>
+                        <left>40</left>
+                        <right>40</right>
+                        <bottom>0</bottom>
+                        <textcolor>$PARAM[textcolor]</textcolor>
+                        <label>$PARAM[sublabel]</label>
+                    </control>
+
+                    <control type="group">
+                        <width>80</width>
+                        <height>80</height>
+
+                        <include content="Object_Right" condition="!$PARAM[icon_withtext]">
+                            <param name="right">20</param>
+                        </include>
+                        <include content="Object_CenterTop" condition="!$PARAM[icon_withtext]">
+                            <param name="centertop">50%</param>
+                        </include>
+
+                        <include content="Object_CenterLeft" condition="$PARAM[icon_withtext]">
+                            <param name="centerleft">60</param>
+                        </include>
+                        <include content="Object_CenterTop" condition="$PARAM[icon_withtext]">
+                            <param name="centertop">20</param>
+                        </include>
+
+                        <include content="Object_Control" condition="!$PARAM[icon_buttonstyle]">
+                            <param name="control">image</param>
+                            <bordersize>$PARAM[icon_bordersize]</bordersize>
+                            <texture colordiffuse="$PARAM[icon_colordiffuse]" diffuse="diffuse/circle/circle_120.png">$PARAM[icon]</texture>
+                        </include>
+
+                        <include content="Object_Control" condition="$PARAM[icon_buttonstyle]">
+                            <param name="control">group</param>
+                            <centerleft>50%</centerleft>
+                            <centertop>50%</centertop>
+                            <height>50</height>
+                            <width>50</width>
+                            <control type="image">
+                                <include content="Dimension_Padding">
+                                    <param name="pad">-40</param>
+                                </include>
+                                <bordersize>38</bordersize>
+                                <colordiffuse>$PARAM[textcolor]</colordiffuse>
+                                <texture>diffuse/circle/circle_50.png</texture>
+                            </control>
+                            <include content="Object_InfoCircle_Image">
+                                <param name="bordersize">0</param>
+                                <param name="aspectratio">scale</param>
+                                <param name="colordiffuse">white</param>
+                                <param name="icon">$PARAM[icon]</param>
+                            </include>
+                        </include>
+                    </control>
+                </control>
+                <include content="Object_Control" condition="Skin.HasSetting(Glass.EnableBorders)">
+                    <param name="control">image</param>
+                    <texture colordiffuse="dialog_fg_12" border="40">common/menu-outline.png</texture>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="ButtonMenu_Special_Button">
+        <param name="icon_withtext">false</param>
+        <param name="textcolor">dialog_fg_70</param>
+        <param name="icon_colordiffuse">dialog_fg_70</param>
+        <param name="icon_colordiffuse_fo">$VAR[ColorSelected]</param>
+        <param name="icon_buttonstyle">false</param>
+        <definition>
+            <control type="group">
+
+                <nested />
+                <height>130</height>
+
+                <include content="_ButtonMenu_Special_Button">
+                    <param name="toplabel">$PARAM[toplabel]</param>
+                    <param name="sublabel">$PARAM[sublabel]</param>
+                    <param name="textcolor">$PARAM[textcolor]</param>
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="icon_colordiffuse">$PARAM[icon_colordiffuse]</param>
+                    <param name="icon_bordersize">$PARAM[icon_bordersize]</param>
+                    <param name="icon_withtext">$PARAM[icon_withtext]</param>
+                    <param name="icon_buttonstyle">$PARAM[icon_buttonstyle]</param>
+                    <param name="visible">!Control.HasFocus($PARAM[id])</param>
+                </include>
+
+                <include content="_ButtonMenu_Special_Button">
+                    <param name="toplabel">$PARAM[toplabel]</param>
+                    <param name="sublabel">$PARAM[sublabel]</param>
+                    <param name="textcolor">$VAR[ColorSelected]</param>
+                    <param name="icon">$PARAM[icon]</param>
+                    <param name="icon_colordiffuse">$PARAM[icon_colordiffuse_fo]</param>
+                    <param name="icon_bordersize">$PARAM[icon_bordersize]</param>
+                    <param name="icon_withtext">$PARAM[icon_withtext]</param>
+                    <param name="icon_buttonstyle">$PARAM[icon_buttonstyle]</param>
+                    <param name="visible">Control.HasFocus($PARAM[id])</param>
+                </include>
+
+            </control>
+        </definition>
+    </include>
+
+</includes>

@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <includes>
 
+    <include name="Action_DialogInfo_Button_Modular_Wall">
+        <onclick condition="!String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[207])">SetFocus(400$PARAM[id])</onclick>
+    </include>
+
     <include name="DialogInfo_Main_Group_Wall">
         <visible>![ControlGroup(5000).HasFocus() | [$EXP[Exp_ListItem_IsPerson] + ControlGroup(303).HasFocus()]]</visible>
         <include content="Animation_Zoom_Out">
@@ -1353,6 +1357,7 @@
             <param name="right">80</param>
         </include>
     </include>
+
     <include name="_DialogInfo_VideoDetails_Wall">
         <param name="left_group_width">480</param>
         <param name="right">80</param>
@@ -1372,7 +1377,7 @@
                     <ondown>90001</ondown>
                     <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
 
-                    <include content="DialogInfo_Button_Expansion">
+                    <include content="DialogInfo_Button_Expanded">
                         <param name="backing">true</param>
                         <param name="label">$VAR[Label_DialogInfo_PlayButton]</param>
                         <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
@@ -1411,7 +1416,7 @@
                     </include>
 
                     <!-- Options -->
-                    <include content="DialogInfo_Button_Expansion">
+                    <include content="DialogInfo_Button_Expanded">
                         <param name="id">4006</param>
                         <param name="groupid">4106</param>
                         <param name="sliceid">4206</param>
@@ -1646,6 +1651,7 @@
             <param name="right">80</param>
         </include>
     </include>
+
     <include name="_DialogInfo_MusicDetails_Wall">
         <definition>
             <control type="group">
@@ -1662,7 +1668,7 @@
                     <ondown>5000</ondown>
                     <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
 
-                    <include content="DialogInfo_Button_Expansion">
+                    <include content="DialogInfo_Button_Expanded">
                         <param name="backing">true</param>
                         <param name="label">$VAR[Label_DialogInfo_PlayButton]</param>
                         <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
@@ -1783,456 +1789,6 @@
         </definition>
     </include>
 
-    <include name="DialogCustomPlot_OnMove">
-        <onup>9002</onup>
-        <onleft>9002</onleft>
-        <onright>9002</onright>
-        <showonepage>false</showonepage>
-    </include>
-
-    <include name="DialogCustomPlot">
-        <param name="include_artwork">false</param>
-        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
-        <definition>
-            <include>Dialog_Dim_Overlay</include>
-            <include>DialogCustomPlot_Labels</include>
-            <control type="group">
-                <include content="Dialog_Backing" condition="![$PARAM[include_artwork]]">
-                    <param name="dialog_size">Dimension_DialogHugeMenu</param>
-                </include>
-                <include content="Dialog_Backing" condition="[$PARAM[include_artwork]]">
-                    <param name="dialog_size">Dimension_DialogFullMenu</param>
-                </include>
-
-                <!-- Content -->
-                <control type="group" id="8000">
-                    <include>Size_Dialog_Pad</include>
-
-                    <!-- Right -->
-                    <include content="Object_Control" condition="$PARAM[include_artwork]">
-                        <param name="control">group</param>
-                        <include content="Object_Right" condition="!$PARAM[flip]">
-                            <param name="right">0</param>
-                        </include>
-                        <include condition="!$PARAM[flip]">Dialog_Panel</include>
-                        <include>Size_LeftGroup_Large</include>
-                        <include content="DialogPlot_Artwork">
-                            <param name="poster_icon">$VAR[Image_1128_Poster]</param>
-                            <param name="square_icon">$VAR[Image_1128_Icon]</param>
-                            <param name="c_logo_icon">$VAR[Image_1128_Clearlogo]</param>
-                        </include>
-                    </include>
-
-                    <!-- Left -->
-                    <control type="group">
-                        <include condition="!$PARAM[flip] + $PARAM[include_artwork]">Size_RightGroup_Flipped_Large</include>
-                        <include condition="$PARAM[flip] + $PARAM[include_artwork]">Size_RightGroup_Large</include>
-                        <include condition="$PARAM[flip] + $PARAM[include_artwork]">Dialog_Panel</include>
-                        <control type="group">
-                            <include content="DialogCustomPlot_Textbox">
-                                <param name="head_id">9999</param>
-                                <param name="header">$VAR[Label_Overlay_Header_1128_PlotBox]</param>
-                                <param name="header_right">200</param>
-                                <param name="textbox">$INFO[Control.GetLabel(7006)]</param>
-                                <param name="textbox_visible">$EXP[Exp_DialogCustomPlot_Info_IsSelected]</param>
-                                <param name="include_plotbox">DialogCustomPlot_Plotbox</param>
-                                <param name="plotbox_visible">$EXP[Exp_DialogCustomPlot_Details_IsLoaded]</param>
-                                <param name="include_movement">DialogCustomPlot_OnMove</param>
-                                <param name="include_divider">String.IsEmpty(Window.Property(path))</param>
-                                <param name="include_top">!String.IsEmpty(Window.Property(path))</param>
-                                <param name="include_closebutton">String.IsEmpty(Window.Property(path))</param>
-                                <param name="closebutton_onmove">9002</param>
-                                <param name="onback">5</param>
-                                <param name="reset_id">5</param>
-                            </include>
-                            <include condition="$PARAM[include_artwork] + !String.IsEmpty(Window.Property(tmdb_type)) + !String.IsEmpty(Window.Property(tmdb_id))">DialogCustomPlot_Lists</include>
-
-                            <include content="DialogCustomPlot_Switcher" condition="!String.IsEmpty(Window.Property(path))">
-                                <param name="reset_id">5</param>
-                            </include>
-
-                        </control>
-                    </control>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Labels">
-        <control type="label" id="7006">
-            <include>Object_Hidden_Item_Definition</include>
-            <label>$VAR[Label_Overlay_1128_PlotBox]</label>
-        </control>
-
-        <control type="label" id="7007">
-            <include>Object_Hidden_Item_Definition</include>
-            <label>$VAR[DialogCustomPlot_SelectedTab]</label>
-        </control>
-    </include>
-
-    <include name="DialogCustomPlot_FocusButton">
-        <include content="Object_Hidden_Button">
-            <param name="id">9002</param>
-            <onfocus condition="String.IsEmpty(Window.Property(path))">SetFocus(9001)</onfocus>
-            <onfocus condition="!String.IsEmpty(Window.Property(path))">SetFocus($INFO[Control.GetLabel(7007)])</onfocus>
-        </include>
-    </include>
-
-    <include name="DialogCustomPlot_DetailsList">
-        <include content="Object_Hidden_List">
-            <param name="id">7000</param>
-            <enable>false</enable>
-            <content limit="1">$INFO[Window.Property(tmdb_id),plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_id=,]$INFO[Window.Property(tmdb_type),&amp;tmdb_type=,]$INFO[Window.Property(season),&amp;season=,]$INFO[Window.Property(episode),&amp;episode=,]$VAR[DialogCustomPlot_DetailsList_Ratings]</content>
-        </include>
-    </include>
-
-    <variable name="DialogCustomPlot_DetailsList_Ratings">
-        <value condition="$EXP[Exp_DialogCustomPlot_IsVideo]">&amp;ratings=true</value>
-    </variable>
-
-    <include name="DialogCustomPlot_Busy">
-        <param name="visible">true</param>
-        <definition>
-            <include content="Furniture_Busy">
-                <param name="hasspinner">true</param>
-                <param name="spinspinner">true</param>
-                <param name="icon">special://skin/extras/icons/kodi.png</param>
-                <param name="spinnervisible">Skin.HasSetting(ToastNotifications.Tabbed) | [!Window.IsActive(DialogVolumeBar.xml) | Player.Muted]</param>
-                <param name="haslabel">false</param>
-                <param name="visible_delay">800</param>
-                <param name="windowopen_delay">800</param>
-                <param name="visible">[[!Window.IsActive(DialogVolumeBar.xml) | Player.Muted] + !String.IsEmpty(Window.Property(tmdb_type)) + !String.IsEmpty(Window.Property(tmdb_id)) + [Container(7000).IsUpdating | Container(7001).IsUpdating | Container(7002).IsUpdating | Container(7003).IsUpdating | Container(7004).IsUpdating | Container(7005).IsUpdating] + $PARAM[visible]]</param>
-            </include>
-        </definition>
-    </include>
-
-    <variable name="DialogCustomPlot_SelectedTab">
-        <value condition="Integer.IsEqual(Window.Property(ModeList),7001) + Control.IsVisible(9011)">9011</value>
-        <value condition="Integer.IsEqual(Window.Property(ModeList),7002) + Control.IsVisible(9012)">9012</value>
-        <value condition="Integer.IsEqual(Window.Property(ModeList),7003) + Control.IsVisible(9013)">9013</value>
-        <value condition="Integer.IsEqual(Window.Property(ModeList),7004) + Control.IsVisible(9014)">9014</value>
-        <value condition="Integer.IsEqual(Window.Property(ModeList),7005) + Control.IsVisible(9015)">9015</value>
-        <value condition="$EXP[Exp_DialogCustomPlot_Info_HasContent]">9001</value>
-        <value condition="Control.IsVisible(9011)">9011</value>
-        <value condition="Control.IsVisible(9012)">9012</value>
-        <value condition="Control.IsVisible(9013)">9013</value>
-        <value condition="Control.IsVisible(9014)">9014</value>
-        <value condition="Control.IsVisible(9015)">9015</value>
-        <value>90001</value>
-    </variable>
-
-    <include name="DialogCustomPlot_Switcher">
-        <param name="onback" />
-        <param name="close_onclick">Close</param>
-        <param name="include_person">$EXP[Exp_DialogCustomPlot_IsPerson]</param>
-        <param name="include_video">$EXP[Exp_DialogCustomPlot_IsVideo]</param>
-        <definition>
-            <control type="group">
-                <include>Size_Group_Head</include>
-                <include content="DialogCustomPlot_HeadButtons">
-                    <param name="onback">$PARAM[onback]</param>
-                    <param name="close_onclick">$PARAM[close_onclick]</param>
-                </include>
-                <control type="group">
-                    <bottom>-60</bottom>
-                    <include>Dialog_Line</include>
-                    <control type="grouplist" id="9000">
-                        <orientation>horizontal</orientation>
-                        <onup>90001</onup>
-                        <ondown condition="Control.IsVisible(7001)">SetFocus(7001,0,absolute)</ondown>
-                        <ondown condition="Control.IsVisible(7002)">SetFocus(7002,0,absolute)</ondown>
-                        <ondown condition="Control.IsVisible(7003)">SetFocus(7003,0,absolute)</ondown>
-                        <ondown condition="Control.IsVisible(7004)">SetFocus(7004,0,absolute)</ondown>
-                        <ondown condition="Control.IsVisible(7005)">SetFocus(7005,0,absolute)</ondown>
-                        <ondown condition="Control.IsVisible(61)">61</ondown>
-                        <align>left</align>
-                        <left>40</left>
-                        <right>40</right>
-                        <height>55</height>
-                        <bottom>-5</bottom>
-                        <itemgap>40</itemgap>
-                        <include content="DialogCustomPlot_Items">
-                            <param name="onback">$PARAM[onback]</param>
-                            <param name="reset_id">$PARAM[reset_id]</param>
-                            <param name="include_person">$PARAM[include_person]</param>
-                            <param name="include_video">$PARAM[include_video]</param>
-                        </include>
-                    </control>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_HeadButtons">
-        <param name="onback" />
-        <param name="close_onclick">Close</param>
-        <definition>
-            <include content="Dialog_Head_CloseButton">
-                <param name="onclick">$PARAM[close_onclick]</param>
-                <param name="onleft">90002</param>
-                <param name="onright">9002</param>
-                <param name="onup">9002</param>
-                <param name="ondown">9002</param>
-                <param name="onback">$PARAM[onback]</param>
-            </include>
-            <include content="Dialog_Head_CloseButton">
-                <param name="id">90002</param>
-                <param name="groupid">90102</param>
-                <param name="right">140</param>
-                <param name="icon">special://skin/extras/icons/info3.png</param>
-                <param name="bordersize">20</param>
-                <param name="onclick">noop</param>
-                <param name="action_include">DialogCustomPlot_Info_Action</param>
-                <param name="onleft">9002</param>
-                <param name="onright">90001</param>
-                <param name="onup">9002</param>
-                <param name="ondown">9002</param>
-                <param name="onback">$PARAM[onback]</param>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Info_Action">
-        <onclick condition="!String.IsEmpty(Window.Property(origin_dbid))">RunScript(plugin.video.themoviedb.helper,add_path=$INFO[Window.Property(path)],call_auto=1190,origin_tmdb_type=$INFO[Window.Property(origin_tmdb_type)],origin_dbid=$INFO[Window.Property(origin_dbid)],origin_season=$INFO[Window.Property(origin_season)],origin_episode=$INFO[Window.Property(origin_episode)],return)</onclick>
-        <onclick condition="String.IsEmpty(Window.Property(origin_dbid))">RunScript(plugin.video.themoviedb.helper,add_path=$INFO[Window.Property(path)],call_auto=1190,origin_tmdb_type=$INFO[Window.Property(origin_tmdb_type)],origin_tmdb_id=$INFO[Window.Property(origin_tmdb_id)],origin_season=$INFO[Window.Property(origin_season)],origin_episode=$INFO[Window.Property(origin_episode)],return)</onclick>
-        <onclick>Dialog.Close(1128,true)</onclick>
-        <onclick>Dialog.Close(1129,true)</onclick>
-        <onclick>Dialog.Close(videoosd,true)</onclick>
-        <onclick>Dialog.Close(1140,true)</onclick>
-        <onclick>Dialog.Close(1141,true)</onclick>
-        <onclick>Dialog.Close(videobookmarks,true)</onclick>
-    </include>
-
-    <include name="DialogCustomPlot_Lists">
-        <param name="include_person">$EXP[Exp_DialogCustomPlot_IsPerson]</param>
-        <param name="include_video">$EXP[Exp_DialogCustomPlot_IsVideo]</param>
-        <definition>
-            <control type="group">
-                <include>Size_Group_Body</include>
-                <control type="group">
-                    <top>60</top>
-                    <include content="DialogCustomPlot_List" condition="$PARAM[include_person]">
-                        <param name="onback">RunScript(script.skinvariables,run_executebuiltin=SetFocus(7001,0,absolute)||sleep=0.1||9011)</param>
-                        <param name="id">7001</param>
-                        <param name="tabid">9011</param>
-                        <param name="scrollbar">7011</param>
-                        <param name="path">$INFO[Window.Property(TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=stars_in_movies&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;exclude_key=genre&amp;exclude_value=Documentary / News / Talk]</param>
-                    </include>
-                    <include content="DialogCustomPlot_List" condition="$PARAM[include_person]">
-                        <param name="onback">RunScript(script.skinvariables,run_executebuiltin=SetFocus(7002,0,absolute)||sleep=0.1||9012)</param>
-                        <param name="id">7002</param>
-                        <param name="tabid">9012</param>
-                        <param name="scrollbar">7012</param>
-                        <param name="path">$INFO[Window.Property(TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=stars_in_tvshows&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1&amp;exclude_key=genre&amp;exclude_value=Documentary / News / Talk]</param>
-                    </include>
-                    <include content="DialogCustomPlot_List" condition="$PARAM[include_person]">
-                        <param name="onback">RunScript(script.skinvariables,run_executebuiltin=SetFocus(7003,0,absolute)||sleep=0.1||9013)</param>
-                        <param name="id">7003</param>
-                        <param name="tabid">9013</param>
-                        <param name="scrollbar">7013</param>
-                        <param name="path">$INFO[Window.Property(TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=crew_in_both&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=250&amp;sort_by=premiered&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</param>
-                    </include>
-                    <include content="DialogCustomPlot_List" condition="$PARAM[include_video]">
-                        <param name="onback">RunScript(script.skinvariables,run_executebuiltin=SetFocus(7004,0,absolute)||sleep=0.1||9014)</param>
-                        <param name="id">7004</param>
-                        <param name="tabid">9014</param>
-                        <param name="scrollbar">7014</param>
-                        <param name="path">$INFO[Window.Property(TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=cast&amp;tmdb_id=,&amp;limit=250]$INFO[Window.Property(tmdb_type),&amp;tmdb_type=,&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</param>
-                    </include>
-                    <include content="DialogCustomPlot_List" condition="$PARAM[include_video]">
-                        <param name="onback">RunScript(script.skinvariables,run_executebuiltin=SetFocus(7005,0,absolute)||sleep=0.1||9015)</param>
-                        <param name="id">7005</param>
-                        <param name="tabid">9015</param>
-                        <param name="scrollbar">7015</param>
-                        <param name="path">$INFO[Window.Property(TMDb_ID),plugin://plugin.video.themoviedb.helper/?info=crew&amp;tmdb_id=,&amp;limit=250]$INFO[Window.Property(tmdb_type),&amp;tmdb_type=,&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</param>
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_List">
-        <param name="onback" />
-        <definition>
-            <include content="List_DialogSelect">
-                <param name="id">$PARAM[id]</param>
-                <param name="textcolor">dialog_fg</param>
-                <param name="itemlayout_include">Layout_MediaList</param>
-                <param name="control">fixedlist</param>
-                <param name="include_detailed_labels">true</param>
-                <right>0</right>
-                <bottom>40</bottom>
-                <include>Size_Grouplist_Pad</include>
-                <focusposition>1</focusposition>
-                <movement>5</movement>
-                <pagecontrol>$PARAM[scrollbar]</pagecontrol>
-                <onright>$PARAM[scrollbar]</onright>
-                <onleft>9002</onleft>
-                <onup>9002</onup>
-                <ondown>noop</ondown>
-                <onback>$PARAM[onback]</onback>
-                <onclick>Dialog.Close(1128)</onclick>
-                <onclick>Dialog.Close(1129)</onclick>
-                <onclick>Dialog.Close(movieinformation)</onclick>
-                <onclick>Dialog.Close(musicinformation)</onclick>
-                <onclick>Dialog.Close(videoosd,true)</onclick>
-                <onclick>Dialog.Close(1140,true)</onclick>
-                <onclick>Dialog.Close(1141,true)</onclick>
-                <onclick>Dialog.Close(videobookmarks,true)</onclick>
-                <onclick>RunScript(plugin.video.themoviedb.helper,add_path=$INFO[Container($PARAM[id]).ListItem.FolderPath],call_auto=1190,origin_tmdb_type=$INFO[Window.Property(origin_tmdb_type)],origin_tmdb_id=$INFO[Window.Property(origin_tmdb_id)],origin_season=$INFO[Window.Property(origin_season)],origin_episode=$INFO[Window.Property(origin_episode)],return)</onclick>
-                <content>$PARAM[path]</content>
-                <visible allowhiddenfocus="true">Integer.IsEqual(Control.GetLabel(7007),$PARAM[tabid])</visible>
-            </include>
-            <include content="Dialog_Scrollbar_Max">
-                <param name="id">$PARAM[scrollbar]</param>
-                <param name="inset">false</param>
-                <onleft>$PARAM[id]</onleft>
-                <onright>9002</onright>
-                <onback>$PARAM[onback]</onback>
-                <visible>Control.IsVisible($PARAM[id])</visible>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Items">
-        <param name="onback" />
-        <param name="include_person">$EXP[Exp_DialogCustomPlot_IsPerson]</param>
-        <param name="include_video">$EXP[Exp_DialogCustomPlot_IsVideo]</param>
-        <definition>
-            <!-- Info -->
-            <include content="Button_Underline_Switcher">
-                <param name="vertical">true</param>
-                <param name="id">9001</param>
-                <param name="groupid">9101</param>
-                <label>$LOCALIZE[29915]</label>
-                <altlabel>$LOCALIZE[29915]</altlabel>
-                <param name="icon">special://skin/extras/icons/info2.png</param>
-                <visible>$EXP[Exp_DialogCustomPlot_Info_HasContent]</visible>
-                <usealttexture>$EXP[Exp_DialogCustomPlot_Info_IsSelected]</usealttexture>
-                <onfocus>ClearProperty(ModeList)</onfocus>
-                <onback>SetFocus($PARAM[reset_id])</onback>
-                <onback>$PARAM[onback]</onback>
-                <include>DialogCustomPlot_Info_Action</include>
-            </include>
-            <!-- Movies -->
-            <include content="DialogCustomPlot_Tab" condition="$PARAM[include_person]">
-                <param name="onback">$PARAM[onback]</param>
-                <param name="id">9011</param>
-                <param name="groupid">9111</param>
-                <param name="listid">7001</param>
-                <param name="label">$LOCALIZE[342]</param>
-                <param name="icon">special://skin/extras/icons/film.png</param>
-            </include>
-            <!-- TV Shows -->
-            <include content="DialogCustomPlot_Tab" condition="$PARAM[include_person]">
-                <param name="onback">$PARAM[onback]</param>
-                <param name="id">9012</param>
-                <param name="groupid">9112</param>
-                <param name="listid">7002</param>
-                <param name="label">$LOCALIZE[20343]</param>
-                <param name="icon">special://skin/extras/icons/tv.png</param>
-            </include>
-            <!-- Crew -->
-            <include content="DialogCustomPlot_Tab" condition="$PARAM[include_person]">
-                <param name="onback">$PARAM[onback]</param>
-                <param name="id">9013</param>
-                <param name="groupid">9113</param>
-                <param name="listid">7003</param>
-                <param name="label">$LOCALIZE[31050]</param>
-                <param name="icon">special://skin/extras/icons/director.png</param>
-            </include>
-            <!-- Cast -->
-            <include content="DialogCustomPlot_Tab" condition="$PARAM[include_video]">
-                <param name="onback">$PARAM[onback]</param>
-                <param name="id">9014</param>
-                <param name="groupid">9114</param>
-                <param name="listid">7004</param>
-                <param name="label">$LOCALIZE[206]</param>
-                <param name="icon">special://skin/extras/icons/person.png</param>
-            </include>
-            <!-- Crew -->
-            <include content="DialogCustomPlot_Tab" condition="$PARAM[include_video]">
-                <param name="onback">$PARAM[onback]</param>
-                <param name="id">9015</param>
-                <param name="groupid">9115</param>
-                <param name="listid">7005</param>
-                <param name="label">$LOCALIZE[31050]</param>
-                <param name="icon">special://skin/extras/icons/director.png</param>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Tab">
-        <definition>
-            <include content="Button_Underline_Switcher">
-                <param name="id">$PARAM[id]</param>
-                <param name="groupid">$PARAM[groupid]</param>
-                <param name="icon">$PARAM[icon]</param>
-                <label>$PARAM[label]</label>
-                <altlabel>$PARAM[label]</altlabel>
-                <usealttexture>Integer.IsEqual(Control.GetLabel(7007),$PARAM[id])</usealttexture>
-                <onfocus>SetProperty(ModeList,$PARAM[listid])</onfocus>
-                <onclick>SetFocus($PARAM[listid])</onclick>
-                <onback>$PARAM[onback]</onback>
-                <visible>!Container($PARAM[listid]).IsUpdating + Integer.IsGreater(Container($PARAM[listid]).NumItems,0)</visible>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_Plotbox_Grouplist">
-        <param name="id" />
-        <definition>
-            <control type="grouplist" id="$PARAM[id]">
-                <nested />
-                <itemgap>60</itemgap>
-                <pagecontrol>61</pagecontrol>
-                <orientation>vertical</orientation>
-                <include>Size_Group_PlotText</include>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Plotbox">
-        <include content="DialogPlot_Plotbox_Grouplist">
-            <control type="group">
-                <top>-80</top>
-                <height>0</height>
-                <visible>$EXP[Exp_DialogCustomPlot_IsVideo]</visible>
-            </control>
-            <!-- Reset focus -->
-            <control type="button" id="$PARAM[reset_id]">
-                <texturenofocus />
-                <texturefocus />
-                <height>0</height>
-                <top>-60</top>
-                <onfocus>PreviousMenu</onfocus>
-            </control>
-            <include content="Object_Control" condition="$EXP[Exp_DialogCustomPlot_IsVideo]">
-                <param name="control">group</param>
-                <left>0</left>
-                <height>60</height>
-                <include content="Info_Ratings">
-                    <param name="colordiffuse">dialog_fg</param>
-                    <param name="container">Container(7000).</param>
-                    <param name="service">C7000</param>
-                    <param name="source">Container(7000).ListItem.Property</param>
-                    <param name="source_prefix" />
-                    <param name="include_tmdbhelper">true</param>
-                    <param name="ratings_id">732</param>
-                    <param name="status">Container(7000).ListItem.Status</param>
-                    <param name="grouplist_definition">Info_Line_Dialog_Grouplist_Definition</param>
-                </include>
-            </include>
-            <include content="DialogPlot_Plotbox_TMDbHelper">
-                <param name="source">Container(7000).ListItem.Property</param>
-                <param name="source_prefix" />
-                <param name="tagline">Container(7000).ListItem.Tagline</param>
-                <param name="plot">$VAR[Label_Plot_C7000]</param>
-                <param name="plot_visible">!String.IsEmpty(Container(7000).ListItem.Plot) | !String.IsEmpty(Container(7000).ListItem.Property(biography))</param>
-            </include>
-        </include>
-    </include>
-
     <include name="DialogInfo_VideoButtons_Trailer">
         <item>
             <icon>special://skin/extras/icons/video.png</icon>
@@ -2287,6 +1843,7 @@
             <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_Artwork">
         <item>
             <label>$LOCALIZE[39123]</label>
@@ -2296,6 +1853,7 @@
             <onclick condition="[String.StartsWith(ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/) + String.IsEmpty(ListItem.DBID)]">RunScript(plugin.video.themoviedb.helper,modify_artwork,tmdb_id=$VAR[Path_InfoParams_TMDbID],tmdb_type=$VAR[Path_ContextParams_TMDbType])</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_UserRating">
         <item>
             <label>$LOCALIZE[31061]$INFO[ListItem.UserRating, (,.0)]</label>
@@ -2304,6 +1862,7 @@
             <onclick>SendClick(7)</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_Versions">
         <item>
             <label>$LOCALIZE[40000]</label>
@@ -2312,6 +1871,7 @@
             <onclick>SendClick(14)</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_Extras">
         <item>
             <label>$LOCALIZE[40211]</label>
@@ -2320,6 +1880,7 @@
             <onclick>SendClick(15)</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_Refresh">
         <item>
             <label>$LOCALIZE[184]</label>
@@ -2329,6 +1890,7 @@
             <onclick condition="[String.StartsWith(ListItem.FolderPath,plugin://plugin.video.themoviedb.helper/)]">RunScript(plugin.video.themoviedb.helper,refresh_details,tmdb_id=$VAR[Path_InfoParams_TMDbID],tmdb_type=$VAR[Path_ContextParams_TMDbType])</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_FileInfo">
         <item>
             <label>$LOCALIZE[20331] [LOWERCASE]$LOCALIZE[33029][/LOWERCASE]</label>
@@ -2337,6 +1899,7 @@
             <onclick>ActivateWindow(1133)</onclick>
         </item>
     </include>
+
     <include name="DialogInfo_VideoButtons_TVShowRatings">
         <item>
             <label>$LOCALIZE[20359] $LOCALIZE[31202]</label>

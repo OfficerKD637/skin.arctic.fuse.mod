@@ -2128,16 +2128,6 @@
             </control>
         </definition>
     </include>
-    <include name="DialogInfo_ButtonGroup_Recommendations">
-        <control type="group">
-            <include>Animation_Home_Topbar</include>
-            <include content="DialogInfo_ButtonGroup_Basic">
-                <param name="include">Items_PersonCredits</param>
-                <param name="vertical">true</param>
-                <param name="id">303</param>
-            </include>
-        </control>
-    </include>
 
     <include name="DialogInfo_ButtonGroup_OnDown">
         <!-- Cast -->
@@ -2433,7 +2423,7 @@
         </definition>
     </include>
 
-    <include name="DialogInfo_Button_Expansion">
+    <include name="DialogInfo_Button_Expanded">
         <param name="width">288</param>
         <param name="slice">96</param>
         <param name="id">4001</param>
@@ -2589,12 +2579,8 @@
         <include>DialogInfo_ButtonGroup_OnDown</include>
     </include>
 
-    <include name="Action_DialogInfo_Button_Modular_Wall">
-        <onclick condition="!String.IsEqual(Container(4900).ListItemAbsolute($PARAM[pos]).Label,$LOCALIZE[207])">SetFocus(400$PARAM[id])</onclick>
-    </include>
-
     <include name="DialogInfo_Button_Modular">
-        <include content="DialogInfo_Button_Expansion">
+        <include content="DialogInfo_Button_Expanded">
             <param name="id">400$PARAM[id]</param>
             <param name="groupid">410$PARAM[id]</param>
             <param name="sliceid">420$PARAM[id]</param>
@@ -2616,669 +2602,668 @@
 
     <!-- Additional Video Info Details not included in info line such as Director and Genres -->
     <include name="DialogInfo_VideoDetails">
-            <control type="group">
-                <left>180</left>
-                <height>80</height>
-                <control type="grouplist" id="4000">
-                    <orientation>horizontal</orientation>
-                    <top>-120</top>
-                    <height>160</height>
-                    <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
-                    <onback>Dialog.Close(movieinformation)</onback>
-                    <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
+        <control type="group">
+            <left>180</left>
+            <height>80</height>
+            <control type="grouplist" id="4000">
+                <orientation>horizontal</orientation>
+                <top>-120</top>
+                <height>160</height>
+                <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
+                <onback>Dialog.Close(movieinformation)</onback>
+                <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
 
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="backing">true</param>
-                        <param name="label">$VAR[Label_DialogInfo_PlayButton]</param>
-                        <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
+                <include content="DialogInfo_Button_Expanded">
+                    <param name="backing">true</param>
+                    <param name="label">$VAR[Label_DialogInfo_PlayButton]</param>
+                    <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
 
-                        <onclick condition="!Player.HasVideo | [Player.HasVideo + !$EXP[Exp_InfoDialogs_ResumeMedia]]">$VAR[Action_DialogInfo_PlayMedia]</onclick>
+                    <onclick condition="!Player.HasVideo | [Player.HasVideo + !$EXP[Exp_InfoDialogs_ResumeMedia]]">$VAR[Action_DialogInfo_PlayMedia]</onclick>
 
-                        <!-- Resume controls -->
-                        <onclick condition="Player.HasVideo + $EXP[Exp_InfoDialogs_ResumeMedia]">Dialog.Close(movieinformation,true)</onclick>
-                        <onclick condition="Player.HasVideo + Window.IsVisible(1190) + $EXP[Exp_InfoDialogs_ResumeMedia]">Dialog.Close(1190,true)</onclick>
-                        <onclick condition="Player.Paused + $EXP[Exp_InfoDialogs_ResumeMedia]">PlayerControl(Play)</onclick>
-                        <onclick condition="Player.HasVideo + !VideoPlayer.IsFullScreen + $EXP[Exp_InfoDialogs_ResumeMedia]">Fullscreen</onclick>
+                    <!-- Resume controls -->
+                    <onclick condition="Player.HasVideo + $EXP[Exp_InfoDialogs_ResumeMedia]">Dialog.Close(movieinformation,true)</onclick>
+                    <onclick condition="Player.HasVideo + Window.IsVisible(1190) + $EXP[Exp_InfoDialogs_ResumeMedia]">Dialog.Close(1190,true)</onclick>
+                    <onclick condition="Player.Paused + $EXP[Exp_InfoDialogs_ResumeMedia]">PlayerControl(Play)</onclick>
+                    <onclick condition="Player.HasVideo + !VideoPlayer.IsFullScreen + $EXP[Exp_InfoDialogs_ResumeMedia]">Fullscreen</onclick>
 
-                        <onfocus>ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
+                    <onfocus>ClearProperty(DetailsView)</onfocus>
+                    <onfocus>ClearProperty(ReviewsActive)</onfocus>
 
-                        <include content="Action_VideoInfo_Main_OnDown" condition="$EXP[Exp_TMDbHelper_IsData]">
-                            <param name="condition">[True]</param>
-                        </include>
-                        <ondown condition="!$EXP[Exp_TMDbHelper_IsData]">7001</ondown>
+                    <include content="Action_VideoInfo_Main_OnDown" condition="$EXP[Exp_TMDbHelper_IsData]">
+                        <param name="condition">[True]</param>
                     </include>
+                    <ondown condition="!$EXP[Exp_TMDbHelper_IsData]">7001</ondown>
+                </include>
 
-                    <!-- Button 0 -->
-                    <include content="DialogInfo_Button_Modular">
-                        <param name="id">2</param>
-                        <param name="pos">0</param>
+                <!-- Button 0 -->
+                <include content="DialogInfo_Button_Modular">
+                    <param name="id">2</param>
+                    <param name="pos">0</param>
+                </include>
+
+                <!-- Button 1 -->
+                <include content="DialogInfo_Button_Modular">
+                    <param name="id">3</param>
+                    <param name="pos">1</param>
+                </include>
+
+                <!-- Button 2 -->
+                <include content="DialogInfo_Button_Modular">
+                    <param name="id">4</param>
+                    <param name="pos">2</param>
+                </include>
+
+                <!-- Button 3 -->
+                <include content="DialogInfo_Button_Modular">
+                    <param name="id">5</param>
+                    <param name="pos">3</param>
+                </include>
+
+                <!-- Options -->
+                <include content="DialogInfo_Button_Expanded">
+                    <param name="id">4006</param>
+                    <param name="groupid">4106</param>
+                    <param name="sliceid">4206</param>
+                    <param name="label">$LOCALIZE[33063]</param>
+                    <param name="icon">special://skin/extras/icons/bars.png</param>
+                    <onclick>SetProperty(Dialog.1172.DBTYPE,$INFO[ListItem.DBType],Home)</onclick>
+                    <onclick>ActivateWindow(1172)</onclick>
+                    <onfocus>ClearProperty(DetailsView)</onfocus>
+                    <onfocus>ClearProperty(ReviewsActive)</onfocus>
+
+                    <include content="Action_VideoInfo_Main_OnDown" condition="$EXP[Exp_TMDbHelper_IsData]">
+                        <param name="condition">[True]</param>
                     </include>
-
-                    <!-- Button 1 -->
-                    <include content="DialogInfo_Button_Modular">
-                        <param name="id">3</param>
-                        <param name="pos">1</param>
-                    </include>
-
-                    <!-- Button 2 -->
-                    <include content="DialogInfo_Button_Modular">
-                        <param name="id">4</param>
-                        <param name="pos">2</param>
-                    </include>
-
-                    <!-- Button 3 -->
-                    <include content="DialogInfo_Button_Modular">
-                        <param name="id">5</param>
-                        <param name="pos">3</param>
-                    </include>
-
-                    <!-- Options -->
-                    <include content="DialogInfo_Button_Expansion">
-                        <param name="id">4006</param>
-                        <param name="groupid">4106</param>
-                        <param name="sliceid">4206</param>
-                        <param name="label">$LOCALIZE[33063]</param>
-                        <param name="icon">special://skin/extras/icons/bars.png</param>
-                        <onclick>SetProperty(Dialog.1172.DBTYPE,$INFO[ListItem.DBType],Home)</onclick>
-                        <onclick>ActivateWindow(1172)</onclick>
-                        <onfocus>ClearProperty(DetailsView)</onfocus>
-                        <onfocus>ClearProperty(ReviewsActive)</onfocus>
-
-                        <include content="Action_VideoInfo_Main_OnDown" condition="$EXP[Exp_TMDbHelper_IsData]">
-                            <param name="condition">[True]</param>
-                        </include>
-                        <ondown condition="!$EXP[Exp_TMDbHelper_IsData]">7001</ondown>
-                    </include>
-                </control>
+                    <ondown condition="!$EXP[Exp_TMDbHelper_IsData]">7001</ondown>
+                </include>
             </control>
+        </control>
+        <control type="group">
+            <top>80</top>
             <control type="group">
-                <top>80</top>
+                <top>-590</top>
+                <right>0</right>
+                <visible>$PARAM[visible]</visible>
+                <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                <visible>![ControlGroup(4000).HasFocus | Window.IsVisible(1113)]</visible>
                 <control type="group">
-                    <top>-590</top>
-                    <right>0</right>
-                    <visible>$PARAM[visible]</visible>
-                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                    <visible>![ControlGroup(4000).HasFocus | Window.IsVisible(1113)]</visible>
+
+                    <!-- Widgets -->
                     <control type="group">
-
-                        <!-- Widgets -->
+                        <visible>Control.HasFocus(7000) | Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)</visible>
+                        <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                            <param name="left">120</param>
+                        </include>
+                        <animation effect="slide" start="490" end="0" tween="quadratic" easing="out" time="400" reversible="false" condition="Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)">Conditional</animation>
+                        <animation effect="slide" start="0" end="490" tween="quadratic" easing="out" time="400" reversible="false" condition="![Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)]">Conditional</animation>
                         <control type="group">
-                            <visible>Control.HasFocus(7000) | Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)</visible>
-                            <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                <param name="left">120</param>
+                            <top>hub_recommendations_widgets_grouplist_t</top>
+                            <bottom>hub_recommendations_widgets_grouplist_b</bottom>
+
+                            <include content="Widget_DialogInfo_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
+                                <param name="baseid">51</param>
+                                <param name="basegroupid">52</param>
+                                <param name="id">3</param>
+                                <param name="label">$VAR[Label_DialogInfo_Widget]</param>
+                                <param name="offset_x">40</param>
+                                <param name="visible">!String.IsEmpty(Container(7000).ListItem.Property(widgetpath))</param>
+                                <param name="altvisible">!String.IsEmpty(Container(7000).ListItem.Property(widgetpath))</param>
+                                <param name="labeltop">0</param>
+                                <param name="include_movement">false</param>
+                                <param name="include_noresults">true</param>
+                                <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                                    <param name="left">view_touchmode_edge_l</param>
+                                </include>
+                                <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                                    <param name="left">40</param>
+                                </include>
+                                <content sortby="$INFO[Container(7000).ListItem.Property(widgetsortby)]" sortorder="$INFO[Container(7000).ListItem.Property(widgetsortorder)]">$INFO[Container(7000).ListItem.Property(widgetpath)]</content>
+                                <include content="Action_Recommendations_OnClick">
+                                    <param name="id">513</param>
+                                </include>
+                                <include content="Action_513_OnWidget">
+                                    <param name="ondown_condition">![String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20339]) | String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20417])]</param>
+                                </include>
                             </include>
-                            <animation effect="slide" start="490" end="0" tween="quadratic" easing="out" time="400" reversible="false" condition="Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)">Conditional</animation>
-                            <animation effect="slide" start="0" end="490" tween="quadratic" easing="out" time="400" reversible="false" condition="![Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)]">Conditional</animation>
+                            <include content="Widget_Info_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
+                                <param name="baseid">51</param>
+                                <param name="basegroupid">52</param>
+                                <param name="id">3</param>
+                                <param name="labelvisible">[False]</param>
+                                <param name="include">List_Landscape_Row</param>
+                                <param name="offset_x">40</param>
+                                <param name="visible">[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</param>
+                                <param name="altvisible">[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</param>
+                                <param name="labeltop">0</param>
+                                <param name="include_movement">false</param>
+                                <param name="include_noresults">true</param>
+                                <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                                    <param name="left">view_touchmode_edge_l</param>
+                                </include>
+                                <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                                    <param name="left">40</param>
+                                </include>
+                                <content target="videos">$INFO[Container(555).ListItem.FolderPath]</content>
+                                <onclick>Dialog.Close(all,true)</onclick>
+                                <onclick>PlayMedia($ESCINFO[Container(513).ListItem.FolderPath])</onclick>
+                                <include content="Action_513_OnWidget">
+                                    <param name="ondown">555</param>
+                                    <param name="ondown_condition">False</param>
+                                </include>
+                            </include>
                             <control type="group">
-                                <top>hub_recommendations_widgets_grouplist_t</top>
-                                <bottom>hub_recommendations_widgets_grouplist_b</bottom>
-
-                                <include content="Widget_DialogInfo_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
-                                    <param name="baseid">51</param>
-                                    <param name="basegroupid">52</param>
-                                    <param name="id">3</param>
-                                    <param name="label">$VAR[Label_DialogInfo_Widget]</param>
-                                    <param name="offset_x">40</param>
-                                    <param name="visible">!String.IsEmpty(Container(7000).ListItem.Property(widgetpath))</param>
-                                    <param name="altvisible">!String.IsEmpty(Container(7000).ListItem.Property(widgetpath))</param>
-                                    <param name="labeltop">0</param>
-                                    <param name="include_movement">false</param>
-                                    <param name="include_noresults">true</param>
-                                    <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                        <param name="left">view_touchmode_edge_l</param>
-                                    </include>
-                                    <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                        <param name="left">40</param>
-                                    </include>
-                                    <content sortby="$INFO[Container(7000).ListItem.Property(widgetsortby)]" sortorder="$INFO[Container(7000).ListItem.Property(widgetsortorder)]">$INFO[Container(7000).ListItem.Property(widgetpath)]</content>
-                                    <include content="Action_Recommendations_OnClick">
-                                        <param name="id">513</param>
-                                    </include>
-                                    <include content="Action_513_OnWidget">
-                                        <param name="ondown_condition">![String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20339]) | String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20417])]</param>
-                                    </include>
+                                <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                                    <param name="left">60</param>
                                 </include>
-                                <include content="Widget_Info_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
-                                    <param name="baseid">51</param>
-                                    <param name="basegroupid">52</param>
-                                    <param name="id">3</param>
-                                    <param name="labelvisible">[False]</param>
-                                    <param name="include">List_Landscape_Row</param>
-                                    <param name="offset_x">40</param>
-                                    <param name="visible">[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</param>
-                                    <param name="altvisible">[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</param>
-                                    <param name="labeltop">0</param>
-                                    <param name="include_movement">false</param>
-                                    <param name="include_noresults">true</param>
-                                    <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                        <param name="left">view_touchmode_edge_l</param>
-                                    </include>
-                                    <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                        <param name="left">40</param>
-                                    </include>
-                                    <content target="videos">$INFO[Container(555).ListItem.FolderPath]</content>
-                                    <onclick>Dialog.Close(all,true)</onclick>
-                                    <onclick>PlayMedia($ESCINFO[Container(513).ListItem.FolderPath])</onclick>
-                                    <include content="Action_513_OnWidget">
-                                        <param name="ondown">555</param>
-                                        <param name="ondown_condition">False</param>
-                                    </include>
-                                </include>
+                                <left>180</left>
+                                <top>-266.5</top>
+                                <!-- Movies / TV Shows -->
                                 <control type="group">
-                                    <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                        <param name="left">60</param>
+                                    <visible>[String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20339]) | String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20417])]</visible>
+                                    <include content="Categories_Selector" condition="$EXP[Exp_TMDbHelper_IsData]">
+                                        <param name="id">556</param>
+                                        <param name="hitrect_x">0</param>
+                                        <param name="hitrect_y">0</param>
+                                        <param name="hitrect_w">1080</param>
+                                        <param name="hitrect_h">120</param>
+                                        <param name="detailed">true</param>
+                                        <param name="fake_underline_textcolor">[True]</param>
+                                        <content>
+                                            <item>
+                                                <label>$INFO[Container(7000).ListItem.Property(widgetunderlinelabel)]</label>
+                                                <icon>special://skin/extras/icons/folder.png</icon>
+                                                <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_both</property>
+                                            </item>
+                                            <item>
+                                                <label>$LOCALIZE[342]</label>
+                                                <icon>special://skin/extras/icons/director.png</icon>
+                                                <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_movies</property>
+                                            </item>
+                                            <item>
+                                                <label>$LOCALIZE[20343]</label>
+                                                <icon>special://skin/extras/icons/tv.png</icon>
+                                                <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows</property>
+                                            </item>
+                                        </content>
+                                        <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
+                                        <ondown>513</ondown>
+                                        <onback>SetFocus(556,0,absolute)</onback>
+                                        <onback>7000</onback>
+                                        <onup>SetFocus(556,0,absolute)</onup>
+                                        <onup>7000</onup>
+                                        <onleft>7000</onleft>
+                                        <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
                                     </include>
-                                    <left>180</left>
-                                    <top>-266.5</top>
-                                    <!-- Movies / TV Shows -->
-                                    <control type="group">
-                                        <visible>[String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20339]) | String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20417])]</visible>
-                                        <include content="Categories_Selector" condition="$EXP[Exp_TMDbHelper_IsData]">
-                                            <param name="id">556</param>
-                                            <param name="hitrect_x">0</param>
-                                            <param name="hitrect_y">0</param>
-                                            <param name="hitrect_w">1080</param>
-                                            <param name="hitrect_h">120</param>
-                                            <param name="detailed">true</param>
-                                            <param name="fake_underline_textcolor">[True]</param>
-                                            <content>
-                                                <item>
-                                                    <label>$INFO[Container(7000).ListItem.Property(widgetunderlinelabel)]</label>
-                                                    <icon>special://skin/extras/icons/folder.png</icon>
-                                                    <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_both</property>
-                                                </item>
-                                                <item>
-                                                    <label>$LOCALIZE[342]</label>
-                                                    <icon>special://skin/extras/icons/director.png</icon>
-                                                    <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_movies</property>
-                                                </item>
-                                                <item>
-                                                    <label>$LOCALIZE[20343]</label>
-                                                    <icon>special://skin/extras/icons/tv.png</icon>
-                                                    <property name="crewinfopath">plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows</property>
-                                                </item>
-                                            </content>
-                                            <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
-                                            <ondown>513</ondown>
-                                            <onback>SetFocus(556,0,absolute)</onback>
-                                            <onback>7000</onback>
-                                            <onup>SetFocus(556,0,absolute)</onup>
-                                            <onup>7000</onup>
-                                            <onleft>7000</onleft>
-                                            <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
-                                        </include>
-                                    </control>
+                                </control>
 
-                                    <!-- Seasons -->
-                                    <control type="group">
-                                        <visible>[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</visible>
-                                        <include content="Categories_Selector" condition="$EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(Views.UseAltCombined.Detailed)">
-                                            <param name="id">555</param>
-                                            <param name="font">font_mini_bold</param>
-                                            <param name="hitrect_x">0</param>
-                                            <param name="hitrect_y">0</param>
-                                            <param name="hitrect_w">1080</param>
-                                            <param name="hitrect_h">120</param>
-                                            <param name="detailed">true</param>
-                                            <param name="include_image">Skin.HasSetting(Views.UseAltCombined)</param>
-                                            <param name="include_busy">true</param>
-                                            <param name="busy_visible">Container(513).IsUpdating</param>
-                                            <param name="busy_offset">true</param>
-                                            <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
-                                            <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(555).ListItem.FolderPath])</onclick>
-                                            <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
-                                            <ondown>513</ondown>
-                                            <onback>SetFocus(555,0,absolute)</onback>
-                                            <onback>7000</onback>
-                                            <onup>SetFocus(555,0,absolute)</onup>
-                                            <onup>7000</onup>
-                                            <onleft>7000</onleft>
-                                            <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
-                                        </include>
-                                        <include content="Categories_Iconic_Selector" condition="$EXP[Exp_TMDbHelper_IsData] + Skin.HasSetting(Views.UseAltCombined.Detailed)">
-                                            <param name="id">555</param>
-                                            <param name="font">font_mini_bold</param>
-                                            <param name="hitrect_x">0</param>
-                                            <param name="hitrect_y">0</param>
-                                            <param name="hitrect_w">1080</param>
-                                            <param name="hitrect_h">120</param>
-                                            <param name="detailed">true</param>
-                                            <param name="include_image">[True]</param>
-                                            <param name="include_busy">true</param>
-                                            <param name="busy_visible">Container(513).IsUpdating</param>
-                                            <param name="busy_offset">true</param>
-                                            <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
-                                            <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(555).ListItem.FolderPath])</onclick>
-                                            <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
-                                            <ondown>513</ondown>
-                                            <onback>SetFocus(555,0,absolute)</onback>
-                                            <onback>7000</onback>
-                                            <onup>SetFocus(555,0,absolute)</onup>
-                                            <onup>7000</onup>
-                                            <onleft>7000</onleft>
-                                            <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
-                                            <top>185</top>
-                                            <left>-40</left>
-                                        </include>
-                                    </control>
+                                <!-- Seasons -->
+                                <control type="group">
+                                    <visible>[String.IsEqual(Window.Property(Item_Type),type=tv) + [String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]]</visible>
+                                    <include content="Categories_Selector" condition="$EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(Views.UseAltCombined.Detailed)">
+                                        <param name="id">555</param>
+                                        <param name="font">font_mini_bold</param>
+                                        <param name="hitrect_x">0</param>
+                                        <param name="hitrect_y">0</param>
+                                        <param name="hitrect_w">1080</param>
+                                        <param name="hitrect_h">120</param>
+                                        <param name="detailed">true</param>
+                                        <param name="include_image">Skin.HasSetting(Views.UseAltCombined)</param>
+                                        <param name="include_busy">true</param>
+                                        <param name="busy_visible">Container(513).IsUpdating</param>
+                                        <param name="busy_offset">true</param>
+                                        <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
+                                        <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(555).ListItem.FolderPath])</onclick>
+                                        <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
+                                        <ondown>513</ondown>
+                                        <onback>SetFocus(555,0,absolute)</onback>
+                                        <onback>7000</onback>
+                                        <onup>SetFocus(555,0,absolute)</onup>
+                                        <onup>7000</onup>
+                                        <onleft>7000</onleft>
+                                        <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
+                                    </include>
+                                    <include content="Categories_Iconic_Selector" condition="$EXP[Exp_TMDbHelper_IsData] + Skin.HasSetting(Views.UseAltCombined.Detailed)">
+                                        <param name="id">555</param>
+                                        <param name="font">font_mini_bold</param>
+                                        <param name="hitrect_x">0</param>
+                                        <param name="hitrect_y">0</param>
+                                        <param name="hitrect_w">1080</param>
+                                        <param name="hitrect_h">120</param>
+                                        <param name="detailed">true</param>
+                                        <param name="include_image">[True]</param>
+                                        <param name="include_busy">true</param>
+                                        <param name="busy_visible">Container(513).IsUpdating</param>
+                                        <param name="busy_offset">true</param>
+                                        <content>$VAR[Path_VideoInfo_OnlineSeasons]</content>
+                                        <onclick>RunScript(plugin.video.themoviedb.helper,close_dialog=1190,call_path=$INFO[Container(555).ListItem.FolderPath])</onclick>
+                                        <onfocus>SetProperty(TMDbHelper.WidgetContainer,513)</onfocus>
+                                        <ondown>513</ondown>
+                                        <onback>SetFocus(555,0,absolute)</onback>
+                                        <onback>7000</onback>
+                                        <onup>SetFocus(555,0,absolute)</onup>
+                                        <onup>7000</onup>
+                                        <onleft>7000</onleft>
+                                        <onleft>ClearProperty(TMDbHelper.WidgetContainer)</onleft>
+                                        <top>185</top>
+                                        <left>-40</left>
+                                    </include>
                                 </control>
                             </control>
                         </control>
-
-                        <!-- Person Info -->
-                        <include condition="!$EXP[Exp_AspectRatio_Reduced] + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_Details_PersonBiography</include>
                     </control>
 
-                    <control type="group">
-                        <include>Dimension_Info</include>
-
-                        <!-- Details List -->
-                        <control type="group">
-                            <top>420</top>
-                            <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
-                                <param name="left">120</param>
-                            </include>
-                            <include content="List_Button_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
-                                <param name="id">7000</param>
-                                <param name="control">list</param>
-                                <param name="orientation">vertical</param>
-                                <param name="offset_x">60</param>
-                                <param name="offset_y">0</param>
-                                <param name="item_h">80</param>
-                                <param name="itemlayout_h">80</param>
-                                <param name="item_w">470</param>
-                                <param name="itemlayout_w">600</param>
-                                <param name="itemlayout_include">Layout_InfoDialog_Details</param>
-
-                                <onfocus>ClearProperty(TMDbHelper.WidgetContainer)</onfocus>
-                                <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
-
-                                <onup>SetFocus(4000)</onup>
-                                <ondown>SetFocus(4000)</ondown>
-                                <onleft>SetFocus(4000)</onleft>
-                                <onright condition="![Integer.IsEqual(Container(513).NumItems,0) | Container(513).IsUpdating]">SetFocus(513,0,absolute)</onright>
-                                <onback>4000</onback>
-
-                                <left>-80</left>
-                                <height>320</height>
-
-                                <preloaditems>0</preloaditems>
-                                <focusposition>0</focusposition>
-                                <movement>3</movement>
-
-                                <include content="Animation_ConditionalFade">
-                                    <param name="condition">Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)</param>
-                                </include>
-
-                                <content>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Director_Label)]</label2>
-                                        <label>$LOCALIZE[20339]</label>
-                                        <icon>$INFO[Window.Property(Director_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/video-addons.png</property>
-                                        <property name="query">$INFO[Window.Property(Director_Query)]</property>
-                                        <property name="widgetunderlinelabel">$LOCALIZE[20339] $INFO[Window.Property(Director_Label_Widget),(,)]</property>
-                                        <property name="widgetpath">$VAR[Path_VideoInfo_CrewSwitcher]$INFO[Window.Property(Director_Query),&amp;tmdb_type=person&amp;filter_key=job&amp;filter_value=Director&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
-                                        <property name="personlabel">$INFO[Window.Property(Director_Label_Widget)]</property>
-                                        <onclick>SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
-                                        <onclick>SetProperty(type,Director,1129)</onclick>
-                                        <onclick>ActivateWindow(1129)</onclick>
-                                        <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Director_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Writer_Label)]</label2>
-                                        <label>$LOCALIZE[20417]</label>
-                                        <icon>$INFO[Window.Property(Writer_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/write.png</property>
-                                        <property name="query">$INFO[Window.Property(Writer_Query)]</property>
-                                        <property name="widgetunderlinelabel">$LOCALIZE[20417] $INFO[Window.Property(Writer_Label_Widget),(,)]</property>
-                                        <property name="widgetpath">$VAR[Path_VideoInfo_CrewSwitcher]$INFO[Window.Property(Writer_Query),&amp;tmdb_type=person&amp;filter_key=department&amp;filter_value=Writing&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
-                                        <property name="personlabel">$INFO[Window.Property(Writer_Label_Widget)]</property>
-                                        <onclick>SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
-                                        <onclick>SetProperty(type,Writer,1129)</onclick>
-                                        <onclick>ActivateWindow(1129)</onclick>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Writer_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Creator_Label)]</label2>
-                                        <label>$LOCALIZE[31065]</label>
-                                        <icon>$INFO[Window.Property(Creator_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/person.png</property>
-                                        <property name="query">$INFO[Window.Property(Creator_Query)]</property>
-                                        <property name="widgetlabel">$LOCALIZE[31065] $INFO[Window.Property(Creator_Label_Widget),(,)]</property>
-                                        <property name="widgetpath">$INFO[Window.Property(Creator_Query),plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows&amp;tmdb_type=person&amp;filter_key=department&amp;filter_value=Creator&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
-                                        <property name="personlabel">$INFO[Window.Property(Creator_Label_Widget)]</property>
-                                        <include content="DialogInfo_Details_Action_Wall">
-                                            <param name="header">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.Name)]</param>
-                                            <param name="poster">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.Thumb)]</param>
-                                            <param name="path">plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.TMDb_ID)]</param>
-                                            <param name="tmdb_id">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.TMDb_ID)]</param>
-                                            <param name="tmdb_type">person</param>
-                                            <param name="condition">String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))</param>
-                                        </include>
-                                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
-                                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">SetProperty(type,Creator,1129)</onclick>
-                                        <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">ActivateWindow(1129)</onclick>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Creator_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Studio_Label_Combined)]</label2>
-                                        <label>$LOCALIZE[572]</label>
-                                        <icon>$INFO[Window.Property(Studio_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/director.png</property>
-                                        <property name="widgetlabel">$LOCALIZE[572] $INFO[Window.Property(Studio_Label),(,)]</property>
-                                        <property name="widgetpath">$INFO[Window.Property(Studio_Query),plugin://plugin.video.themoviedb.helper/?info=discover,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Discover]</property>
-                                        <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Studio_Label)])</onclick>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Studio_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Set_Label)]</label2>
-                                        <label>$LOCALIZE[31236]</label>
-                                        <icon>$INFO[Window.Property(Set_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/cubes.png</property>
-                                        <property name="widgetlabel">$LOCALIZE[31236] $INFO[Window.Property(Set_Label),(,)]</property>
-                                        <property name="widgetpath">$VAR[Path_VideoInfo_OnlineCollection]</property>
-                                        <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Set_Label)])</onclick>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.TMDb_ID)) + !Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
-                                        <visible>!String.IsEmpty(Window.Property(Set_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Set_Label)]</label2>
-                                        <label>$LOCALIZE[31236]</label>
-                                        <icon>$INFO[Window.Property(Set_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/cubes.png</property>
-                                        <property name="widgetlabel">$LOCALIZE[31236] $INFO[Window.Property(Set_Label),(,)]</property>
-                                        <property name="widgetpath">$VAR[Path_VideoInfo_LocalSets]</property>
-                                        <property name="widgetsortby">year</property>
-                                        <property name="widgetsortorder">ascending</property>
-                                        <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Set_Label)])</onclick>
-                                        <visible>!String.IsEmpty(ListItem.SetID) + [Skin.HasSetting(InfoDialog.EnableLocalCollection) | $EXP[Exp_TMDbHelper_IsData]]</visible>
-                                        <visible>!String.IsEmpty(Window.Property(Set_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Providers_Label)]</label2>
-                                        <label>JustWatch</label>
-                                        <icon>$INFO[Window.Property(Providers_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/photo-film.png</property>
-                                        <property name="widgetlabel">$LOCALIZE[15225] $INFO[Window.Property(Providers_1_Label),(,)]</property>
-                                        <property name="widgetpath">$INFO[Window.Property(Providers_Query)]$VAR[Path_Param_Local_Discover]</property>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
-                                        <visible>!String.IsEmpty(Window.Property(Providers_Label))</visible>
-                                    </item>
-                                    <item>
-                                        <label2>$INFO[Window.Property(Episodes_Label)]</label2>
-                                        <label>$LOCALIZE[20360]</label>
-                                        <icon>$INFO[Window.Property(Seasons_Image)]</icon>
-                                        <property name="icon">special://skin/extras/icons/tv.png</property>
-                                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
-                                        <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
-                                        <visible>!String.IsEmpty(Window.Property(Episodes_Label))</visible>
-                                    </item>
-                                </content>
-                            </include>
-                        </control>
-                    </control>
+                    <!-- Person Info -->
+                    <include condition="!$EXP[Exp_AspectRatio_Reduced] + $EXP[Exp_TMDbHelper_IsData]">DialogInfo_Details_PersonBiography</include>
                 </control>
 
                 <control type="group">
-                    <left>200</left>
-                    <right>100</right>
+                    <include>Dimension_Info</include>
 
-                    <visible>$PARAM[visible]</visible>
+                    <!-- Details List -->
+                    <control type="group">
+                        <top>420</top>
+                        <include content="Object_Left" condition="!Skin.String(Home.SideMenuCollapse,Never) + !Skin.HasSetting(Views.DisableItemPeek)">
+                            <param name="left">120</param>
+                        </include>
+                        <include content="List_Button_Row" condition="$EXP[Exp_TMDbHelper_IsData]">
+                            <param name="id">7000</param>
+                            <param name="control">list</param>
+                            <param name="orientation">vertical</param>
+                            <param name="offset_x">60</param>
+                            <param name="offset_y">0</param>
+                            <param name="item_h">80</param>
+                            <param name="itemlayout_h">80</param>
+                            <param name="item_w">470</param>
+                            <param name="itemlayout_w">600</param>
+                            <param name="itemlayout_include">Layout_InfoDialog_Details</param>
 
-                    <!-- Left Details -->
+                            <onfocus>ClearProperty(TMDbHelper.WidgetContainer)</onfocus>
+                            <onfocus condition="Skin.String(InfoDialog.Layout,Blur) + String.IsEmpty(Window(Home).Property(Background.DialogInfo.HideArtwork))">SetProperty(Background.DialogInfo.HideArtwork,True,Home)</onfocus>
+
+                            <onup>SetFocus(4000)</onup>
+                            <ondown>SetFocus(4000)</ondown>
+                            <onleft>SetFocus(4000)</onleft>
+                            <onright condition="![Integer.IsEqual(Container(513).NumItems,0) | Container(513).IsUpdating]">SetFocus(513,0,absolute)</onright>
+                            <onback>4000</onback>
+
+                            <left>-80</left>
+                            <height>320</height>
+
+                            <preloaditems>0</preloaditems>
+                            <focusposition>0</focusposition>
+                            <movement>3</movement>
+
+                            <include content="Animation_ConditionalFade">
+                                <param name="condition">Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)</param>
+                            </include>
+
+                            <content>
+                                <item>
+                                    <label2>$INFO[Window.Property(Director_Label)]</label2>
+                                    <label>$LOCALIZE[20339]</label>
+                                    <icon>$INFO[Window.Property(Director_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/video-addons.png</property>
+                                    <property name="query">$INFO[Window.Property(Director_Query)]</property>
+                                    <property name="widgetunderlinelabel">$LOCALIZE[20339] $INFO[Window.Property(Director_Label_Widget),(,)]</property>
+                                    <property name="widgetpath">$VAR[Path_VideoInfo_CrewSwitcher]$INFO[Window.Property(Director_Query),&amp;tmdb_type=person&amp;filter_key=job&amp;filter_value=Director&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
+                                    <property name="personlabel">$INFO[Window.Property(Director_Label_Widget)]</property>
+                                    <onclick>SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
+                                    <onclick>SetProperty(type,Director,1129)</onclick>
+                                    <onclick>ActivateWindow(1129)</onclick>
+                                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Director_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Writer_Label)]</label2>
+                                    <label>$LOCALIZE[20417]</label>
+                                    <icon>$INFO[Window.Property(Writer_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/write.png</property>
+                                    <property name="query">$INFO[Window.Property(Writer_Query)]</property>
+                                    <property name="widgetunderlinelabel">$LOCALIZE[20417] $INFO[Window.Property(Writer_Label_Widget),(,)]</property>
+                                    <property name="widgetpath">$VAR[Path_VideoInfo_CrewSwitcher]$INFO[Window.Property(Writer_Query),&amp;tmdb_type=person&amp;filter_key=department&amp;filter_value=Writing&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
+                                    <property name="personlabel">$INFO[Window.Property(Writer_Label_Widget)]</property>
+                                    <onclick>SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
+                                    <onclick>SetProperty(type,Writer,1129)</onclick>
+                                    <onclick>ActivateWindow(1129)</onclick>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Writer_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Creator_Label)]</label2>
+                                    <label>$LOCALIZE[31065]</label>
+                                    <icon>$INFO[Window.Property(Creator_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/person.png</property>
+                                    <property name="query">$INFO[Window.Property(Creator_Query)]</property>
+                                    <property name="widgetlabel">$LOCALIZE[31065] $INFO[Window.Property(Creator_Label_Widget),(,)]</property>
+                                    <property name="widgetpath">$INFO[Window.Property(Creator_Query),plugin://plugin.video.themoviedb.helper/?info=crew_in_tvshows&amp;tmdb_type=person&amp;filter_key=department&amp;filter_value=Creator&amp;sort_by=premiered,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</property>
+                                    <property name="personlabel">$INFO[Window.Property(Creator_Label_Widget)]</property>
+                                    <include content="DialogInfo_Details_Action_Wall">
+                                        <param name="header">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.Name)]</param>
+                                        <param name="poster">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.Thumb)]</param>
+                                        <param name="path">plugin://plugin.video.themoviedb.helper/?info=details&amp;tmdb_type=person&amp;tmdb_id=$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.TMDb_ID)]</param>
+                                        <param name="tmdb_id">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator.1.TMDb_ID)]</param>
+                                        <param name="tmdb_type">person</param>
+                                        <param name="condition">String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))</param>
+                                    </include>
+                                    <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">SetProperty(crew_poster,$VAR[Image_Poster],1129)</onclick>
+                                    <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">SetProperty(type,Creator,1129)</onclick>
+                                    <onclick condition="!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator.2.Name))">ActivateWindow(1129)</onclick>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Creator_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Studio_Label_Combined)]</label2>
+                                    <label>$LOCALIZE[572]</label>
+                                    <icon>$INFO[Window.Property(Studio_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/director.png</property>
+                                    <property name="widgetlabel">$LOCALIZE[572] $INFO[Window.Property(Studio_Label),(,)]</property>
+                                    <property name="widgetpath">$INFO[Window.Property(Studio_Query),plugin://plugin.video.themoviedb.helper/?info=discover,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Discover]</property>
+                                    <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Studio_Label)])</onclick>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio)) + String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))] | !String.IsEmpty(Window.Property(Studio_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Set_Label)]</label2>
+                                    <label>$LOCALIZE[31236]</label>
+                                    <icon>$INFO[Window.Property(Set_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/cubes.png</property>
+                                    <property name="widgetlabel">$LOCALIZE[31236] $INFO[Window.Property(Set_Label),(,)]</property>
+                                    <property name="widgetpath">$VAR[Path_VideoInfo_OnlineCollection]</property>
+                                    <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Set_Label)])</onclick>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.TMDb_ID)) + !Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
+                                    <visible>!String.IsEmpty(Window.Property(Set_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Set_Label)]</label2>
+                                    <label>$LOCALIZE[31236]</label>
+                                    <icon>$INFO[Window.Property(Set_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/cubes.png</property>
+                                    <property name="widgetlabel">$LOCALIZE[31236] $INFO[Window.Property(Set_Label),(,)]</property>
+                                    <property name="widgetpath">$VAR[Path_VideoInfo_LocalSets]</property>
+                                    <property name="widgetsortby">year</property>
+                                    <property name="widgetsortorder">ascending</property>
+                                    <onclick>runscript(script.wikipedia,wikipedia=$INFO[Window.Property(Set_Label)])</onclick>
+                                    <visible>!String.IsEmpty(ListItem.SetID) + [Skin.HasSetting(InfoDialog.EnableLocalCollection) | $EXP[Exp_TMDbHelper_IsData]]</visible>
+                                    <visible>!String.IsEmpty(Window.Property(Set_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Providers_Label)]</label2>
+                                    <label>JustWatch</label>
+                                    <icon>$INFO[Window.Property(Providers_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/photo-film.png</property>
+                                    <property name="widgetlabel">$LOCALIZE[15225] $INFO[Window.Property(Providers_1_Label),(,)]</property>
+                                    <property name="widgetpath">$INFO[Window.Property(Providers_Query)]$VAR[Path_Param_Local_Discover]</property>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                                    <visible>!String.IsEmpty(Window.Property(Providers_Label))</visible>
+                                </item>
+                                <item>
+                                    <label2>$INFO[Window.Property(Episodes_Label)]</label2>
+                                    <label>$LOCALIZE[20360]</label>
+                                    <icon>$INFO[Window.Property(Seasons_Image)]</icon>
+                                    <property name="icon">special://skin/extras/icons/tv.png</property>
+                                    <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                                    <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                                    <visible>!String.IsEmpty(Window.Property(Episodes_Label))</visible>
+                                </item>
+                            </content>
+                        </include>
+                    </control>
+                </control>
+            </control>
+
+            <control type="group">
+                <left>200</left>
+                <right>100</right>
+
+                <visible>$PARAM[visible]</visible>
+
+                <!-- Left Details -->
+                <control type="grouplist">
+                    <left>-40</left>
+                    <top>-35</top>
+                    <orientation>vertical</orientation>
+                    <itemgap>0</itemgap>
+                    <height>350</height>
+                    <width>460</width>
+                    <visible>[$EXP[Exp_TMDbHelper_IsData] + ControlGroup(4000).HasFocus] | !$EXP[Exp_TMDbHelper_IsData] | Window.IsVisible(1113)</visible>
+                    <onup>4000</onup>
+                    <ondown>4000</ondown>
+                    <onleft>4000</onleft>
+                    <onright>4000</onright>
+                    <onback>4000</onback>
+                    <include content="Object_InfoCircle_Button" condition="!$EXP[Exp_TMDbHelper_IsData]">
+                        <param name="baseid">70</param>
+                        <param name="id">1</param>
+                        <param name="name">$VAR[Label_FromDirector]</param>
+                        <param name="role">$LOCALIZE[20339]</param>
+                        <param name="icon">special://skin/extras/icons/video-addons.png</param>
+                        <param name="shot">$VAR[Image_DirectorIcon]</param>
+                        <onclick>SendClick(13)</onclick>
+                        <top>25</top>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) | !String.IsEmpty(ListItem.Director)</visible>
+                    </include>
+                    <control type="group">
+                        <top>25</top>
+                        <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
+                    </control>
+
+                    <include content="Object_InfoCircle" condition="$EXP[Exp_TMDbHelper_IsData]">
+                        <param name="role">$LOCALIZE[20339]</param>
+                        <param name="name">$VAR[Label_FromDirector]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_DirectorIcon]</param>
+                            <param name="fallback">special://skin/extras/icons/video-addons.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) | !String.IsEmpty(ListItem.Director)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[20417]</param>
+                        <param name="name">$VAR[Label_FromWriter]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_WriterIcon]</param>
+                            <param name="fallback">special://skin/extras/icons/write.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer)) | !String.IsEmpty(ListItem.Writer)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[31065]</param>
+                        <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator)]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_CreatorIcon]</param>
+                            <param name="fallback">special://skin/extras/icons/person.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator))</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[572]</param>
+                        <param name="name">$VAR[Label_Studio]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_CombinedStudio]</param>
+                            <param name="fallback">special://skin/extras/icons/director.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio)) | !String.IsEmpty(ListItem.Studio)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[31236]</param>
+                        <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Name)]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Fanart)]</param>
+                            <param name="fallback">special://skin/extras/icons/cubes.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.TMDb_ID)) + !Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[31236]</param>
+                        <param name="name">$INFO[ListItem.Set]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$INFO[ListItem.Art(set.fanart)]</param>
+                            <param name="fallback">special://skin/extras/icons/cubes.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(ListItem.SetID) + Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">JustWatch</param>
+                        <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.1.Name)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.2.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.3.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.4.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.5.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.6.Name), • ,]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_ProvidersIcon]</param>
+                            <param name="fallback">special://skin/extras/icons/photo-film.png</param>
+                        </include>
+                        <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Provider.1.Icon))</visible>
+                        <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                    </include>
+
+                    <include content="Object_InfoCircle">
+                        <param name="role">$LOCALIZE[20360]</param>
+                        <param name="name">$VAR[Label_EpisodeCount]</param>
+                        <param name="icon_background">true</param>
+                        <param name="colordiffuse">white</param>
+                        <include content="Object_InfoCircle_Image">
+                            <param name="colordiffuse">white</param>
+                            <param name="icon">$VAR[Image_FlatseasonsIcon]</param>
+                            <param name="fallback">special://skin/extras/icons/tv.png</param>
+                        </include>
+                        <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                    </include>
+                </control>
+
+
+                <!-- Furniture Bottom Left -->
+                <control type="group">
+                    <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) | Skin.HasSetting(Views.DisableItemPeek)">
+                        <param name="left">-200</param>
+                    </include>
+                    <left>-80</left>
+                    <bottom>-200</bottom>
+                    <visible>String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))</visible>
+                    <include content="Furniture_Bottom_Left">
+                        <param name="enabled">!String.IsEmpty(Skin.String(Furniture.BottomLeft.Enable))</param>
+                    </include>
+                </control>
+
+
+                <!-- Right Details -->
+                <control type="group">
+                    <include content="Object_Right" condition="$EXP[Exp_AspectRatio_Reduced]">
+                        <param name="right">-view_poster_itemlayout_w</param>
+                    </include>
+                    <visible>![Control.HasFocus(7000) | Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)] | [Control.HasFocus(7000) + String.IsEmpty(Container(7000).ListItem.Property(widgetpath)) + !String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]</visible>
                     <control type="grouplist">
-                        <left>-40</left>
+                        <left>440</left>
+                        <right>840</right>
                         <top>-35</top>
                         <orientation>vertical</orientation>
                         <itemgap>0</itemgap>
                         <height>350</height>
-                        <width>460</width>
-                        <visible>[$EXP[Exp_TMDbHelper_IsData] + ControlGroup(4000).HasFocus] | !$EXP[Exp_TMDbHelper_IsData] | Window.IsVisible(1113)</visible>
-                        <onup>4000</onup>
-                        <ondown>4000</ondown>
-                        <onleft>4000</onleft>
-                        <onright>4000</onright>
-                        <onback>4000</onback>
-                        <include content="Object_InfoCircle_Button" condition="!$EXP[Exp_TMDbHelper_IsData]">
-                            <param name="baseid">70</param>
-                            <param name="id">1</param>
-                            <param name="name">$VAR[Label_FromDirector]</param>
-                            <param name="role">$LOCALIZE[20339]</param>
-                            <param name="icon">special://skin/extras/icons/video-addons.png</param>
-                            <param name="shot">$VAR[Image_DirectorIcon]</param>
-                            <onclick>SendClick(13)</onclick>
-                            <top>25</top>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) | !String.IsEmpty(ListItem.Director)</visible>
-                        </include>
                         <control type="group">
                             <top>25</top>
-                            <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
                         </control>
 
-                        <include content="Object_InfoCircle" condition="$EXP[Exp_TMDbHelper_IsData]">
-                            <param name="role">$LOCALIZE[20339]</param>
-                            <param name="name">$VAR[Label_FromDirector]</param>
-                            <param name="icon_background">true</param>
-                            <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_DirectorIcon]</param>
-                                <param name="fallback">special://skin/extras/icons/video-addons.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Director)) | !String.IsEmpty(ListItem.Director)</visible>
-                        </include>
-
+                        <!-- Language -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[20417]</param>
-                            <param name="name">$VAR[Label_FromWriter]</param>
+                            <param name="icon">special://skin/extras/icons/language.png</param>
+                            <param name="role">$LOCALIZE[248]</param>
+                            <param name="name">$VAR[Label_Language]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_WriterIcon]</param>
-                                <param name="fallback">special://skin/extras/icons/write.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Writer)) | !String.IsEmpty(ListItem.Writer)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Language)) | !String.IsEmpty(ListItem.Property(Language))</visible>
                         </include>
 
+                        <!-- Genre -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[31065]</param>
-                            <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Creator)]</param>
+                            <param name="icon">special://skin/extras/icons/genre.png</param>
+                            <param name="role">$LOCALIZE[515]</param>
+                            <param name="name">$VAR[Label_Genre]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_CreatorIcon]</param>
-                                <param name="fallback">special://skin/extras/icons/person.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Creator))</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Genre)) | !String.IsEmpty(ListItem.Genre)</visible>
                         </include>
 
+                       <!-- Budget / Revenue -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[572]</param>
-                            <param name="name">$VAR[Label_Studio]</param>
+                            <param name="icon">special://skin/extras/icons/coins.png</param>
+                            <param name="role">$LOCALIZE[31264] / $LOCALIZE[31265]</param>
+                            <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Revenue),, $LOCALIZE[19159] ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Budget)]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_CombinedStudio]</param>
-                                <param name="fallback">special://skin/extras/icons/director.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Studio)) | !String.IsEmpty(ListItem.Studio)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget))</visible>
+                            <visible>!String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0)</visible>
                         </include>
 
+                        <!-- Country -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[31236]</param>
-                            <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Name)]</param>
+                            <param name="icon">special://skin/extras/icons/earth-americas.png</param>
+                            <param name="role">$LOCALIZE[574]</param>
+                            <param name="name">$VAR[Label_Country]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.Set.Fanart)]</param>
-                                <param name="fallback">special://skin/extras/icons/cubes.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Set.TMDb_ID)) + !Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Country)) | !String.IsEmpty(ListItem.Country)</visible>
                         </include>
 
+                        <!-- Awards -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[31236]</param>
-                            <param name="name">$INFO[ListItem.Set]</param>
+                            <param name="icon">special://skin/extras/icons/trophy.png</param>
+                            <param name="role">$LOCALIZE[31064]</param>
+                            <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards)]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$INFO[ListItem.Art(set.fanart)]</param>
-                                <param name="fallback">special://skin/extras/icons/cubes.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(ListItem.SetID) + Skin.HasSetting(InfoDialog.EnableLocalCollection)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Awards))</visible>
                         </include>
 
+                        <!-- Status (only for TV shows) -->
                         <include content="Object_InfoCircle">
-                            <param name="role">JustWatch</param>
-                            <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.1.Name)]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.2.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.3.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.4.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.5.Name), • ,]$INFO[Window(Home).Property(TMDbHelper.ListItem.Provider.6.Name), • ,]</param>
+                            <param name="icon">$VAR[Image_DialogInfo_Status]</param>
+                            <param name="role">$VAR[Label_ListItem_NextAired_Header]</param>
+                            <param name="name">$VAR[Label_ListItem_NextAired]$VAR[Label_ListItem_Status, (,)]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_ProvidersIcon]</param>
-                                <param name="fallback">special://skin/extras/icons/photo-film.png</param>
-                            </include>
-                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Provider.1.Icon))</visible>
-                            <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),movie) | String.IsEqual(ListItem.DBType,movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Status))</visible>
+                            <visible>[!String.IsEqual(ListItem.DBType,movie) | !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.DBType),movie)] + [[Skin.HasSetting(CustomRating.EnablePremiereStatusDates) + Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)] | !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)]</visible>
                         </include>
 
+                        <!-- Tagline -->
                         <include content="Object_InfoCircle">
-                            <param name="role">$LOCALIZE[20360]</param>
-                            <param name="name">$VAR[Label_EpisodeCount]</param>
+                            <param name="icon">special://skin/extras/icons/ticket.png</param>
+                            <param name="role">$LOCALIZE[202]</param>
+                            <param name="name">$VAR[Label_Tagline]</param>
                             <param name="icon_background">true</param>
                             <param name="colordiffuse">white</param>
-                            <include content="Object_InfoCircle_Image">
-                                <param name="colordiffuse">white</param>
-                                <param name="icon">$VAR[Image_FlatseasonsIcon]</param>
-                                <param name="fallback">special://skin/extras/icons/tv.png</param>
-                            </include>
-                            <visible>String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),tvshow) | String.IsEqual(ListItem.DBType,tvshow) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),season) | String.IsEqual(ListItem.DBType,season) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.base_dbtype),episode) | String.IsEqual(ListItem.DBType,episode)</visible>
+                            <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Tagline)) | !String.IsEmpty(ListItem.Tagline)</visible>
                         </include>
-                    </control>
-
-
-                    <!-- Furniture Bottom Left -->
-                    <control type="group">
-                        <include content="Object_Left" condition="Skin.String(Home.SideMenuCollapse,Never) | Skin.HasSetting(Views.DisableItemPeek)">
-                            <param name="left">-200</param>
-                        </include>
-                        <left>-80</left>
-                        <bottom>-200</bottom>
-                        <visible>String.IsEmpty(Window.Property(TMDbHelper.WidgetContainer))</visible>
-                        <include content="Furniture_Bottom_Left">
-                            <param name="enabled">!String.IsEmpty(Skin.String(Furniture.BottomLeft.Enable))</param>
-                        </include>
-                    </control>
-
-
-                    <!-- Right Details -->
-                    <control type="group">
-                        <include content="Object_Right" condition="$EXP[Exp_AspectRatio_Reduced]">
-                            <param name="right">-view_poster_itemlayout_w</param>
-                        </include>
-                        <visible>![Control.HasFocus(7000) | Control.HasFocus(513) | Control.HasFocus(555) | Control.HasFocus(556)] | [Control.HasFocus(7000) + String.IsEmpty(Container(7000).ListItem.Property(widgetpath)) + !String.IsEqual(Container(7000).ListItem.Label,$LOCALIZE[20360])]</visible>
-                        <control type="grouplist">
-                            <left>440</left>
-                            <right>840</right>
-                            <top>-35</top>
-                            <orientation>vertical</orientation>
-                            <itemgap>0</itemgap>
-                            <height>350</height>
-                            <control type="group">
-                                <top>25</top>
-                            </control>
-
-                            <!-- Language -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/language.png</param>
-                                <param name="role">$LOCALIZE[248]</param>
-                                <param name="name">$VAR[Label_Language]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Language)) | !String.IsEmpty(ListItem.Property(Language))</visible>
-                            </include>
-
-                            <!-- Genre -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/genre.png</param>
-                                <param name="role">$LOCALIZE[515]</param>
-                                <param name="name">$VAR[Label_Genre]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Genre)) | !String.IsEmpty(ListItem.Genre)</visible>
-                            </include>
-
-                           <!-- Budget / Revenue -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/coins.png</param>
-                                <param name="role">$LOCALIZE[31264] / $LOCALIZE[31265]</param>
-                                <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Revenue),, $LOCALIZE[19159] ]$INFO[Window(Home).Property(TMDbHelper.ListItem.Budget)]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Revenue)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Budget))</visible>
-                                <visible>!String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Budget),$0)</visible>
-                            </include>
-
-                            <!-- Country -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/earth-americas.png</param>
-                                <param name="role">$LOCALIZE[574]</param>
-                                <param name="name">$VAR[Label_Country]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Country)) | !String.IsEmpty(ListItem.Country)</visible>
-                            </include>
-
-                            <!-- Awards -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/trophy.png</param>
-                                <param name="role">$LOCALIZE[31064]</param>
-                                <param name="name">$INFO[Window(Home).Property(TMDbHelper.ListItem.Awards)]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Awards))</visible>
-                            </include>
-
-                            <!-- Status (only for TV shows) -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">$VAR[Image_DialogInfo_Status]</param>
-                                <param name="role">$VAR[Label_ListItem_NextAired_Header]</param>
-                                <param name="name">$VAR[Label_ListItem_NextAired]$VAR[Label_ListItem_Status, (,)]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Status))</visible>
-                                <visible>[!String.IsEqual(ListItem.DBType,movie) | !String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.DBType),movie)] + [[Skin.HasSetting(CustomRating.EnablePremiereStatusDates) + Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)] | !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)]</visible>
-                            </include>
-
-                            <!-- Tagline -->
-                            <include content="Object_InfoCircle">
-                                <param name="icon">special://skin/extras/icons/ticket.png</param>
-                                <param name="role">$LOCALIZE[202]</param>
-                                <param name="name">$VAR[Label_Tagline]</param>
-                                <param name="icon_background">true</param>
-                                <param name="colordiffuse">white</param>
-                                <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Tagline)) | !String.IsEmpty(ListItem.Tagline)</visible>
-                            </include>
-                        </control>
                     </control>
                 </control>
             </control>
+        </control>
     </include>
 
     <include name="DialogInfo_MusicDetails">
-
         <control type="group">
             <left>180</left>
             <height>80</height>
@@ -3290,7 +3275,7 @@
                 <onup condition="$EXP[Exp_TMDbHelper_IsData]">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-openplot.json,use_rules=True,window_id=1113)</onup>
                 <onback>Dialog.Close(movieinformation)</onback>
 
-                <include content="DialogInfo_Button_Expansion">
+                <include content="DialogInfo_Button_Expanded">
                     <param name="backing">true</param>
                     <param name="label">$VAR[Label_DialogInfo_PlayButton]</param>
                     <param name="icon">$VAR[Image_DialogInfo_PlayButton]</param>
@@ -3433,486 +3418,6 @@
                 </control>
             </control>
         </control>
-    </include>
-
-    <include name="DialogPlot_Plotbox_Object">
-        <control type="label">
-            <font>font_midi_bold</font>
-            <textcolor>dialog_fg_90</textcolor>
-            <label>$PARAM[head]</label>
-            <height>60</height>
-            <visible>$PARAM[visible]</visible>
-        </control>
-        <control type="textbox">
-            <top>-60</top>
-            <font>font_midi_plot</font>
-            <textcolor>dialog_fg_70</textcolor>
-            <label>$PARAM[text]</label>
-            <visible>$PARAM[visible]</visible>
-            <height min="40">auto</height>
-            <autoscroll>false</autoscroll>
-        </control>
-    </include>
-
-    <include name="DialogPlot_Plotbox_Quick_Object">
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$PARAM[head]</param>
-            <param name="text">$INFO[$PARAM[text]]</param>
-            <param name="visible">!String.IsEmpty($PARAM[text])</param>
-        </include>
-    </include>
-
-    <include name="DialogPlot_Plotbox_Person_Object">
-        <include content="DialogPlot_Plotbox_Object">
-            <param name="head">$PARAM[head]</param>
-            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Name)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].2.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].2.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].3.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].3.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].4.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].4.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].5.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].5.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].6.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].6.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].7.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].7.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].8.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].8.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].9.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].9.Role), (,)]</param>
-            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Name))</param>
-        </include>
-    </include>
-
-    <include name="DialogPlot_Plotbox_TMDbHelper">
-        <param name="source">Window(Home).Property</param>
-        <param name="source_prefix">TMDbHelper.ListItem.</param>
-        <param name="tagline">Window(Home).Property(TMDbHelper.ListItem.Tagline)</param>
-        <param name="plot">$VAR[Label_Plot_TMDbHelper]</param>
-        <param name="filenameandpath">Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath)</param>
-        <param name="plot_visible">!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.base_plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.biography))</param>
-        <definition>
-            <include content="DialogPlot_Plotbox_Quick_Object">
-                <param name="head">$LOCALIZE[202]</param>
-                <param name="text">$PARAM[tagline]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[31028]</param>
-                <param name="text">$PARAM[plot]</param>
-                <param name="visible">$PARAM[plot_visible]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[31024]</param>
-                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus),, ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewsfresh),$LOCALIZE[31054] , ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewstotal),$LOCALIZE[31055] , $LOCALIZE[31056] ]</param>
-                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31038]</param>
-                <param name="role">Director</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31039]</param>
-                <param name="role">Writer</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31076]</param>
-                <param name="role">Cast</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31383]</param>
-                <param name="role">Producer</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31052]</param>
-                <param name="role">Sound_Department</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31072]</param>
-                <param name="role">Art_Department</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31067]</param>
-                <param name="role">Photography</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Person_Object">
-                <param name="head">$LOCALIZE[31075]</param>
-                <param name="role">Editor</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Quick_Object">
-                <param name="head">$LOCALIZE[31064]</param>
-                <param name="text">$PARAM[source]($PARAM[source_prefix]Awards)</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[31286]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Won), ,] $LOCALIZE[31064]</param>
-                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Won_CR)]</param>
-                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Won))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[31287]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated), ,] $LOCALIZE[31064]</param>
-                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Nominated_CR)]</param>
-                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">JustWatch</param>
-                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Provider.1.Name)]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.2.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.3.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.4.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.5.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.6.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.7.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.8.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.9.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.10.Name),[CR],]</param>
-                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Provider.1.Name))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$INFO[$PARAM[source]($PARAM[source_prefix]PlayCount),$LOCALIZE[16102] , $LOCALIZE[31183]]</param>
-                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]LastPlayed),$LOCALIZE[568] ,]$INFO[$PARAM[source]($PARAM[source_prefix]base_dateadded),[CR]$LOCALIZE[31200] ,]$INFO[$PARAM[source]($PARAM[source_prefix]collected_date),[CR]$LOCALIZE[31200] , (Trakt $LOCALIZE[31236])]</param>
-                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]PlayCount))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[24000]</param>
-                <param name="text">$INFO[Window(Home).Property(ListItem.SourceName)]</param>
-                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))</param>
-            </include>
-            <include content="DialogPlot_Plotbox_Object">
-                <param name="head">$LOCALIZE[561]</param>
-                <param name="text">$INFO[$PARAM[filenameandpath]]</param>
-                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + ![String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))]</param>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_Plotbox">
-        <param name="textbox_visible">true</param>
-        <param name="include_divider">true</param>
-        <param name="include_top">false</param>
-        <param name="include_closebutton">true</param>
-        <param name="include_ratings">false</param>
-        <param name="reset_id">5</param>
-        <definition>
-            <control type="group">
-                <include>Size_Group_Head</include>
-                <include content="Dialog_Head">
-                    <param name="id">$PARAM[head_id]</param>
-                    <param name="label">$PARAM[header]</param>
-                </include>
-                <include condition="$PARAM[include_divider]">Dialog_Line</include>
-                <include condition="$PARAM[include_closebutton]">Dialog_Head_CloseButton</include>
-            </control>
-            <include content="Object_Control" condition="$PARAM[include_ratings]">
-                <param name="control">group</param>
-                <bottom>160</bottom>
-                <include>Dialog_Line</include>
-            </include>
-            <control type="group">
-                <include>Size_Group_Body</include>
-                <include condition="$PARAM[include_ratings]">DialogPlot_Ratings</include>
-                <control type="group">
-                    <include content="Object_Top" condition="$PARAM[include_top]">
-                        <param name="top">60</param>
-                    </include>
-                    <include content="Object_Bottom" condition="$PARAM[include_ratings]">
-                        <param name="bottom">160</param>
-                    </include>
-                    <control type="grouplist" id="$PARAM[text_id]">
-                        <visible>$PARAM[textbox_visible]</visible>
-                        <itemgap>60</itemgap>
-                        <pagecontrol>61</pagecontrol>
-                        <orientation>vertical</orientation>
-                        <include>Size_Group_PlotText</include>
-                        <!-- Reset focus -->
-                        <control type="button" id="$PARAM[reset_id]">
-                            <texturenofocus />
-                            <texturefocus />
-                            <height>0</height>
-                            <top>-60</top>
-                            <onfocus>PreviousMenu</onfocus>
-                        </control>
-                        <include>DialogPlot_Plotbox_TMDbHelper</include>
-                    </control>
-                    <include content="Dialog_Scrollbar_Max">
-                        <param name="id">61</param>
-                        <param name="inset">false</param>
-                        <include content="$PARAM[include_movement]">
-                            <param name="reset_id">$PARAM[reset_id]</param>
-                        </include>
-                        <visible>$PARAM[textbox_visible]</visible>
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogCustomPlot_Textbox">
-        <param name="textbox_visible">true</param>
-        <param name="include_divider">true</param>
-        <param name="include_top">false</param>
-        <param name="include_closebutton">true</param>
-        <param name="closebutton_onmove" />
-        <param name="onback" />
-        <param name="include_plotbox">Object_Null</param>
-        <param name="plotbox_visible">false</param>
-        <definition>
-            <control type="group">
-                <include>Size_Group_Head</include>
-                <include content="Dialog_Head">
-                    <param name="id">$PARAM[head_id]</param>
-                    <param name="label">$PARAM[header]</param>
-                    <param name="right">$PARAM[header_right]</param>
-                </include>
-                <include condition="$PARAM[include_divider]">Dialog_Line</include>
-                <include content="Dialog_Head_CloseButton" condition="$PARAM[include_closebutton]">
-                    <param name="onleft">$PARAM[closebutton_onmove]</param>
-                    <param name="onright">$PARAM[closebutton_onmove]</param>
-                    <param name="onup">$PARAM[closebutton_onmove]</param>
-                    <param name="ondown">$PARAM[closebutton_onmove]</param>
-                </include>
-            </control>
-            <control type="group">
-                <include>Size_Group_Body</include>
-                <control type="group">
-                    <include content="Object_Top" condition="$PARAM[include_top]">
-                        <param name="top">60</param>
-                    </include>
-                    <include content="Dialog_PlotText">
-                        <param name="id">$PARAM[text_id]</param>
-                        <param name="textbox">$PARAM[textbox]</param>
-                        <visible>$PARAM[textbox_visible] + ![$PARAM[plotbox_visible]]</visible>
-                    </include>
-                    <control type="group">
-                        <visible>$PARAM[textbox_visible] + $PARAM[plotbox_visible]</visible>
-                        <include content="$PARAM[include_plotbox]">
-                            <param name="reset_id">$PARAM[reset_id]</param>
-                        </include>
-                    </control>
-                    <include content="Dialog_Scrollbar_Max">
-                        <param name="id">61</param>
-                        <param name="inset">false</param>
-                        <include>$PARAM[include_movement]</include>
-                        <onback>$PARAM[onback]</onback>
-                        <visible>$PARAM[textbox_visible]</visible>
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_Textbox">
-        <param name="textbox_visible">true</param>
-        <param name="include_divider">true</param>
-        <param name="include_top">false</param>
-        <param name="include_closebutton">true</param>
-        <param name="include_ratings">false</param>
-        <definition>
-            <control type="group">
-                <include>Size_Group_Head</include>
-                <include content="Dialog_Head">
-                    <param name="id">$PARAM[head_id]</param>
-                    <param name="label">$PARAM[header]</param>
-                </include>
-                <include condition="$PARAM[include_divider]">Dialog_Line</include>
-                <include condition="$PARAM[include_closebutton]">Dialog_Head_CloseButton</include>
-            </control>
-            <include content="Object_Control" condition="$PARAM[include_ratings]">
-                <param name="control">group</param>
-                <bottom>160</bottom>
-                <include>Dialog_Line</include>
-            </include>
-            <control type="group">
-                <include>Size_Group_Body</include>
-                <include condition="$PARAM[include_ratings]">DialogPlot_Ratings</include>
-                <control type="group">
-                    <include content="Object_Top" condition="$PARAM[include_top]">
-                        <param name="top">60</param>
-                    </include>
-                    <include content="Object_Bottom" condition="$PARAM[include_ratings]">
-                        <param name="bottom">160</param>
-                    </include>
-                    <include content="Dialog_PlotText">
-                        <param name="id">$PARAM[text_id]</param>
-                        <param name="textbox">$PARAM[textbox]</param>
-                        <visible>$PARAM[textbox_visible]</visible>
-                    </include>
-                    <include content="Dialog_Scrollbar_Max">
-                        <param name="id">61</param>
-                        <param name="inset">false</param>
-                        <include>$PARAM[include_movement]</include>
-                        <visible>$PARAM[textbox_visible]</visible>
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_Ratings_Item">
-        <param name="menu">ratingsmovies</param>
-        <param name="list">732</param>
-        <param name="service">ListItem</param>
-        <param name="source">Window(Home).Property</param>
-        <param name="source_prefix">TMDbHelper.ListItem.</param>
-        <definition>
-            <include content="skinvariables-$PARAM[menu]-plot-counts">
-                <param name="list">$PARAM[list]</param>
-                <param name="source">$PARAM[source]</param>
-                <param name="source_prefix">$PARAM[source_prefix]</param>
-            </include>
-            <control type="grouplist">
-                <orientation>vertical</orientation>
-                <height>160</height>
-                <bottom>-20</bottom>
-                <left>40</left>
-
-                <!-- Row 1 -->
-                <control type="grouplist">
-                    <orientation>horizontal</orientation>
-                    <height>40</height>
-                    <itemgap>12</itemgap>
-                    <include content="skinvariables-$PARAM[menu]-plot">
-                        <param name="visible_mod">!</param>
-                        <param name="list">$PARAM[list]</param>
-                        <param name="source">$PARAM[source]</param>
-                        <param name="source_prefix">$PARAM[source_prefix]</param>
-                        <param name="service">$PARAM[service]</param>
-                        <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    </include>
-                </control>
-
-                <!-- Spacer -->
-                <control type="group">
-                    <height>20</height>
-                </control>
-
-                <!-- Row 2 -->
-                <control type="grouplist">
-                    <orientation>horizontal</orientation>
-                    <height>40</height>
-                    <itemgap>12</itemgap>
-                    <include content="skinvariables-$PARAM[menu]-plot">
-                        <param name="visible_mod" />
-                        <param name="list">$PARAM[list]</param>
-                        <param name="source">$PARAM[source]</param>
-                        <param name="source_prefix">$PARAM[source_prefix]</param>
-                        <param name="service">$PARAM[service]</param>
-                        <param name="colordiffuse">$PARAM[colordiffuse]</param>
-                    </include>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_Ratings">
-        <include content="DialogPlot_Ratings_Item" condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),movie)">
-            <param name="menu">ratingsmovies</param>
-        </include>
-        <include content="DialogPlot_Ratings_Item" condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)">
-            <param name="menu">ratingstvshows</param>
-        </include>
-    </include>
-
-    <include name="DialogPlot_Artwork">
-        <param name="poster_icon">$VAR[Image_Overlay_Poster]</param>
-        <param name="square_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_icon)]</param>
-        <param name="c_logo_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_clearlogo)]</param>
-        <param name="hidden_icon">true</param>
-        <param name="poster_id">99981</param>
-        <param name="square_id">99982</param>
-        <definition>
-            <control type="group">
-                <include>Size_Dialog_Pad</include>
-
-                <!-- Hidden Images to Test Availability -->
-                <control type="image" id="$PARAM[poster_id]">
-                    <texture background="true" colordiffuse="00ffffff">$PARAM[poster_icon]</texture>
-                    <visible>$PARAM[hidden_icon]</visible>
-                </control>
-                <control type="image" id="$PARAM[square_id]">
-                    <texture background="true" colordiffuse="00ffffff">$PARAM[square_icon]</texture>
-                    <visible>$PARAM[hidden_icon]</visible>
-                </control>
-
-                <!-- Visible Images Based On Availability -->
-                <control type="grouplist">
-                    <orientation>vertical</orientation>
-                    <itemgap>40</itemgap>
-                    <control type="group">
-                        <height>720</height>
-                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
-                        <include content="Dialog_Outline_InnerBox">
-                            <control type="image">
-                                <aspectratio scalediffuse="false">scale</aspectratio>
-                                <texture background="true" diffuse="diffuse/poster_w480_h720.png">$PARAM[poster_icon]</texture>
-                            </control>
-                        </include>
-                    </control>
-                    <control type="group">
-                        <height>480</height>
-                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
-                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[square_id]))</visible>
-                        <include content="Dialog_Outline_InnerBox">
-                            <control type="image">
-                                <aspectratio scalediffuse="false">keep</aspectratio>
-                                <texture background="true" diffuse="diffuse/square_w480_h480.png">$PARAM[square_icon]</texture>
-                            </control>
-                        </include>
-                    </control>
-                    <control type="group">
-                        <height>200</height>
-                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
-                        <control type="image">
-                            <aspectratio scalediffuse="false" aligny="center">keep</aspectratio>
-                            <texture background="true">$PARAM[c_logo_icon]</texture>
-                        </control>
-                    </control>
-                </control>
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogPlot_OnMove">
-        <onright>$PARAM[reset_id]</onright>
-        <onleft>$PARAM[reset_id]</onleft>
-        <onback>$PARAM[reset_id]</onback>
-        <showonepage>true</showonepage>
-    </include>
-
-    <include name="Dialog_Plot">
-        <param name="include_movement">DialogPlot_OnMove</param>
-        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
-        <param name="include_ratings">[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)] + $EXP[Exp_TMDbHelper_IsData] + Skin.HasSetting(Info.EnableAllPlotRatings) + !Skin.HasSetting(Info.DisableRatingFallback)</param>
-        <definition>
-            <include>Dialog_Dim_Overlay</include>
-
-            <control type="group">
-                <include>Dialog_Backing</include>
-
-                <!-- Content -->
-                <control type="group">
-                    <include>Size_Dialog_Pad</include>
-
-                    <!-- Right -->
-                    <control type="group">
-                        <include content="Object_Right" condition="!$PARAM[flip]">
-                            <param name="right">0</param>
-                        </include>
-                        <include condition="!$PARAM[flip]">Dialog_Panel</include>
-                        <include>Size_LeftGroup_Large</include>
-                        <include content="DialogPlot_Artwork">
-                            <param name="poster_icon">$PARAM[poster_icon]</param>
-                            <param name="square_icon">$PARAM[square_icon]</param>
-                            <param name="c_logo_icon">$PARAM[c_logo_icon]</param>
-                        </include>
-                    </control>
-
-                    <!-- Left -->
-                    <control type="group">
-                        <include condition="!$PARAM[flip]">Size_RightGroup_Flipped_Large</include>
-                        <include condition="$PARAM[flip]">Size_RightGroup_Large</include>
-                        <include condition="$PARAM[flip]">Dialog_Panel</include>
-                        <include content="DialogPlot_Plotbox">
-                            <param name="head_id">9999</param>
-                            <param name="header">$VAR[Label_Overlay_Title]</param>
-                            <param name="include_movement">$PARAM[include_movement]</param>
-                            <param name="include_ratings">$PARAM[include_ratings]</param>
-                        </include>
-                    </control>
-                </control>
-            </control>
-        </definition>
     </include>
 
     <include name="DialogInfo_ArtworkGallery">
@@ -4168,221 +3673,6 @@
 
     <include name="DialogInfo_PersonImageContent">
         <content target="images" limit="20" browse="never">$INFO[ListItem.UniqueID(tmdb),plugin://plugin.video.themoviedb.helper/?info=images&amp;tmdb_type=person&amp;tmdb_id=,&amp;limit=100&amp;nextpage=false&amp;cacheonly=true&amp;length=1]</content>
-    </include>
-
-    <include name="DialogInfo_Recommendations_BackgroundLoader">
-        <include content="View_Bumper">
-            <param name="groupid">5000</param>
-        </include>
-
-        <include content="Object_Hidden_Button">
-            <param name="id">7000</param>
-            <onfocus>SetFocus(4000)</onfocus>
-        </include>
-
-        <include>Defs_Background_Loader</include>
-    </include>
-
-    <include name="DialogInfo_Recommendations_Furniture">
-        <param name="header">$LOCALIZE[31148]</param>
-        <param name="onlist">5000</param>
-        <param name="header_visible">true</param>
-        <param name="include_homemenu">true</param>
-        <definition>
-            <include content="Home_Menu" condition="$PARAM[include_homemenu]">
-                <param name="onlist">$PARAM[onlist]</param>
-            </include>
-
-            <control type="group">
-                <include>Animation_Group_Bumper</include>
-                <control type="group">
-                    <include>Animation_View_WindowChange</include>
-                    <control type="group">
-                        <include content="Furniture_DateLabel_TopRight" condition="!Skin.HasSetting(Furniture.EnableLeftHeader)">
-                            <param name="info_hide">!Window.Previous(1105) + !Window.Previous(1185)</param>
-                        </include>
-                    </control>
-                    <control type="group">
-                        <left>0</left>
-                        <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="!String.IsEmpty(Window(Home).Property(SideMenu.HasFocus))" reversible="false">Conditional</animation>
-                        <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="String.IsEmpty(Window(Home).Property(SideMenu.HasFocus))" reversible="false">Conditional</animation>
-                        <control type="group">
-                            <visible>$PARAM[header_visible]</visible>
-                            <include content="Furniture_Top" condition="Skin.HasSetting(Furniture.EnableLeftHeader)">
-                                <param name="label">$PARAM[header]</param>
-                                <param name="include_topbar_animation">false</param>
-                            </include>
-                        </control>
-                        <control type="group">
-                            <include content="Hub_Widgets_Group_Furniture">
-                                <param name="visible">true</param>
-                                <param name="include_conditionalfade">false</param>
-                            </include>
-                        </control>
-                    </control>
-                </control>
-                <control type="group">
-                    <include>Furniture_Bottom_Right</include>
-                </control>
-            </control>
-            <include content="Hub_Widgets_HintArrows" condition="Skin.HasSetting(Views.DisableItemPeek)">
-                <param name="id">$PARAM[onlist]</param>
-                <param name="visible">true</param>
-                <param name="visible_hasnext">[False]</param>
-                <param name="visible_hasprevious">[True]</param>
-                <param name="bottom">0</param>
-            </include>
-        </definition>
-    </include>
-
-    <include name="DialogInfo_Recommendations_Widgets_Grouplist">
-        <param name="onup">PreviousMenu</param>
-        <param name="ondown">330</param>
-        <param name="top">hub_recommendations_widgets_grouplist_t</param>
-        <param name="bottom">hub_recommendations_widgets_grouplist_b</param>
-        <param name="height">widget_tbump_h</param>
-        <definition>
-            <control type="grouplist" id="5000">
-                <onup>$PARAM[onup]</onup>
-                <ondown>$PARAM[ondown]</ondown>
-                <orientation>vertical</orientation>
-                <control type="group" id="5999">
-                    <height>$PARAM[height]</height>
-                </control>
-                <top>$PARAM[top]</top>
-                <bottom>$PARAM[bottom]</bottom>
-                <right>-120</right>
-                <nested />
-            </control>
-        </definition>
-    </include>
-
-    <include name="DialogInfo_Recommendations_Widgets">
-        <param name="include_onclick">true</param>
-        <param name="target">videos</param>
-        <definition>
-
-            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Year)) + String.IsEqual(Window.Property(Item_Type),type=movie)">
-                <param name="id">01</param>
-                <param name="label">$LOCALIZE[345]$INFO[Window.Property(Item_Year), (,)]</param>
-                <param name="visible">!String.IsEmpty(Window.Property(Item_Year))</param>
-                <param name="widgetfade_include">true</param>
-                <param name="include_movement">false</param>
-                <content target="$PARAM[target]">$INFO[Window.Property(Item_Year),plugin://plugin.video.themoviedb.helper/?info=discover&amp;primary_release_year=,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
-                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
-                    <param name="id">5001</param>
-                </include>
-            </include>
-
-            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Year)) + String.IsEqual(Window.Property(Item_Type),type=tv)">
-                <param name="id">01</param>
-                <param name="label">$LOCALIZE[345]$INFO[Window.Property(Item_Year), (,)]</param>
-                <param name="visible">!String.IsEmpty(Window.Property(Item_Year))</param>
-                <param name="widgetfade_include">true</param>
-                <param name="include_movement">false</param>
-                <content target="$PARAM[target]">$INFO[Window.Property(Item_Year),plugin://plugin.video.themoviedb.helper/?info=discover&amp;first_air_date_year=,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
-                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
-                    <param name="id">5001</param>
-                </include>
-            </include>
-
-            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Genre_Title))">
-                <param name="id">02</param>
-                <param name="label">$LOCALIZE[515]$INFO[Window.Property(Genre_Title), (,)]</param>
-                <param name="visible">!String.IsEmpty(Window.Property(Genre_Query))</param>
-                <param name="widgetfade_include">true</param>
-                <param name="include_movement">false</param>
-                <content target="$PARAM[target]">$INFO[Window.Property(Genre_Query),plugin://plugin.video.themoviedb.helper/?info=discover,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget,,&amp;vote_count.gte=10]$VAR[Path_Param_Local_Discover]</content>
-                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
-                    <param name="id">5002</param>
-                </include>
-            </include>
-
-            <include content="Widget_Discover_Row_Offset" condition="!String.IsEmpty(Window.Property(Item_Query))">
-                <param name="id">03</param>
-                <param name="label">$LOCALIZE[31018]$INFO[Window.Property(Item_Title), (,)]</param>
-                <param name="visible">!String.IsEmpty(Window.Property(Item_Query))</param>
-                <param name="widgetfade_include">true</param>
-                <param name="include_movement">false</param>
-                <content target="$PARAM[target]">$INFO[Window.Property(Item_Query),plugin://plugin.video.themoviedb.helper/?info=recommendations,]$INFO[Window.Property(Item_Type),&amp;tmdb_,]$VAR[Path_Param_Widget]$VAR[Path_Param_Local_Standard_Exclude]</content>
-                <include condition="$PARAM[include_onclick]" content="Action_Recommendations_OnClick">
-                    <param name="id">5003</param>
-                </include>
-            </include>
-
-
-        </definition>
-    </include>
-
-    <include name="DialogInfo_Recommendations_InfoPanel">
-        <param name="dimensions">Dimension_Info</param>
-        <param name="include_slideup">false</param>
-        <param name="container">Container.</param>
-        <definition>
-        <control type="group">
-            <nested />
-            <include>$PARAM[dimensions]</include>
-            <include content="Info_Panel">
-                <param name="croplogo">$PARAM[croplogo]</param>
-                <param name="container">$PARAM[container]</param>
-                <param name="visible">$PARAM[visible]</param>
-                <width>info_panel_w</width>
-                <animation effect="slide" start="0" end="0,-80" condition="!Skin.HasSetting(Furniture.EnableLeftHeader) + $PARAM[include_slideup]" reversible="false">Conditional</animation>
-            </include>
-        </control>
-        </definition>
-    </include>
-
-    <include name="DialogInfo_Recommendations_Group">
-        <param name="include_slideover">true</param>
-        <param name="include_slideover_2">false</param>
-        <definition>
-        <control type="image">
-            <left>40</left>
-            <width>1080</width>
-            <height>1080</height>
-            <visible>[ControlGroup(303).HasFocus()] | $EXP[Exp_HomeMenu_HasFocusBG]</visible>
-            <include content="Animation_Fade_In">
-                <param name="type">Visible</param>
-                <param name="time">200</param>
-            </include>
-            <include content="Animation_Fade_Out">
-                <param name="type">Hidden</param>
-                <param name="time">400</param>
-                <param name="delay">0</param>
-            </include>
-            <texture colordiffuse="$VAR[ColorBackground]">special://skin/extras/backgrounds/overlay/combined_sidemenu.png</texture>
-            <include content="Animation_View_SlideOver" condition="$PARAM[include_slideover]" />
-            <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-            <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-        </control>
-        <control type="group">
-            <include content="Animation_View_SlideOver" condition="$PARAM[include_slideover]" />
-            <animation effect="slide" start="0" end="-120" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + ![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-            <animation effect="slide" start="-120" end="0" time="400" tween="cubic" easing="out" condition="$PARAM[include_slideover_2] + [ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-            <include>Animation_View_WindowChange</include>
-            <include>Animation_Group_Bumper</include>
-            <nested />
-        </control>
-        <include content="Object_Control" condition="$PARAM[include_slideover_2]">
-            <param name="control">image</param>
-            <width>160</width>
-            <left>-120</left>
-            <visible>[ControlGroup(303).HasFocus()]</visible>
-            <include content="Animation_Fade_In">
-                <param name="type">Visible</param>
-                <param name="time">200</param>
-            </include>
-            <include content="Animation_Fade_Out">
-                <param name="type">Hidden</param>
-                <param name="time">400</param>
-                <param name="delay">0</param>
-            </include>
-            <animation effect="slide" start="120" end="0" time="400" tween="cubic" easing="out" condition="![ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-            <animation effect="slide" start="0" end="120" time="400" tween="cubic" easing="out" condition="[ControlGroup(303).HasFocus()]" reversible="false">Conditional</animation>
-            <texture colordiffuse="$VAR[ColorBackground]">common/white.png</texture>
-        </include>
-        </definition>
     </include>
 
     <include name="DialogInfo_Main_Group_Animation">

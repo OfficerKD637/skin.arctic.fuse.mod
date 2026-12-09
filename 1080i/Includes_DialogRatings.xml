@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <include name="DialogRatings">
+        <param name="detail_include">DialogRatings_Detail_Item</param>
+        <param name="preview_include">DialogRatings_Preview</param>
+        <param name="top">80</param>
+        <definition>
+        <include>DialogRatings_Preview_Data</include>
+        <include>Dialog_Dim_Overlay</include>
+        <control type="group">
+            <include>Animation_BounceIn_Dialog</include>
+            <include>Dimension_DialogWideMenu</include>
+            <include content="Dialog_Background_Panel">
+                <param name="dialog_size">Dimension_DialogWideMenu</param>
+            </include>
+            <control type="group" id="8000">
+                <include>Size_Dialog_Pad</include>
+                <control type="group">
+                    <include>Size_Group_Head</include>
+                    <include content="Dialog_Head">
+                        <param name="label">$INFO[Window(Home).Property(CustomDialogSettingsTitle)]</param>
+                    </include>
+                    <include content="$PARAM[preview_include]">
+                        <param name="setting">$PARAM[setting]</param>
+                        <param name="detail_icon">$PARAM[detail_icon]</param>
+                        <param name="preview_label">$PARAM[preview_label]</param>
+                    </include>
+                    <control type="group">
+                        <top>$PARAM[top]</top>
+                        <include content="Dialog_ItemPage">
+                            <param name="id">22001</param>
+                        </include>
+                    </control>
+                    <include>Dialog_Head_CloseButton</include>
+                </control>
+                <control type="group">
+                    <include>Size_Group_Body</include>
+                    <control type="group">
+                        <top>$PARAM[top]</top>
+                        <control type="group">
+                            <include>Size_Grouplist_Pad</include>
+                            <include content="List_Dialog">
+                                <param name="id">22001</param>
+                                <param name="itemlayout_include">DialogRatings_Layout</param>
+                                <param name="altfocus">ControlGroup(22900).HasFocus()</param>
+                                <pagecontrol>61</pagecontrol>
+                                <content>
+                                    <include content="$PARAM[detail_include]">
+                                        <param name="setting">$PARAM[setting]</param>
+                                        <param name="detail_label">$PARAM[detail_label]</param>
+                                        <param name="detail_icon">$PARAM[detail_icon]</param>
+                                    </include>
+                                </content>
+                                <content>plugin://script.skinvariables/?info=get_shortcuts_node&amp;edit=true&amp;noblank=true&amp;exclude_key=disabled&amp;exclude_value=True&amp;skin=$VAR[Path_SkinVariables_SkinFolder]$INFO[Window(Home).Property(SkinVariables.ShortcutsNode.Reload),&amp;reload=,]$INFO[Window(Home).Property(Shortcuts.EditMenu),&amp;,]</content>
+                                <content>plugin://script.skinvariables/?info=get_shortcuts_node&amp;edit=true&amp;noblank=true&amp;filter_key=disabled&amp;filter_value=True&amp;skin=$VAR[Path_SkinVariables_SkinFolder]$INFO[Window(Home).Property(SkinVariables.ShortcutsNode.Reload),&amp;reload=,]$INFO[Window(Home).Property(Shortcuts.EditMenu),&amp;,]</content>
+                                <onfocus>SetFocus(22900)</onfocus>
+                                <onright>61</onright>
+                                <onclick>noop</onclick>
+                            </include>
+                            <include>DialogRatings_Buttons</include>
+                        </control>
+                    </control>
+                </control>
+                <control type="group">
+                    <top>$PARAM[top]</top>
+                    <include content="Dialog_Scrollbar">
+                        <param name="id">61</param>
+                        <onleft>22900</onleft>
+                    </include>
+                </control>
+            </control>
+        </control>
+        </definition>
+    </include>
+
+    <variable name="DialogRatings_Preview_StatusDate">
+        <value condition="Skin.HasSetting(CustomRating.EnablePremiereStatusDates) + !Skin.String(CustomStatus.DateStyle,Long)">$LOCALIZE[33006]</value>
+        <value condition="Skin.HasSetting(CustomRating.EnablePremiereStatusDates)">$INFO[System.Date(DD/MM/YYYY)]</value>
+        <value />
+    </variable>
+
+    <include name="DialogRatings_Detail_Item">
+        <definition>
+            <item>
+                <label>$PARAM[detail_label]</label>
+                <icon>flags/monochrome/$PARAM[detail_icon]</icon>
+                <property name="static">setting</property>
+                <property name="setting">$PARAM[setting]</property>
+                <visible>!Skin.HasSetting($PARAM[setting])</visible>
+            </item>
+            <item>
+                <label>$PARAM[detail_label]</label>
+                <icon>flags/monochrome/$PARAM[detail_icon]</icon>
+                <property name="static">setting</property>
+                <property name="setting">$PARAM[setting]</property>
+                <property name="disabled">True</property>
+                <visible>Skin.HasSetting($PARAM[setting])</visible>
+            </item>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Detail_TVShows">
+        <definition>
+            <item>
+                <label>$LOCALIZE[126]</label>
+                <icon>flags/monochrome/status/calendar-day.png</icon>
+                <property name="static">status</property>
+                <property name="disabled">True</property>
+                <visible>Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[126]</label>
+                <label2>$LOCALIZE[10036]</label2>
+                <icon>flags/monochrome/status/calendar-day.png</icon>
+                <property name="static">status</property>
+                <visible>!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[126]</label>
+                <label2>$LOCALIZE[31137]</label2>
+                <icon>flags/monochrome/status/calendar-day.png</icon>
+                <property name="static">status</property>
+                <visible>!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[552]</label>
+                <label2>$LOCALIZE[33012]</label2>
+                <icon>flags/monochrome/status/calendar.png</icon>
+                <property name="static">date</property>
+                <visible>!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates) + !Skin.String(CustomStatus.DateStyle,Long)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[552]</label>
+                <label2>$LOCALIZE[33013]</label2>
+                <icon>flags/monochrome/status/calendar.png</icon>
+                <property name="static">date</property>
+                <visible>!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates) + Skin.String(CustomStatus.DateStyle,Long)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[31192]</label>
+                <icon>flags/monochrome/ratings/ends.png</icon>
+                <property name="static">setting</property>
+                <property name="setting">CustomRating.TVShows.DisableEndsAtTime</property>
+                <visible>!Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</visible>
+            </item>
+            <item>
+                <label>$LOCALIZE[31192]</label>
+                <icon>flags/monochrome/ratings/ends.png</icon>
+                <property name="static">setting</property>
+                <property name="setting">CustomRating.TVShows.DisableEndsAtTime</property>
+                <property name="disabled">True</property>
+                <visible>Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</visible>
+            </item>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_Data">
+        <include content="Object_Hidden_List">
+            <param name="id">22002</param>
+            <content>plugin://script.skinvariables/?info=get_shortcuts_node&amp;skin=$VAR[Path_SkinVariables_SkinFolder]$INFO[Window(Home).Property(SkinVariables.ShortcutsNode.Reload),&amp;reload=,]$INFO[Window(Home).Property(Shortcuts.EditMenu),&amp;,]</content>
+        </include>
+        <include content="Object_Hidden_List">
+            <param name="id">7000</param>
+            <content>
+                <item>
+                    <label>$LOCALIZE[31202]</label>
+                    <property name="Trakt_Rating">$NUMBER[7.8]</property>
+                    <property name="MetaCritic_Rating">$NUMBER[74]</property>
+                    <property name="MetaCriticUser_Rating">$NUMBER[7.2]</property>
+                    <property name="Oscar_Wins">$NUMBER[2]</property>
+                    <property name="Emmy_Wins">$NUMBER[4]</property>
+                    <property name="TMDb_Rating">$NUMBER[7.6]</property>
+                    <property name="RottenTomatoes_UserMeter">$NUMBER[88]</property>
+                    <property name="RottenTomatoes_Rating">$NUMBER[91]</property>
+                    <property name="RottenTomatoes_Image">fresh</property>
+                    <property name="IMDb_Rating">$NUMBER[7.8]</property>
+                    <property name="MDBList_Rating">$NUMBER[80]</property>
+                    <property name="Letterboxd_Rating">$NUMBER[3.9]</property>
+                    <property name="RogerEbert_Rating">$NUMBER[3]</property>
+                    <property name="MyAnimeList_Rating">$NUMBER[8.2]</property>
+                    <property name="Rating">$NUMBER[7.5]</property>
+                    <property name="UserRating">$NUMBER[8]</property>
+                    <onclick>noop</onclick>
+                </item>
+            </content>
+        </include>
+    </include>
+
+    <include name="DialogRatings_Preview_Row">
+        <param name="top">110</param>
+        <param name="icon" />
+        <param name="label" />
+        <definition>
+            <control type="group">
+                <left>constant_dialog_pad</left>
+                <right>constant_dialog_pad</right>
+                <top>$PARAM[top]</top>
+                <height>40</height>
+                <control type="grouplist">
+                    <bottom>0</bottom>
+                    <orientation>horizontal</orientation>
+                    <height>40</height>
+                    <itemgap>12</itemgap>
+                    <left>-20</left>
+                    <control type="group" description="Avoid grouplist chop with spacer">
+                        <left>-12</left>
+                        <width>20</width>
+                    </control>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">0</param>
+                    </include>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">1</param>
+                    </include>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">2</param>
+                    </include>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">3</param>
+                    </include>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">4</param>
+                        <param name="visible">$PARAM[slots5]</param>
+                    </include>
+                    <include content="DialogRatings_Preview_Slot">
+                        <param name="slot">5</param>
+                        <param name="visible">$PARAM[slots6]</param>
+                    </include>
+                    <include content="$PARAM[detail_include]">
+                        <param name="icon">$PARAM[icon]</param>
+                        <param name="label">$PARAM[label]</param>
+                        <param name="visible">$PARAM[detail_visible]</param>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_Detail">
+        <definition>
+            <include content="Info_Line_Ratings_Object">
+                <param name="icon">$PARAM[icon]</param>
+                <param name="label">$PARAM[label]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="colordiffuse">dialog_fg</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_Status">
+        <definition>
+            <include content="Info_Line_Ratings_Object">
+                <param name="icon">flags/$VAR[Info_Line_Rating_Style]/status/calendar-day.png</param>
+                <param name="label">$LOCALIZE[31381]$VAR[DialogRatings_Preview_StatusDate, ,]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="colordiffuse">dialog_fg</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview">
+        <definition>
+            <include content="DialogRatings_Preview_Row">
+                <param name="top">110</param>
+                <param name="slots5">Skin.HasSetting($PARAM[setting])</param>
+                <param name="slots6">Skin.HasSetting($PARAM[setting])</param>
+                <param name="detail_include">DialogRatings_Preview_Detail</param>
+                <param name="detail_visible">!Skin.HasSetting($PARAM[setting])</param>
+                <param name="icon">flags/$VAR[Info_Line_Rating_Style]/$PARAM[detail_icon]</param>
+                <param name="label">$PARAM[preview_label]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_TVShows">
+        <definition>
+            <control type="grouplist">
+                <top>100</top>
+                <height>160</height>
+                <orientation>vertical</orientation>
+                <itemgap>0</itemgap>
+                <control type="label">
+                    <label>$LOCALIZE[20343]</label>
+                    <align>left</align>
+                    <font>font_hint_bold</font>
+                    <top>10</top>
+                    <height>30</height>
+                    <textoffsetx>40</textoffsetx>
+                    <textcolor>dialog_fg_30</textcolor>
+                </control>
+                <include content="DialogRatings_Preview_Row">
+                    <param name="top">0</param>
+                    <param name="slots5">[Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) | !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)]</param>
+                    <param name="slots6">Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)</param>
+                    <param name="detail_include">DialogRatings_Preview_Status</param>
+                    <param name="detail_visible">!Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)</param>
+                </include>
+                <control type="label">
+                    <label>$LOCALIZE[20360]</label>
+                    <align>left</align>
+                    <font>font_hint_bold</font>
+                    <top>0</top>
+                    <height>30</height>
+                    <textoffsetx>40</textoffsetx>
+                    <textcolor>dialog_fg_30</textcolor>
+                </control>
+                <include content="DialogRatings_Preview_Row">
+                    <param name="top">0</param>
+                    <param name="slots5">Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</param>
+                    <param name="slots6">Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</param>
+                    <param name="detail_include">DialogRatings_Preview_Detail</param>
+                    <param name="detail_visible">!Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)</param>
+                    <param name="icon">flags/$VAR[Info_Line_Rating_Style]/ratings/ends.png</param>
+                    <param name="label">$LOCALIZE[31192] $INFO[System.Time]</param>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_Slot">
+        <param name="visible">true</param>
+        <definition>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">Trakt_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">MetaCritic_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">MetaCriticUser_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">Oscar_Wins</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">Emmy_Wins</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">TMDb_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">RottenTomatoes_UserMeter</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">RottenTomatoes_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">IMDb_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">MDBList_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">Letterboxd_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">RogerEbert_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">MyAnimeList_Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">Rating</param>
+            </include>
+            <include content="DialogRatings_Preview_Rating">
+                <param name="slot">$PARAM[slot]</param>
+                <param name="visible">$PARAM[visible]</param>
+                <param name="path">UserRating</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_Preview_Rating">
+        <definition>
+            <include content="Info_Line_Ratings_$PARAM[path]">
+                <param name="visible">[$PARAM[visible]] + String.IsEqual(Container(22002).ListItemAbsolute($PARAM[slot]).Property(path),$PARAM[path])</param>
+                <param name="info">Container(7000).ListItem.Property($PARAM[path])</param>
+                <param name="service">C7000</param>
+                <param name="source">Container(7000).ListItem.Property</param>
+                <param name="source_prefix" />
+                <param name="colordiffuse">dialog_fg</param>
+            </include>
+        </definition>
+    </include>
+
+    <!-- Cutoff is the 1-based position of the last listed rating (fixed items + rating slots).
+         Movies: one fixed Ends At item + 4/6 rating slots = cutoff 5/7.
+         TV: Status disabled = status + Ends At + 6 slots = cutoff 8; Basic = status + Ends At + 5 slots = cutoff 7; Detailed = status + date + Ends At + 4 slots = cutoff 7.
+         The TV Ends At row is always present, so its toggle does not affect the cutoff.
+         Item_ expressions read the item being laid out; the others read the focused item (22001). -->
+    <expression name="DialogRatings_IsStrict_Expression">[Skin.HasSetting(Info.DisableRatingFallback)]</expression>
+
+    <expression name="DialogRatings_IsMovies_Expression">[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=ratingsmovies)]</expression>
+
+    <expression name="DialogRatings_IsTVShows_Expression">[String.IsEqual(Window(Home).Property(Shortcuts.EditMenu),menu=ratingstvshows)]</expression>
+
+    <expression name="DialogRatings_Cutoff5_Expression">[$EXP[DialogRatings_IsMovies_Expression] + !Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime)]</expression>
+
+    <expression name="DialogRatings_Cutoff7_Expression">[[$EXP[DialogRatings_IsMovies_Expression] + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime)] | [$EXP[DialogRatings_IsTVShows_Expression] + !Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)]]</expression>
+
+    <expression name="DialogRatings_Cutoff8_Expression">[$EXP[DialogRatings_IsTVShows_Expression] + Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)]</expression>
+
+    <expression name="DialogRatings_Item_IsUnlisted_Expression">[String.IsEmpty(ListItem.Property(static)) + [[$EXP[DialogRatings_Cutoff5_Expression] + Integer.IsGreater(ListItem.CurrentItem,5)] | [$EXP[DialogRatings_Cutoff7_Expression] + Integer.IsGreater(ListItem.CurrentItem,7)] | [$EXP[DialogRatings_Cutoff8_Expression] + Integer.IsGreater(ListItem.CurrentItem,8)]]]</expression>
+
+    <expression name="DialogRatings_Item_IsDisabled_Expression">[String.IsEqual(ListItem.Property(disabled),True) | [$EXP[DialogRatings_IsStrict_Expression] + $EXP[DialogRatings_Item_IsUnlisted_Expression]]]</expression>
+
+    <expression name="DialogRatings_IsPromotable_Expression">[$EXP[DialogRatings_IsStrict_Expression] + String.IsEmpty(Container(22001).ListItem.Property(static)) + [[$EXP[DialogRatings_Cutoff5_Expression] + Integer.IsGreater(Container(22001).CurrentItem,5)] | [$EXP[DialogRatings_Cutoff7_Expression] + Integer.IsGreater(Container(22001).CurrentItem,7)] | [$EXP[DialogRatings_Cutoff8_Expression] + Integer.IsGreater(Container(22001).CurrentItem,8)]]]</expression>
+
+    <expression name="DialogRatings_NextIsUnlisted_Expression">[$EXP[DialogRatings_IsStrict_Expression] + !String.IsEmpty(Container(22001).ListItemNoWrap(1).Label) + [[$EXP[DialogRatings_Cutoff5_Expression] + Integer.IsGreater(Container(22001).CurrentItem,4)] | [$EXP[DialogRatings_Cutoff7_Expression] + Integer.IsGreater(Container(22001).CurrentItem,6)] | [$EXP[DialogRatings_Cutoff8_Expression] + Integer.IsGreater(Container(22001).CurrentItem,7)]]]</expression>
+
+    <expression name="DialogRatings_IsDisabled_Expression">[String.IsEqual(Container(22001).ListItem.Property(disabled),True) | $EXP[DialogRatings_IsPromotable_Expression]]</expression>
+
+    <variable name="DialogRatings_DisableEnable_Icon">
+        <value condition="!$EXP[DialogRatings_IsDisabled_Expression]">special://skin/extras/icons/circle-check.png</value>
+        <value>special://skin/extras/icons/circle-cancel.png</value>
+    </variable>
+
+    <include name="DialogRatings_Layout">
+        <definition>
+            <include condition="$PARAM[selected]">Dialog_List_Highlight</include>
+            <control type="group">
+                <left>40</left>
+                <right>40</right>
+                <animation effect="fadediffuse" start="ffffffff" end="FFBF0000" condition="$EXP[DialogRatings_Item_IsDisabled_Expression]">Conditional</animation>
+                <animation effect="fadediffuse" start="ffffffff" end="FF7FC4FF" condition="!$EXP[DialogRatings_IsStrict_Expression] + !String.IsEqual(ListItem.Property(disabled),True) + $EXP[DialogRatings_Item_IsUnlisted_Expression]">Conditional</animation>
+                <control type="group">
+                    <width>$PARAM[item_h]</width>
+                    <control type="group">
+                        <include>Dialog_List_Icon_Padding</include>
+                        <control type="image">
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Icon]</texture>
+                            <visible>![$EXP[DialogRatings_Item_IsDisabled_Expression] | !$EXP[DialogRatings_IsStrict_Expression] + !String.IsEqual(ListItem.Property(disabled),True) + $EXP[DialogRatings_Item_IsUnlisted_Expression]]</visible>
+                            <include condition="$PARAM[selected]">Color_SelectedImage</include>
+                        </control>
+                        <control type="image">
+                            <aspectratio>keep</aspectratio>
+                            <texture background="true">$INFO[ListItem.Icon]</texture>
+                            <visible>$EXP[DialogRatings_Item_IsDisabled_Expression] | !$EXP[DialogRatings_IsStrict_Expression] + !String.IsEqual(ListItem.Property(disabled),True) + $EXP[DialogRatings_Item_IsUnlisted_Expression]</visible>
+                        </control>
+                    </control>
+                </control>
+                <include content="Layout_DialogList_Labels">
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="selected">$PARAM[selected]</param>
+                </include>
+            </control>
+            <include condition="$PARAM[selected]">DialogRatings_FakeButtons</include>
+        </definition>
+    </include>
+
+    <include name="DialogRatings_FakeButtons">
+        <control type="group">
+            <right>20</right>
+            <height>72</height>
+            <centertop>50%</centertop>
+            <include content="Shortcuts_ShortcutList_FakeButton">
+                <param name="id">22901</param>
+                <visible>String.IsEmpty(ListItem.Property(static)) + !$EXP[DialogRatings_Item_IsDisabled_Expression]</visible>
+                <param name="icon">special://skin/extras/icons/circle-arrow-up.png</param>
+                <width>72</width>
+                <height>72</height>
+                <right>104</right>
+            </include>
+            <include content="Shortcuts_ShortcutList_FakeButton">
+                <param name="id">22902</param>
+                <visible>String.IsEmpty(ListItem.Property(static)) + !$EXP[DialogRatings_Item_IsDisabled_Expression]</visible>
+                <param name="icon">special://skin/extras/icons/circle-arrow-down.png</param>
+                <width>72</width>
+                <height>72</height>
+                <right>52</right>
+            </include>
+            <include content="Shortcuts_ShortcutList_FakeButton">
+                <param name="id">22905</param>
+                <param name="icon">$VAR[DialogRatings_DisableEnable_Icon]</param>
+                <width>72</width>
+                <height>72</height>
+                <right>0</right>
+                <visible>!String.IsEqual(Container(22001).ListItem.Property(static),date)</visible>
+                <visible>![String.IsEqual(Container(22001).ListItem.Property(static),status) + !String.IsEqual(Container(22001).ListItem.Property(disabled),True)]</visible>
+            </include>
+
+        </control>
+    </include>
+
+    <include name="DialogRatings_Buttons">
+        <control type="group">
+            <include>Animation_ConditionalFade</include>
+            <animation effect="slide" start="0" end="0,80" condition="Container(22001).Position(1)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,160" condition="Container(22001).Position(2)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,240" condition="Container(22001).Position(3)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,320" condition="Container(22001).Position(4)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,400" condition="Container(22001).Position(5)">Conditional</animation>
+            <animation effect="slide" start="0" end="0,480" condition="Container(22001).Position(6)">Conditional</animation>
+            <control type="grouplist" id="22900">
+                <orientation>horizontal</orientation>
+                <itemgap>-20</itemgap>
+                <onup>Control.Move(22001,-1)</onup>
+                <ondown>Control.Move(22001,1)</ondown>
+                <onup condition="!String.IsEmpty(Container(22001).ListItemNoWrap(-1).Property(static))">SetFocus(22905)</onup>
+                <ondown condition="[String.IsEqual(Container(22001).ListItemNoWrap(1).Property(disabled),True) | $EXP[DialogRatings_NextIsUnlisted_Expression]]">SetFocus(22905)</ondown>
+                <onright>61</onright>
+                <height>72</height>
+                <centertop>40</centertop>
+                <align>right</align>
+                <right>20</right>
+                <control type="button" id="22901">
+                    <texturenofocus />
+                    <texturefocus />
+                    <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_move&amp;&amp;move::-1&amp;&amp;window_prop::url]$INFO[Container(22001).ListItem(-1).Property(item),&amp;&amp;offset::,])</onclick>
+                    <onback>noop</onback>
+                    <width>72</width>
+                    <height>72</height>
+                    <visible>String.IsEmpty(Container(22001).ListItem.Property(static)) + !$EXP[DialogRatings_IsDisabled_Expression]</visible>
+                </control>
+                <control type="button" id="22902">
+                    <texturenofocus />
+                    <texturefocus />
+                    <onclick>RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_move&amp;&amp;move::1&amp;&amp;window_prop::url]$INFO[Container(22001).ListItem(1).Property(item),&amp;&amp;offset::,])</onclick>
+                    <onback>noop</onback>
+                    <width>72</width>
+                    <height>72</height>
+                    <visible>String.IsEmpty(Container(22001).ListItem.Property(static)) + !$EXP[DialogRatings_IsDisabled_Expression]</visible>
+                </control>
+                <control type="button" id="22905">
+                    <texturenofocus />
+                    <texturefocus />
+                    <onclick condition="![!String.IsEmpty(Container(22001).ListItem.Property(static)) | $EXP[DialogRatings_IsPromotable_Expression]]">RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_toggle])</onclick>
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),setting)">Skin.ToggleSetting($INFO[Container(22001).ListItem.Property(setting)])</onclick>
+                    <onclick condition="$EXP[DialogRatings_IsPromotable_Expression] + !String.IsEqual(Container(22001).ListItem.Property(disabled),True)">RunPlugin($INFO[Container(22001).ListItem.Property(url),,&amp;func=do_move&amp;&amp;move::0&amp;&amp;window_prop::url]&amp;&amp;offset::0)</onclick>
+                    <onclick condition="$EXP[DialogRatings_IsPromotable_Expression] + String.IsEqual(Container(22001).ListItem.Property(disabled),True)">RunScript(script.skinvariables,run_executebuiltin=RunPlugin($INFO[Container(22001).ListItem.Property(url)]&amp;func=do_toggle)||sleep=0.5||RunPlugin($INFO[Container(22001).ListItem.Property(url)]&amp;func=do_move&amp;&amp;move::0&amp;&amp;window_prop::url&amp;&amp;offset::0))</onclick>
+
+                    <!-- Status -->
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),status) + Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus)">Skin.Reset(CustomRating.TVShows.DisablePremiereStatus)</onclick>
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),status) + !Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)">Skin.SetBool(CustomRating.EnablePremiereStatusDates)</onclick>
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),status) + !Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates)">Skin.SetBool(CustomRating.TVShows.DisablePremiereStatus)</onclick>
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),status) + !Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) + Skin.HasSetting(CustomRating.EnablePremiereStatusDates)">Skin.Reset(CustomRating.EnablePremiereStatusDates)</onclick>
+                    <!-- Date style -->
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),date) + !Skin.String(CustomStatus.DateStyle,Long)">Skin.SetString(CustomStatus.DateStyle,Long)</onclick>
+                    <onclick condition="String.IsEqual(Container(22001).ListItem.Property(static),date) + Skin.String(CustomStatus.DateStyle,Long)">Skin.SetString(CustomStatus.DateStyle,Short)</onclick>
+                    <onback>noop</onback>
+                    <width>72</width>
+                    <height>72</height>
+                </control>
+            </control>
+        </control>
+    </include>
+
+    <include name="Items_Rating_Layout">
+        <param name="rating">ListItem.Property(Rating)</param>
+        <definition>
+            <control type="group">
+                <visible>!String.IsEmpty(ListItem.Label)</visible>
+                <right>10</right>
+                <bottom>10</bottom>
+
+                <control type="group">
+                    <width>80</width>
+                    <visible>!String.IsEmpty(ListItem.Property(group_start))</visible>
+                    <control type="label">
+                        <font>font_mini_bold</font>
+                        <aligny>top</aligny>
+                        <align>center</align>
+                        <textcolor>dialog_fg_90</textcolor>
+                        <label>$INFO[ListItem.Property(Season),S,]</label>
+                    </control>
+                </control>
+                <control type="group">
+                    <left>80</left>
+                    <right>-80</right>
+                    <control type="image">
+                        <colordiffuse>rating_9.5</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>String.IsEqual($PARAM[rating],9.5) | String.IsEqual($PARAM[rating],9.6) | String.IsEqual($PARAM[rating],9.7) | String.IsEqual($PARAM[rating],9.8) | String.IsEqual($PARAM[rating],9.9) | String.IsEqual($PARAM[rating],10.0)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_9</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>![String.IsEqual($PARAM[rating],9.5) | String.IsEqual($PARAM[rating],9.6) | String.IsEqual($PARAM[rating],9.7) | String.IsEqual($PARAM[rating],9.8) | String.IsEqual($PARAM[rating],9.9) | String.IsEqual($PARAM[rating],10.0)]</visible>
+                        <visible>!Integer.IsLess($PARAM[rating],9)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_8</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>Integer.IsLess($PARAM[rating],9)</visible>
+                        <visible>!Integer.IsLess($PARAM[rating],8)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_7</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>Integer.IsLess($PARAM[rating],8)</visible>
+                        <visible>!Integer.IsLess($PARAM[rating],7)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_6</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>Integer.IsLess($PARAM[rating],7)</visible>
+                        <visible>!Integer.IsLess($PARAM[rating],6)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_5</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>Integer.IsLess($PARAM[rating],6)</visible>
+                        <visible>!Integer.IsLess($PARAM[rating],5)</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>rating_4</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>Integer.IsLess($PARAM[rating],5)</visible>
+                        <visible>!String.IsEmpty($PARAM[rating])</visible>
+                    </control>
+                    <control type="image">
+                        <colordiffuse>dialog_fg_30</colordiffuse>
+                        <texture border="20">common/dialog.png</texture>
+                        <visible>String.IsEmpty($PARAM[rating])</visible>
+                    </control>
+
+                    <control type="group">
+                        <visible>[String.IsEqual($PARAM[rating],10.0) | Integer.IsGreater($PARAM[rating],8) | Integer.IsLess($PARAM[rating],6)]</visible>
+                        <control type="label">
+                            <font>font_hint</font>
+                            <textcolor>dialog_fg_90</textcolor>
+                            <label>$INFO[ListItem.Property(Season),S,]$INFO[ListItem.Property(Episode),E,]</label>
+                            <align>left</align>
+                            <top>10</top>
+                            <left>10</left>
+                            <height>10</height>
+                        </control>
+                        <control type="group">
+                            <left>10</left>
+                            <height>20</height>
+                            <bottom>10</bottom>
+                            <right>10</right>
+                            <control type="label">
+                                <font>font_midi_bold</font>
+                                <textcolor>dialog_fg_90</textcolor>
+                                <label fallback="‒.‒">$INFO[$PARAM[rating]]</label>
+                                <align>right</align>
+                            </control>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <visible>![String.IsEqual($PARAM[rating],10.0) | Integer.IsGreater($PARAM[rating],8) | Integer.IsLess($PARAM[rating],6)]</visible>
+                        <control type="label">
+                            <font>font_hint</font>
+                            <textcolor>dialog_bg_90</textcolor>
+                            <label>$INFO[ListItem.Property(Season),S,]$INFO[ListItem.Property(Episode),E,]</label>
+                            <align>left</align>
+                            <top>10</top>
+                            <left>10</left>
+                            <height>10</height>
+                        </control>
+                        <control type="group">
+                            <left>10</left>
+                            <height>20</height>
+                            <bottom>10</bottom>
+                            <right>10</right>
+                            <control type="label">
+                                <font>font_midi_bold</font>
+                                <textcolor>dialog_bg_90</textcolor>
+                                <label fallback="‒.‒">$INFO[$PARAM[rating]]</label>
+                                <align>right</align>
+                            </control>
+                        </control>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Item_Ratings_Legend_TVShowRatings">
+        <control type="image">
+            <aspectratio>keep</aspectratio>
+            <width>20</width>
+            <texture colordiffuse="$PARAM[color]">common/dialog.png</texture>
+        </control>
+        <control type="label">
+            <font>font_tiny_bold</font>
+            <label>$PARAM[label]</label>
+            <width max="360">auto</width>
+            <left>-10</left>
+            <textcolor>dialog_fg_90</textcolor>
+        </control>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_TVShowRatings">
+        <control type="group">
+            <left>40</left>
+            <right>40</right>
+            <include content="Object_Hidden_List">
+                <param name="id">8001</param>
+                <content>$VAR[Path_Seasons_TVShowRatings]</content>
+            </include>
+
+            <control type="group">
+                <control type="group">
+                    <include>Size_Group_Body</include>
+                    <control type="group">
+                        <include>Size_Dialog_Pad</include>
+                        <control type="group">
+                            <visible>Integer.IsEqual(Container(8001).NumItems,0) | Container(8001).IsUpdating</visible>
+                            <control type="panel">
+                                <orientation>vertical</orientation>
+                                <width>80</width>
+                                <top>-20</top>
+                                <bottom>40</bottom>
+                                <left>-80</left>
+                                <itemlayout width="80" height="80">
+                                    <control type="image">
+                                        <visible>!String.IsEmpty(ListItem.Label)</visible>
+                                        <centerleft>50%</centerleft>
+                                        <aspectratio>keep</aspectratio>
+                                        <top>0</top>
+                                        <width>30</width>
+                                        <texture colordiffuse="dialog_fg_12">common/dialog.png</texture>
+                                    </control>
+                                </itemlayout>
+                                <focusedlayout width="80" height="80" />
+                                <content>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                </content>
+                            </control>
+                            <control type="panel">
+                                <orientation>vertical</orientation>
+                                <right>-10</right>
+                                <bottom>40</bottom>
+                                <itemlayout width="113" height="80">
+                                    <control type="image">
+                                        <visible>!String.IsEmpty(ListItem.Label)</visible>
+                                        <right>10</right>
+                                        <bottom>10</bottom>
+                                        <texture colordiffuse="dialog_fg_12" border="20">common/dialog.png</texture>
+                                    </control>
+                                </itemlayout>
+                                <focusedlayout width="113" height="80" />
+                                <content>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label>-</label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                    <item><label></label></item>
+                                </content>
+                            </control>
+                        </control>
+                        <control type="panel">
+                            <orientation>vertical</orientation>
+                            <left>-80</left>
+                            <right>-10</right>
+                            <bottom>40</bottom>
+                            <itemlayout width="113" height="80">
+                                <include condition="String.IsEmpty(Skin.String(InfoDialog.EpisodeRatings.Provider))">Items_Rating_Layout</include>
+                                <include content="Items_Rating_Layout" condition="Skin.String(InfoDialog.EpisodeRatings.Provider,IMDb)">
+                                    <param name="rating">ListItem.Property(IMDb_Rating)</param>
+                                </include>
+                                <include content="Items_Rating_Layout" condition="Skin.String(InfoDialog.EpisodeRatings.Provider,Trakt)">
+                                    <param name="rating">ListItem.Property(Trakt_Rating)</param>
+                                </include>
+                            </itemlayout>
+
+                            <focusedlayout width="113" height="80">
+                                <include condition="String.IsEmpty(Skin.String(InfoDialog.EpisodeRatings.Provider))">Items_Rating_Layout</include>
+                                <include content="Items_Rating_Layout" condition="Skin.String(InfoDialog.EpisodeRatings.Provider,IMDb)">
+                                    <param name="rating">ListItem.Property(IMDb_Rating)</param>
+                                </include>
+                                <include content="Items_Rating_Layout" condition="Skin.String(InfoDialog.EpisodeRatings.Provider,Trakt)">
+                                    <param name="rating">ListItem.Property(Trakt_Rating)</param>
+                                </include>
+                            </focusedlayout>
+                            <content>$VAR[Path_Episodes_TVShowRatings]</content>
+                            <pagecontrol>61</pagecontrol>
+                            <visible>![Integer.IsEqual(Container(8001).NumItems,0) | Container(8001).IsUpdating]</visible>
+                        </control>
+                    </control>
+                </control>
+            </control>
+            <!-- Rating Legends -->
+            <control type="grouplist">
+                <orientation>horizontal</orientation>
+                <itemgap>20</itemgap>
+                <height>40</height>
+                <left>40</left>
+                <bottom>30</bottom>
+                <align>left</align>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_9.5</param>
+                    <param name="label">$LOCALIZE[31193]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_9</param>
+                    <param name="label">$LOCALIZE[31190]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_8</param>
+                    <param name="label">$LOCALIZE[31182]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_7</param>
+                    <param name="label">$LOCALIZE[31181]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_6</param>
+                    <param name="label">$LOCALIZE[31093]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_5</param>
+                    <param name="label">$LOCALIZE[31092]</param>
+                </include>
+                <include content="Item_Ratings_Legend_TVShowRatings">
+                    <param name="color">rating_4</param>
+                    <param name="label">$LOCALIZE[31089]</param>
+                </include>
+            </control>
+            <!-- Rating -->
+            <control type="grouplist">
+                <height>40</height>
+                <bottom>30</bottom>
+                <orientation>horizontal</orientation>
+                <itemgap>12</itemgap>
+                <right>40</right>
+                <align>right</align>
+                <control type="image">
+                    <width>32</width>
+                    <height>32</height>
+                    <aspectratio>keep</aspectratio>
+                    <centertop>52%</centertop>
+                    <texture colordiffuse="dialog_fg_90">$VAR[Image_Ratings_Provider_TVShowRatings]</texture>
+                    <visible>!Skin.String(InfoDialog.EpisodeRatings.Provider,IMDb)</visible>
+                </control>
+                <control type="image">
+                    <width>52</width>
+                    <height>32</height>
+                    <aspectratio>keep</aspectratio>
+                    <centertop>55%</centertop>
+                    <texture colordiffuse="dialog_fg_90">$VAR[Image_Ratings_Provider_TVShowRatings]</texture>
+                    <visible>Skin.String(InfoDialog.EpisodeRatings.Provider,IMDb)</visible>
+                </control>
+                <control type="label">
+                    <aligny>center</aligny>
+                    <label>$VAR[Label_Ratings_Provider_TVShowRatings]</label>
+                    <textcolor>dialog_fg_70</textcolor>
+                    <font>font_main_bold</font>
+                    <width>auto</width>
+                    <textoffsetx>0</textoffsetx>
+                </control>
+            </control>
+        </control>
+        <include content="Dialog_Scrollbar_Max">
+            <param name="id">61</param>
+            <param name="inset">false</param>
+            <top>160</top>
+            <bottom>80</bottom>
+        </include>
+    </include>
+
+</includes>

@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <include name="Dialog_PlotText">
+        <control type="textbox" id="$PARAM[id]">
+            <nested />
+            <font>font_midi_plot</font>
+            <textcolor>dialog_fg_70</textcolor>
+            <pagecontrol>61</pagecontrol>
+            <label>$PARAM[textbox]</label>
+            <autoscroll>false</autoscroll>
+            <include>Size_Group_PlotText</include>
+        </control>
+    </include>
+
+    <include name="DialogPlot_Plotbox_Object">
+        <control type="label">
+            <font>font_midi_bold</font>
+            <textcolor>dialog_fg_90</textcolor>
+            <label>$PARAM[head]</label>
+            <height>60</height>
+            <visible>$PARAM[visible]</visible>
+        </control>
+        <control type="textbox">
+            <top>-60</top>
+            <font>font_midi_plot</font>
+            <textcolor>dialog_fg_70</textcolor>
+            <label>$PARAM[text]</label>
+            <visible>$PARAM[visible]</visible>
+            <height min="40">auto</height>
+            <autoscroll>false</autoscroll>
+        </control>
+    </include>
+
+    <include name="DialogPlot_Plotbox_Quick_Object">
+        <include content="DialogPlot_Plotbox_Object">
+            <param name="head">$PARAM[head]</param>
+            <param name="text">$INFO[$PARAM[text]]</param>
+            <param name="visible">!String.IsEmpty($PARAM[text])</param>
+        </include>
+    </include>
+
+    <include name="DialogPlot_Plotbox_Person_Object">
+        <include content="DialogPlot_Plotbox_Object">
+            <param name="head">$PARAM[head]</param>
+            <param name="text">$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Name)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].2.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].2.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].3.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].3.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].4.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].4.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].5.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].5.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].6.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].6.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].7.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].7.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].8.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].8.Role), (,)]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].9.Name),[CR],]$INFO[Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].9.Role), (,)]</param>
+            <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.$PARAM[role].1.Name))</param>
+        </include>
+    </include>
+
+    <include name="DialogPlot_Plotbox_TMDbHelper">
+        <param name="source">Window(Home).Property</param>
+        <param name="source_prefix">TMDbHelper.ListItem.</param>
+        <param name="tagline">Window(Home).Property(TMDbHelper.ListItem.Tagline)</param>
+        <param name="plot">$VAR[Label_Plot_TMDbHelper]</param>
+        <param name="filenameandpath">Window(Home).Property(TMDbHelper.ListItem.base_filenameandpath)</param>
+        <param name="plot_visible">!String.IsEmpty(Window(Home).Property(TMDBHelper.ListItem.base_plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Plot)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.biography))</param>
+        <definition>
+            <include content="DialogPlot_Plotbox_Quick_Object">
+                <param name="head">$LOCALIZE[202]</param>
+                <param name="text">$PARAM[tagline]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31028]</param>
+                <param name="text">$PARAM[plot]</param>
+                <param name="visible">$PARAM[plot_visible]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31024]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus),, ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewsfresh),$LOCALIZE[31054] , ]$INFO[$PARAM[source]($PARAM[source_prefix]rottentomatoes_reviewstotal),$LOCALIZE[31055] , $LOCALIZE[31056] ]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]rottentomatoes_consensus))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31038]</param>
+                <param name="role">Director</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31039]</param>
+                <param name="role">Writer</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31076]</param>
+                <param name="role">Cast</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31383]</param>
+                <param name="role">Producer</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31052]</param>
+                <param name="role">Sound_Department</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31072]</param>
+                <param name="role">Art_Department</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31067]</param>
+                <param name="role">Photography</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Person_Object">
+                <param name="head">$LOCALIZE[31075]</param>
+                <param name="role">Editor</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Quick_Object">
+                <param name="head">$LOCALIZE[31064]</param>
+                <param name="text">$PARAM[source]($PARAM[source_prefix]Awards)</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31286]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Won), ,] $LOCALIZE[31064]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Won_CR)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Won))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[31287]$INFO[$PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated), ,] $LOCALIZE[31064]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Awards_Nominated_CR)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Total_Awards_Nominated))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">JustWatch</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]Provider.1.Name)]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.2.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.3.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.4.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.5.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.6.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.7.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.8.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.9.Name),[CR],]$INFO[$PARAM[source]($PARAM[source_prefix]Provider.10.Name),[CR],]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]Provider.1.Name))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$INFO[$PARAM[source]($PARAM[source_prefix]PlayCount),$LOCALIZE[16102] , $LOCALIZE[31183]]</param>
+                <param name="text">$INFO[$PARAM[source]($PARAM[source_prefix]LastPlayed),$LOCALIZE[568] ,]$INFO[$PARAM[source]($PARAM[source_prefix]base_dateadded),[CR]$LOCALIZE[31200] ,]$INFO[$PARAM[source]($PARAM[source_prefix]collected_date),[CR]$LOCALIZE[31200] , (Trakt $LOCALIZE[31236])]</param>
+                <param name="visible">!String.IsEmpty($PARAM[source]($PARAM[source_prefix]PlayCount))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[24000]</param>
+                <param name="text">$INFO[Window(Home).Property(ListItem.SourceName)]</param>
+                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))</param>
+            </include>
+            <include content="DialogPlot_Plotbox_Object">
+                <param name="head">$LOCALIZE[561]</param>
+                <param name="text">$INFO[$PARAM[filenameandpath]]</param>
+                <param name="visible">!String.IsEmpty($PARAM[filenameandpath]) + ![String.StartsWith($PARAM[filenameandpath],plugin://) + !String.IsEmpty(Window(Home).Property(ListItem.SourceName))]</param>
+            </include>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_Plotbox">
+        <param name="textbox_visible">true</param>
+        <param name="include_divider">true</param>
+        <param name="include_top">false</param>
+        <param name="include_closebutton">true</param>
+        <param name="include_ratings">false</param>
+        <param name="reset_id">5</param>
+        <definition>
+            <control type="group">
+                <include>Size_Group_Head</include>
+                <include content="Dialog_Head">
+                    <param name="id">$PARAM[head_id]</param>
+                    <param name="label">$PARAM[header]</param>
+                </include>
+                <include condition="$PARAM[include_divider]">Dialog_Line</include>
+                <include condition="$PARAM[include_closebutton]">Dialog_Head_CloseButton</include>
+            </control>
+            <include content="Object_Control" condition="$PARAM[include_ratings]">
+                <param name="control">group</param>
+                <bottom>160</bottom>
+                <include>Dialog_Line</include>
+            </include>
+            <control type="group">
+                <include>Size_Group_Body</include>
+                <include condition="$PARAM[include_ratings]">DialogPlot_Ratings</include>
+                <control type="group">
+                    <include content="Object_Top" condition="$PARAM[include_top]">
+                        <param name="top">60</param>
+                    </include>
+                    <include content="Object_Bottom" condition="$PARAM[include_ratings]">
+                        <param name="bottom">160</param>
+                    </include>
+                    <control type="grouplist" id="$PARAM[text_id]">
+                        <visible>$PARAM[textbox_visible]</visible>
+                        <itemgap>60</itemgap>
+                        <pagecontrol>61</pagecontrol>
+                        <orientation>vertical</orientation>
+                        <include>Size_Group_PlotText</include>
+                        <!-- Reset focus -->
+                        <control type="button" id="$PARAM[reset_id]">
+                            <texturenofocus />
+                            <texturefocus />
+                            <height>0</height>
+                            <top>-60</top>
+                            <onfocus>PreviousMenu</onfocus>
+                        </control>
+                        <include>DialogPlot_Plotbox_TMDbHelper</include>
+                    </control>
+                    <include content="Dialog_Scrollbar_Max">
+                        <param name="id">61</param>
+                        <param name="inset">false</param>
+                        <include content="$PARAM[include_movement]">
+                            <param name="reset_id">$PARAM[reset_id]</param>
+                        </include>
+                        <visible>$PARAM[textbox_visible]</visible>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_Textbox">
+        <param name="textbox_visible">true</param>
+        <param name="include_divider">true</param>
+        <param name="include_top">false</param>
+        <param name="include_closebutton">true</param>
+        <param name="include_ratings">false</param>
+        <definition>
+            <control type="group">
+                <include>Size_Group_Head</include>
+                <include content="Dialog_Head">
+                    <param name="id">$PARAM[head_id]</param>
+                    <param name="label">$PARAM[header]</param>
+                </include>
+                <include condition="$PARAM[include_divider]">Dialog_Line</include>
+                <include condition="$PARAM[include_closebutton]">Dialog_Head_CloseButton</include>
+            </control>
+            <include content="Object_Control" condition="$PARAM[include_ratings]">
+                <param name="control">group</param>
+                <bottom>160</bottom>
+                <include>Dialog_Line</include>
+            </include>
+            <control type="group">
+                <include>Size_Group_Body</include>
+                <include condition="$PARAM[include_ratings]">DialogPlot_Ratings</include>
+                <control type="group">
+                    <include content="Object_Top" condition="$PARAM[include_top]">
+                        <param name="top">60</param>
+                    </include>
+                    <include content="Object_Bottom" condition="$PARAM[include_ratings]">
+                        <param name="bottom">160</param>
+                    </include>
+                    <include content="Dialog_PlotText">
+                        <param name="id">$PARAM[text_id]</param>
+                        <param name="textbox">$PARAM[textbox]</param>
+                        <visible>$PARAM[textbox_visible]</visible>
+                    </include>
+                    <include content="Dialog_Scrollbar_Max">
+                        <param name="id">61</param>
+                        <param name="inset">false</param>
+                        <include>$PARAM[include_movement]</include>
+                        <visible>$PARAM[textbox_visible]</visible>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_Ratings_Item">
+        <param name="menu">ratingsmovies</param>
+        <param name="list">732</param>
+        <param name="service">ListItem</param>
+        <param name="source">Window(Home).Property</param>
+        <param name="source_prefix">TMDbHelper.ListItem.</param>
+        <definition>
+            <include content="skinvariables-$PARAM[menu]-plot-counts">
+                <param name="list">$PARAM[list]</param>
+                <param name="source">$PARAM[source]</param>
+                <param name="source_prefix">$PARAM[source_prefix]</param>
+            </include>
+            <control type="grouplist">
+                <orientation>vertical</orientation>
+                <height>160</height>
+                <bottom>-20</bottom>
+                <left>40</left>
+
+                <!-- Row 1 -->
+                <control type="grouplist">
+                    <orientation>horizontal</orientation>
+                    <height>40</height>
+                    <itemgap>12</itemgap>
+                    <include content="skinvariables-$PARAM[menu]-plot">
+                        <param name="visible_mod">!</param>
+                        <param name="list">$PARAM[list]</param>
+                        <param name="source">$PARAM[source]</param>
+                        <param name="source_prefix">$PARAM[source_prefix]</param>
+                        <param name="service">$PARAM[service]</param>
+                        <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    </include>
+                </control>
+
+                <!-- Spacer -->
+                <control type="group">
+                    <height>20</height>
+                </control>
+
+                <!-- Row 2 -->
+                <control type="grouplist">
+                    <orientation>horizontal</orientation>
+                    <height>40</height>
+                    <itemgap>12</itemgap>
+                    <include content="skinvariables-$PARAM[menu]-plot">
+                        <param name="visible_mod" />
+                        <param name="list">$PARAM[list]</param>
+                        <param name="source">$PARAM[source]</param>
+                        <param name="source_prefix">$PARAM[source_prefix]</param>
+                        <param name="service">$PARAM[service]</param>
+                        <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    </include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_Ratings">
+        <include content="DialogPlot_Ratings_Item" condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),movie)">
+            <param name="menu">ratingsmovies</param>
+        </include>
+        <include content="DialogPlot_Ratings_Item" condition="String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)">
+            <param name="menu">ratingstvshows</param>
+        </include>
+    </include>
+
+    <include name="DialogPlot_Artwork">
+        <param name="poster_icon">$VAR[Image_Overlay_Poster]</param>
+        <param name="square_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_icon)]</param>
+        <param name="c_logo_icon">$INFO[Window(Home).Property(TMDbHelper.ListItem.base_clearlogo)]</param>
+        <param name="hidden_icon">true</param>
+        <param name="poster_id">99981</param>
+        <param name="square_id">99982</param>
+        <definition>
+            <control type="group">
+                <include>Size_Dialog_Pad</include>
+
+                <!-- Hidden Images to Test Availability -->
+                <control type="image" id="$PARAM[poster_id]">
+                    <texture background="true" colordiffuse="00ffffff">$PARAM[poster_icon]</texture>
+                    <visible>$PARAM[hidden_icon]</visible>
+                </control>
+                <control type="image" id="$PARAM[square_id]">
+                    <texture background="true" colordiffuse="00ffffff">$PARAM[square_icon]</texture>
+                    <visible>$PARAM[hidden_icon]</visible>
+                </control>
+
+                <!-- Visible Images Based On Availability -->
+                <control type="grouplist">
+                    <orientation>vertical</orientation>
+                    <itemgap>40</itemgap>
+                    <control type="group">
+                        <height>720</height>
+                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
+                        <include content="Dialog_Outline_InnerBox">
+                            <control type="image">
+                                <aspectratio scalediffuse="false">scale</aspectratio>
+                                <texture background="true" diffuse="diffuse/poster_w480_h720.png">$PARAM[poster_icon]</texture>
+                            </control>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <height>480</height>
+                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
+                        <visible>!String.IsEmpty(Control.GetLabel($PARAM[square_id]))</visible>
+                        <include content="Dialog_Outline_InnerBox">
+                            <control type="image">
+                                <aspectratio scalediffuse="false">keep</aspectratio>
+                                <texture background="true" diffuse="diffuse/square_w480_h480.png">$PARAM[square_icon]</texture>
+                            </control>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <height>200</height>
+                        <visible>String.IsEmpty(Control.GetLabel($PARAM[poster_id]))</visible>
+                        <control type="image">
+                            <aspectratio scalediffuse="false" aligny="center">keep</aspectratio>
+                            <texture background="true">$PARAM[c_logo_icon]</texture>
+                        </control>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_OnMove">
+        <onright>$PARAM[reset_id]</onright>
+        <onleft>$PARAM[reset_id]</onleft>
+        <onback>$PARAM[reset_id]</onback>
+        <showonepage>true</showonepage>
+    </include>
+
+    <include name="Dialog_Plot">
+        <param name="include_movement">DialogPlot_OnMove</param>
+        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
+        <param name="include_ratings">[String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),movie) | String.IsEqual(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type),tv)] + $EXP[Exp_TMDbHelper_IsData] + Skin.HasSetting(Info.EnableAllPlotRatings) + !Skin.HasSetting(Info.DisableRatingFallback)</param>
+        <definition>
+            <include>Dialog_Dim_Overlay</include>
+
+            <control type="group">
+                <include>Dialog_Backing</include>
+
+                <!-- Content -->
+                <control type="group">
+                    <include>Size_Dialog_Pad</include>
+
+                    <!-- Right -->
+                    <control type="group">
+                        <include content="Object_Right" condition="!$PARAM[flip]">
+                            <param name="right">0</param>
+                        </include>
+                        <include condition="!$PARAM[flip]">Dialog_Panel</include>
+                        <include>Size_LeftGroup_Large</include>
+                        <include content="DialogPlot_Artwork">
+                            <param name="poster_icon">$PARAM[poster_icon]</param>
+                            <param name="square_icon">$PARAM[square_icon]</param>
+                            <param name="c_logo_icon">$PARAM[c_logo_icon]</param>
+                        </include>
+                    </control>
+
+                    <!-- Left -->
+                    <control type="group">
+                        <include condition="!$PARAM[flip]">Size_RightGroup_Flipped_Large</include>
+                        <include condition="$PARAM[flip]">Size_RightGroup_Large</include>
+                        <include condition="$PARAM[flip]">Dialog_Panel</include>
+                        <include content="DialogPlot_Plotbox">
+                            <param name="head_id">9999</param>
+                            <param name="header">$VAR[Label_Overlay_Title]</param>
+                            <param name="include_movement">$PARAM[include_movement]</param>
+                            <param name="include_ratings">$PARAM[include_ratings]</param>
+                        </include>
+                    </control>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="DialogPlot_Plotbox_Grouplist">
+        <param name="id" />
+        <definition>
+            <control type="grouplist" id="$PARAM[id]">
+                <nested />
+                <itemgap>60</itemgap>
+                <pagecontrol>61</pagecontrol>
+                <orientation>vertical</orientation>
+                <include>Size_Group_PlotText</include>
+            </control>
+        </definition>
+    </include>
+
+</includes>

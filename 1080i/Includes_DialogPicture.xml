@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+
+    <include name="Dialog_PictureInfo">
+        <param name="header">$INFO[ListItem.Label]</param>
+        <param name="include_picture">Dialog_PictureInfo_Image</param>
+        <param name="include_items">Items_Dialog_PictureInfo_PictureInfo</param>
+        <param name="include_movement">Object_Null</param>
+        <param name="dialog_size">Dimension_DialogFullMenu</param>
+        <param name="dialog_right">960</param>
+        <param name="include_itemline">false</param>
+        <param name="itemline_haspath">true</param>
+        <param name="flip">Skin.HasSetting(ContextMenu.FlipMenu)</param>
+        <param name="include_codecs">false</param>
+        <param name="codecs">OSD_Codecs</param>
+        <definition>
+            <include>Dialog_Dim_Overlay</include>
+
+                <control type="group">
+                    <include content="Dialog_Backing">
+                        <param name="dialog_size">$PARAM[dialog_size]</param>
+                    </include>
+
+                    <!-- Content -->
+                    <control type="group" id="8000">
+                        <include>Size_Dialog_Pad</include>
+
+                        <!-- Right -->
+                        <control type="group">
+                            <include content="Object_Left" condition="$PARAM[flip]">
+                                <param name="left">560</param>
+                            </include>
+                            <width>$PARAM[dialog_right]</width>
+                            <include>Size_Group_Head</include>
+                            <include content="Dialog_Head">
+                                <param name="id">9999</param>
+                                <param name="label">$PARAM[header]</param>
+                            </include>
+                            <include content="Dialog_ItemLine" condition="$PARAM[include_itemline]">
+                                <param name="visible">true</param>
+                                <param name="label">$PARAM[itemline]</param>
+                                <param name="haspath">$PARAM[itemline_haspath]</param>
+                            </include>
+                            <include condition="![$PARAM[include_itemline]]">Dialog_Line</include>
+                            <include>Dialog_Head_CloseButton</include>
+                        </control>
+                        <control type="group">
+                            <include content="Object_Left" condition="!$PARAM[flip]">
+                                <param name="left">$PARAM[dialog_right]</param>
+                            </include>
+                            <include condition="!$PARAM[flip]">Dialog_Panel</include>
+                            <include content="Object_Right" condition="$PARAM[flip]">
+                                <param name="right">$PARAM[dialog_right]</param>
+                            </include>
+                            <control type="group">
+                                <include content="$PARAM[include_picture]">
+                                    <param name="icon">$PARAM[icon]</param>
+                                    <param name="fallback">$PARAM[fallback]</param>
+                                </include>
+                            </control>
+                        </control>
+
+                        <!-- Left -->
+                        <control type="group">
+                            <include content="Object_Left" condition="!$PARAM[flip]">
+                                <param name="left">0</param>
+                            </include>
+                            <include content="Object_Right" condition="$PARAM[flip]">
+                                <param name="right">0</param>
+                            </include>
+                            <include condition="$PARAM[flip]">Dialog_Panel</include>
+                            <width>$PARAM[dialog_right]</width>
+                            <include>$PARAM[include_items]</include>
+                        </control>
+                    </control>
+                    <include content="Object_Control" condition="$PARAM[include_codecs]">
+                        <param name="control">group</param>
+                        <centerbottom>-20</centerbottom>
+                        <left>40</left>
+                        <right>view_pad</right>
+                        <height>80</height>
+                        <include>$PARAM[codecs]</include>
+                    </include>
+                </control>
+        </definition>
+    </include>
+
+    <include name="Dialog_PictureInfo_Image">
+        <param name="icon">$INFO[ListItem.Icon]</param>
+        <param name="diffuse">diffuse/poster_w480_h720.png</param>
+        <definition>
+            <include content="Dialog_Outline_Box">
+                <include>Size_Dialog_Pad</include>
+                <control type="image">
+                    <aspectratio scalediffuse="false">scale</aspectratio>
+                    <texture fallback="$PARAM[fallback]" background="true" diffuse="$PARAM[diffuse]">$PARAM[icon]</texture>
+                </control>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Dialog_PictureInfo_Video">
+        <include content="Dialog_PictureInfo_Image">
+            <param name="icon">$INFO[Player.Art(poster)]</param>
+            <param name="fallback">$INFO[Player.Icon]</param>
+        </include>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_Crew">
+        <param name="include_listitems">Items_DialogViewCrew</param>
+        <param name="include_definition">DialogViewCrew_Definition</param>
+        <param name="itemlayout_include">Layout_MediaList</param>
+        <param name="scrollbar">true</param>
+        <definition>
+            <control type="group">
+                <include>Size_Group_Body</include>
+                <control type="group">
+                    <include>Size_Grouplist_Pad</include>
+                    <include content="List_DialogSelect">
+                        <param name="id">7000</param>
+                        <param name="itemlayout_include">$PARAM[itemlayout_include]</param>
+                        <param name="variation">true</param>
+                        <param name="textcolor">dialog_fg</param>
+                        <param name="include_detailed_labels">true</param>
+                        <include content="Object_PageControl" condition="$PARAM[scrollbar]">
+                            <param name="pagecontrol">61</param>
+                        </include>
+                        <include>$PARAM[include_definition]</include>
+                        <orientation>vertical</orientation>
+                        <onleft>$PARAM[onback]</onleft>
+                        <onright condition="![$PARAM[scrollbar]]">$PARAM[onback]</onright>
+                        <onright condition="$PARAM[scrollbar]">61</onright>
+                        <onback>$PARAM[onback]</onback>
+                        <content>
+                            <include>$PARAM[include_listitems]</include>
+                        </content>
+                    </include>
+                </control>
+            </control>
+            <include content="Dialog_Scrollbar" condition="$PARAM[scrollbar]">
+                <param name="id">61</param>
+                <onleft>7000</onleft>
+                <onright>$PARAM[onback]</onright>
+            </include>
+        </definition>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_Layout">
+        <param name="include_scrollbar_left">true</param>
+        <param name="include_scrollbar_right">true</param>
+        <definition>
+            <control type="group">
+                <left>40</left>
+                <right>40</right>
+                <top>40</top>
+                <control type="group">
+                    <top>100</top>
+                    <height>80</height>
+                    <width>50%</width>
+                    <control type="image">
+                        <centertop>50%</centertop>
+                        <height>40</height>
+                        <width>40</width>
+                        <bordersize>-8</bordersize>
+                        <texture colordiffuse="dialog_fg_90">$PARAM[header_image_left]</texture>
+                    </control>
+                    <control type="label">
+                        <label>$PARAM[header_label_left]</label>
+                        <textoffsetx>60</textoffsetx>
+                        <font>font_main_bold</font>
+                        <aligny>center</aligny>
+                        <textcolor>dialog_fg_90</textcolor>
+                    </control>
+                    <control type="image">
+                        <bottom>0</bottom>
+                        <height>1</height>
+                        <left>40</left>
+                        <right>40</right>
+                        <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
+                    </control>
+                </control>
+                <control type="group">
+                    <top>100</top>
+                    <height>80</height>
+                    <left>50%</left>
+                    <width>50%</width>
+                    <control type="image">
+                        <centertop>50%</centertop>
+                        <height>40</height>
+                        <width>40</width>
+                        <bordersize>-8</bordersize>
+                        <texture colordiffuse="dialog_fg_90">$PARAM[header_image_right]</texture>
+                    </control>
+                    <control type="label">
+                        <label>$PARAM[header_label_right]</label>
+                        <textoffsetx>60</textoffsetx>
+                        <font>font_main_bold</font>
+                        <aligny>center</aligny>
+                        <textcolor>dialog_fg_90</textcolor>
+                    </control>
+                    <control type="image">
+                        <bottom>0</bottom>
+                        <height>1</height>
+                        <left>40</left>
+                        <right>40</right>
+                        <texture colordiffuse="$VAR[Color_DialogBorder]">common/white.png</texture>
+                    </control>
+                </control>
+                <control type="fixedlist" id="5">
+                    <left>0</left>
+                    <top>180</top>
+                    <bottom>40</bottom>
+                    <width>50%</width>
+                    <onleft condition="Control.IsVisible(62)">62</onleft>
+                    <onleft condition="!Control.IsVisible(62)">6</onleft>
+                    <onright condition="Control.IsVisible(61)">61</onright>
+                    <onright condition="!Control.IsVisible(61)">6</onright>
+                    <onclick>RunScript(script.skinvariables,run_dialog=ok,heading=$ESCINFO[Container(5).ListItem.Label],message=$ESCINFO[Container(5).ListItem.Label2])</onclick>
+                    <orientation>vertical</orientation>
+                    <movement>4</movement>
+                    <include content="Object_PageControl" condition="$PARAM[include_scrollbar_left]">
+                        <param name="pagecontrol">61</param>
+                    </include>
+                    <itemlayout height="106">
+                        <include content="Layout_BasicMeta">
+                            <param name="items_progress">$PARAM[items_progress]</param>
+                        </include>
+                    </itemlayout>
+                    <focusedlayout height="106">
+                        <include content="Layout_BasicMeta">
+                            <param name="items_progress">$PARAM[items_progress]</param>
+                            <param name="selected">Control.HasFocus(5)</param>
+                        </include>
+                    </focusedlayout>
+                    <include>$PARAM[include_items_left]</include>
+                </control>
+                <control type="fixedlist" id="6">
+                    <left>50%</left>
+                    <top>180</top>
+                    <bottom>40</bottom>
+                    <width>50%</width>
+                    <onleft condition="Control.IsVisible(61)">61</onleft>
+                    <onleft condition="!Control.IsVisible(61)">5</onleft>
+                    <onright condition="Control.IsVisible(62)">62</onright>
+                    <onright condition="!Control.IsVisible(62)">5</onright>
+                    <onclick>RunScript(script.skinvariables,run_dialog=ok,heading=$ESCINFO[Container(5).ListItem.Label],message=$ESCINFO[Container(5).ListItem.Label2])</onclick>
+                    <orientation>vertical</orientation>
+                    <movement>4</movement>
+                    <include content="Object_PageControl" condition="$PARAM[include_scrollbar_right]">
+                        <param name="pagecontrol">62</param>
+                    </include>
+                    <itemlayout height="106">
+                        <include content="Layout_BasicMeta">
+                            <param name="items_progress">$PARAM[items_progress]</param>
+                        </include>
+                    </itemlayout>
+                    <focusedlayout height="106">
+                        <include content="Layout_BasicMeta">
+                            <param name="items_progress">$PARAM[items_progress]</param>
+                            <param name="selected">Control.HasFocus(6)</param>
+                        </include>
+                    </focusedlayout>
+                    <include>$PARAM[include_items_right]</include>
+                </control>
+                <include content="Dialog_Scrollbar" condition="$PARAM[include_scrollbar_left]">
+                    <param name="id">61</param>
+                    <param name="inset">false</param>
+                    <onleft>5</onleft>
+                    <onright>6</onright>
+                    <top>220</top>
+                    <bottom>40</bottom>
+                    <centerleft>50%</centerleft>
+                </include>
+                <include content="Dialog_Scrollbar" condition="$PARAM[include_scrollbar_right]">
+                    <param name="id">62</param>
+                    <param name="inset">false</param>
+                    <onleft>6</onleft>
+                    <onright>5</onright>
+                    <top>220</top>
+                    <bottom>40</bottom>
+                    <centerright>-40</centerright>
+                </include>
+                <control type="group">
+                    <top>140</top>
+                    <right>50%</right>
+                    <include>Dialog_Line_Vert</include>
+                </control>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_PictureInfo">
+        <control type="fixedlist" id="5">
+            <left>0</left>
+            <right>0</right>
+            <top>120</top>
+            <bottom>40</bottom>
+            <movement>5</movement>
+            <onright condition="Control.IsVisible(61)">61</onright>
+            <onleft condition="Control.IsVisible(61)">61</onleft>
+            <include>Size_Dialog_Pad</include>
+            <onclick>RunScript(script.skinvariables,run_dialog=ok,heading=$ESCINFO[Container(5).ListItem.Label],message=$ESCINFO[Container(5).ListItem.Label2])</onclick>
+            <orientation>vertical</orientation>
+            <pagecontrol>61</pagecontrol>
+            <itemlayout height="106">
+                <include>Layout_BasicMeta</include>
+            </itemlayout>
+            <focusedlayout height="106">
+                <include content="Layout_BasicMeta">
+                    <param name="selected">Control.HasFocus(5)</param>
+                </include>
+            </focusedlayout>
+        </control>
+        <include content="Dialog_Scrollbar">
+            <param name="id">61</param>
+            <param name="inset">false</param>
+            <onleft>5</onleft>
+            <onright>5</onright>
+            <bottom>40</bottom>
+        </include>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_VideoInfo">
+        <include content="Items_Dialog_PictureInfo_Layout">
+            <param name="header_image_left">special://skin/extras/icons/video.png</param>
+            <param name="header_label_left">$LOCALIZE[291]</param>
+            <param name="header_image_right">special://skin/extras/icons/file-video.png</param>
+            <param name="header_label_right">$LOCALIZE[33029]</param>
+            <param name="include_items_left">Items_Dialog_PictureInfo_VideoInfo_Left</param>
+            <param name="include_items_right">Items_Dialog_PictureInfo_VideoInfo_Right</param>
+        </include>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_VideoInfo_Left">
+        <content>
+            <item>
+                <label>$INFO[Window.Property(Data01.Label)]</label>
+                <label2>$INFO[Window.Property(Data01.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data01.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data02.Label)]</label>
+                <label2>$INFO[Window.Property(Data02.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data02.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data03.Label)]</label>
+                <label2>$INFO[Window.Property(Data03.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data03.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data04.Label)]</label>
+                <label2>$VAR[Label_DialogInfo_FileSize]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data04.Label2.0.B))</visible>
+                <visible>!String.IsEmpty(ListItem.DBID)</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data05.Label)]</label>
+                <label2>$INFO[Window.Property(Data05.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data05.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data06.Label)]</label>
+                <label2>$INFO[Window.Property(Data06.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data06.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data07.Label)]</label>
+                <label2>$INFO[Window.Property(Data07.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data07.Label2))</visible>
+            </item>
+        </content>
+    </include>
+
+    <include name="Items_Dialog_PictureInfo_VideoInfo_Right">
+        <content>
+            <item>
+                <label>$INFO[Window.Property(Data08.Label)]</label>
+                <label2>$INFO[Window.Property(Data08.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data08.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data09.Label)]</label>
+                <label2>$INFO[Window.Property(Data09.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data09.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data10.Label)]</label>
+                <label2>$INFO[Window.Property(Data10.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data10.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data11.Label)]</label>
+                <label2>$INFO[Window.Property(Data11.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data11.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data12.Label)]</label>
+                <label2>$INFO[Window.Property(Data12.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data12.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data13.Label)]</label>
+                <label2>$INFO[Window.Property(Data13.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data13.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data14.Label)]</label>
+                <label2>$INFO[Window.Property(Data14.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data14.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data15.Label)]</label>
+                <label2>$INFO[Window.Property(Data15.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data15.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data16.Label)]</label>
+                <label2>$INFO[Window.Property(Data16.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data16.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data17.Label)]</label>
+                <label2>$INFO[Window.Property(Data17.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data17.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data18.Label)]</label>
+                <label2>$INFO[Window.Property(Data18.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data18.Label2))</visible>
+            </item>
+            <item>
+                <label>$INFO[Window.Property(Data19.Label)]</label>
+                <label2>$INFO[Window.Property(Data19.Label2)]</label2>
+                <visible>!String.IsEmpty(Window.Property(Data19.Label2))</visible>
+            </item>
+        </content>
+    </include>
+
+</includes>
