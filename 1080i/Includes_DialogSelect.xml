@@ -168,6 +168,137 @@
         </include>
     </include>
 
+    <include name="DialogSelect_Viewtypes_Groups">
+        <include content="Object_Hidden_List">
+            <param name="id">3</param>
+            <orientation>horizontal</orientation>
+            <scrolltime tween="cubic" easing="out">400</scrolltime>
+            <onup>SetFocus($PARAM[id])</onup>
+            <ondown>SetFocus($PARAM[id])</ondown>
+        </include>
+        <control type="group">
+            <height>105</height>
+            <bottom>-5</bottom>
+            <left>40</left>
+            <right>40</right>
+            <control type="grouplist">
+                <orientation>horizontal</orientation>
+                <height>80</height>
+                <align>center</align>
+                <itemgap>20</itemgap>
+                <control type="image">
+                    <width>40</width>
+                    <height>40</height>
+                    <centertop>50%</centertop>
+                    <bordersize>-12</bordersize>
+                    <texture background="true" colordiffuse="dialog_fg_90">special://skin/extras/icons/circle-arrow-left.png</texture>
+                    <visible>Integer.IsGreater(Container(3).NumItems,1)</visible>
+                    <include content="Animation_Fade_Out">
+                        <param name="condition">!Control.HasFocus(3)</param>
+                    </include>
+                    <include content="Animation_Fade_In">
+                        <param name="condition">Control.HasFocus(3)</param>
+                    </include>
+                </control>
+                <control type="label">
+                    <textcolor>dialog_fg_30</textcolor>
+                    <width>240</width>
+                    <align>center</align>
+                    <font>font_main</font>
+                    <visible>!Control.HasFocus(3)</visible>
+                    <label>$INFO[Container(3).ListItem(-1).Label]</label>
+                </control>
+                <control type="label">
+                    <textcolor>dialog_fg_90</textcolor>
+                    <width>240</width>
+                    <align>center</align>
+                    <font>font_main</font>
+                    <visible>Control.HasFocus(3)</visible>
+                    <label>$INFO[Container(3).ListItem(-1).Label]</label>
+                </control>
+                <control type="group">
+                    <width>320</width>
+                    <control type="image">
+                        <visible>!Control.HasFocus(3)</visible>
+                        <texture background="true" colordiffuse="main_fg_12" border="40">common/menu-outlined.png</texture>
+                    </control>
+                    <control type="image">
+                        <visible>Control.HasFocus(3)</visible>
+                        <include>Texture_Menu_Highlight_H</include>
+                    </control>
+                    <control type="group">
+                        <width>300</width>
+                        <control type="grouplist">
+                            <orientation>horizontal</orientation>
+                            <align>center</align>
+                            <itemgap>0</itemgap>
+                            <control type="image">
+                                <width>60</width>
+                                <height>60</height>
+                                <centertop>50%</centertop>
+                                <texture colordiffuse="dialog_fg_30">$INFO[Container(3).ListItem.Icon]</texture>
+                                <visible>!Control.HasFocus(3)</visible>
+                            </control>
+                            <control type="image">
+                                <width>60</width>
+                                <height>60</height>
+                                <centertop>50%</centertop>
+                                <texture colordiffuse="dialog_fg_90">$INFO[Container(3).ListItem.Icon]</texture>
+                                <visible>Control.HasFocus(3)</visible>
+                            </control>
+                            <control type="label">
+                                <textcolor>dialog_fg_90</textcolor>
+                                <width>auto</width>
+                                <align>center</align>
+                                <font>font_main</font>
+                                <visible>!Control.HasFocus(3)</visible>
+                                <label>$INFO[Container(3).ListItem.Label]</label>
+                            </control>
+                            <control type="label">
+                                <textcolor>dialog_fg_90</textcolor>
+                                <width>auto</width>
+                                <align>center</align>
+                                <font>font_main_bold</font>
+                                <visible>Control.HasFocus(3)</visible>
+                                <label>$INFO[Container(3).ListItem.Label]</label>
+                            </control>
+                        </control>
+                    </control>
+                </control>
+                <control type="label">
+                    <textcolor>dialog_fg_30</textcolor>
+                    <width>240</width>
+                    <align>center</align>
+                    <font>font_main</font>
+                    <visible>!Control.HasFocus(3)</visible>
+                    <label>$INFO[Container(3).ListItem(1).Label]</label>
+                </control>
+                <control type="label">
+                    <textcolor>dialog_fg_90</textcolor>
+                    <width>240</width>
+                    <align>center</align>
+                    <font>font_main</font>
+                    <visible>Control.HasFocus(3)</visible>
+                    <label>$INFO[Container(3).ListItem(1).Label]</label>
+                </control>
+                <control type="image">
+                    <width>40</width>
+                    <height>40</height>
+                    <centertop>50%</centertop>
+                    <bordersize>-12</bordersize>
+                    <texture background="true" colordiffuse="dialog_fg_90">special://skin/extras/icons/circle-arrow-right.png</texture>
+                    <visible>Integer.IsGreater(Container(3).NumItems,1)</visible>
+                    <include content="Animation_Fade_Out">
+                        <param name="condition">!Control.HasFocus(3)</param>
+                    </include>
+                    <include content="Animation_Fade_In">
+                        <param name="condition">Control.HasFocus(3)</param>
+                    </include>
+                </control>
+            </control>
+        </control>
+    </include>
+
     <include name="DialogSelect_Viewtypes_Focus">
         <control type="grouplist">
             <orientation>horizontal</orientation>
@@ -179,8 +310,12 @@
                 <width>1000</width>
                 <height>580</height>
                 <include content="$PARAM[itemlayout_include]">
+                    <param name="id">$PARAM[id]</param>
                     <param name="selected">true</param>
+                    <param name="selectfocus">true</param>
                     <param name="icon">$INFO[Container($PARAM[id]).ListItem.Icon]</param>
+                    <param name="item">Container($PARAM[id]).ListItem</param>
+                    <param name="preview">$PARAM[itemlayout_preview]</param>
                     <param name="current">$PARAM[current]</param>
                 </include>
             </control>
@@ -192,8 +327,10 @@
         <param name="current">Container(3).ListItem.IsSelected</param>
         <param name="itemlayout_include">Layout_ViewType</param>
         <param name="itemlayout_preview">Wireframe_Preview</param>
+        <param name="windowopen_delay">200</param>
         <param name="focus_in_list">false</param>
         <param name="resize">false</param>
+        <param name="groups">false</param>
         <definition>
             <include>Dialog_Dim_Overlay</include>
             <control type="group">
@@ -204,7 +341,9 @@
                     <param name="bottom">60</param>
                 </include>
                 <include>Dimension_DialogFullMenu</include>
-                <include>Animation_BounceIn_Dialog</include>
+                <include content="Animation_BounceIn_Dialog">
+                    <param name="windowopen_delay">$PARAM[windowopen_delay]</param>
+                </include>
                 <include content="Dialog_Background_Panel">
                     <param name="dialog_size">Dimension_DialogFullMenu</param>
                     <param name="topline">false</param>
@@ -234,6 +373,8 @@
                                 <control type="wraplist" id="$PARAM[id]">
                                     <animation effect="fade" start="100" end="50" condition="![$PARAM[focus_in_list]]">Conditional</animation>
                                     <animation effect="fade" start="100" end="0" condition="![$PARAM[focus_in_list]] + !Integer.IsGreater(Container($PARAM[id]).NumItems,1)">Conditional</animation>
+                                    <onup condition="$PARAM[groups]">SetFocus(3)</onup>
+                                    <ondown condition="$PARAM[groups]">SetFocus(3)</ondown>
                                     <!-- Kodi says which way the filters moved to another category -->
                                     <animation type="Conditional" condition="String.IsEqual(Window.Property(categorymove),next)" reversible="false">
                                         <effect type="slide" start="240,0" end="0,0" time="200" tween="cubic" easing="out" />
@@ -248,14 +389,18 @@
                                     <preloaditems>2</preloaditems>
                                     <itemlayout width="1000" height="580">
                                         <include content="$PARAM[itemlayout_include]">
+                                            <param name="id">$PARAM[id]</param>
                                             <param name="selected">false</param>
+                                            <param name="selectfocus">false</param>
                                             <param name="preview">$PARAM[itemlayout_preview]</param>
                                         </include>
                                     </itemlayout>
 
                                     <focusedlayout width="1000" height="580">
                                         <include content="$PARAM[itemlayout_include]">
+                                            <param name="id">$PARAM[id]</param>
                                             <param name="selected">$PARAM[focus_in_list]</param>
+                                            <param name="selectfocus">$PARAM[focus_in_list]</param>
                                             <param name="current">$PARAM[current]</param>
                                             <param name="preview">$PARAM[itemlayout_preview]</param>
                                         </include>
@@ -267,6 +412,7 @@
                                 <include content="DialogSelect_Viewtypes_Focus" condition="![$PARAM[focus_in_list]]">
                                     <param name="id">$PARAM[id]</param>
                                     <param name="itemlayout_include">$PARAM[itemlayout_include]</param>
+                                    <param name="itemlayout_preview">$PARAM[itemlayout_preview]</param>
                                     <param name="current">$PARAM[current]</param>
                                 </include>
                             </control>
@@ -300,6 +446,12 @@
                                     <height>40</height>
                                     <bordersize>-12</bordersize>
                                     <texture background="true" colordiffuse="dialog_fg_90">special://skin/extras/icons/circle-arrow-left.png</texture>
+                                    <include content="Animation_Fade_Out" condition="$PARAM[groups]">
+                                        <param name="condition">!Control.HasFocus($PARAM[id])</param>
+                                    </include>
+                                    <include content="Animation_Fade_In" condition="$PARAM[groups]">
+                                        <param name="condition">Control.HasFocus($PARAM[id])</param>
+                                    </include>
                                 </control>
 
                                 <control type="label">
@@ -307,8 +459,18 @@
                                     <right>400</right>
                                     <textcolor>dialog_fg_90</textcolor>
                                     <align>center</align>
+                                    <font>font_main</font>
+                                    <label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
+                                    <visible>[!$PARAM[groups] | [$PARAM[groups] + !Control.HasFocus($PARAM[id])]]</visible>
+                                </control>
+                                <control type="label">
+                                    <left>400</left>
+                                    <right>400</right>
+                                    <textcolor>dialog_fg_90</textcolor>
+                                    <align>center</align>
                                     <font>font_main_bold</font>
                                     <label>$INFO[Container($PARAM[id]).ListItem.Label]</label>
+                                    <visible>![!$PARAM[groups] | [$PARAM[groups] + !Control.HasFocus($PARAM[id])]]</visible>
                                 </control>
 
                                 <control type="button">
@@ -332,6 +494,12 @@
                                     <height>40</height>
                                     <bordersize>-12</bordersize>
                                     <texture background="true" colordiffuse="dialog_fg_90">special://skin/extras/icons/circle-arrow-right.png</texture>
+                                    <include content="Animation_Fade_Out" condition="$PARAM[groups]">
+                                        <param name="condition">!Control.HasFocus($PARAM[id])</param>
+                                    </include>
+                                    <include content="Animation_Fade_In" condition="$PARAM[groups]">
+                                        <param name="condition">Control.HasFocus($PARAM[id])</param>
+                                    </include>
                                 </control>
                             </control>
                             <include content="Object_Control" condition="$PARAM[resize]">
@@ -345,6 +513,9 @@
                                 <aligny>bottom</aligny>
                                 <textcolor>dialog_fg_70</textcolor>
                                 <label>$INFO[Container($PARAM[id]).ListItem.Property(textbox)]</label>
+                            </include>
+                            <include content="DialogSelect_Viewtypes_Groups" condition="$PARAM[groups]">
+                                <param name="id">$PARAM[id]</param>
                             </include>
                         </control>
                     </control>

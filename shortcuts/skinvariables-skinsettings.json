@@ -247,7 +247,7 @@
         "details_ratings": {
             "label": "$LOCALIZE[31202]",
             "category": "details",
-            "visible": "$EXP[Exp_TMDbHelper_IsData]",
+            "visible": "Skin.HasSetting(TMDbHelper.EnableData)",
             "tags": [
                 "$LOCALIZE[19033]"
             ]
@@ -385,19 +385,19 @@
             "onclick": [
                 {
                     "action": "Skin.SetString(Hubs.Topbar.Style,Text)",
-                    "condition": "$EXP[Exp_HomeMenu_IsTopBar] + String.IsEmpty(Skin.String(Hubs.Topbar.Style))"
+                    "condition": "Skin.String(Home.SideMenuCollapse,Topbar) + String.IsEmpty(Skin.String(Hubs.Topbar.Style))"
                 },
                 {
                     "action": "Skin.SetString(Hubs.Topbar.Style,Both)",
-                    "condition": "$EXP[Exp_HomeMenu_IsTopBar] + String.IsEqual(Skin.String(Hubs.Topbar.Style),Text)"
+                    "condition": "Skin.String(Home.SideMenuCollapse,Topbar) + String.IsEqual(Skin.String(Hubs.Topbar.Style),Text)"
                 },
                 {
                     "action": "Skin.Reset(Hubs.Topbar.Style)",
-                    "condition": "$EXP[Exp_HomeMenu_IsTopBar] + String.IsEqual(Skin.String(Hubs.Topbar.Style),Both)"
+                    "condition": "Skin.String(Home.SideMenuCollapse,Topbar) + String.IsEqual(Skin.String(Hubs.Topbar.Style),Both)"
                 },
                 {
                     "action": "Skin.ToggleSetting(Navigation.OnBack.ExpandMenu)",
-                    "condition": "!$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "!Skin.String(Home.SideMenuCollapse,Topbar)"
                 }
             ]
         },
@@ -438,7 +438,7 @@
             "control": "button",
             "group": "home_navigation",
             "description": "$LOCALIZE[31644]",
-            "visible": "Skin.HasSetting(SideMenu.EnableSearchAndOptions) + !$EXP[Exp_HomeMenu_IsTopBar]",
+            "visible": "Skin.HasSetting(SideMenu.EnableSearchAndOptions) + !Skin.String(Home.SideMenuCollapse,Topbar)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(Home.OnUp.Hub)"
@@ -454,11 +454,11 @@
             "onclick": [
                 {
                     "action": "RunScript(script.skinvariables,run_dialog=select,preselect=$VAR[Label_Setting_LeftMenuStyle],heading=$LOCALIZE[15217] ($LOCALIZE[39162]),separator=||,list=$LOCALIZE[231]||$LOCALIZE[31445]||$LOCALIZE[1036]||$LOCALIZE[33063],\"executebuiltin_0=Skin.SetString(Home.LeftMenu.Action,Bump)\",\"executebuiltin_1=Skin.Reset(Home.LeftMenu.Action)\",\"executebuiltin_2=Skin.SetString(Home.LeftMenu.Action,Favourites)\",\"executebuiltin_3=Skin.SetString(Home.LeftMenu.Action,Options)\")",
-                    "condition": "!$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "!Skin.String(Home.SideMenuCollapse,Topbar)"
                 },
                 {
                     "action": "RunScript(script.skinvariables,run_dialog=select,preselect=$VAR[Label_Setting_LeftMenuStyle],heading=$LOCALIZE[15217] ($LOCALIZE[31007]),separator=||,list=$LOCALIZE[231]||$LOCALIZE[31445]||$LOCALIZE[1036]||$LOCALIZE[33063],\"executebuiltin_0=Skin.SetString(Home.LeftMenu.Action,Bump)\",\"executebuiltin_1=Skin.Reset(Home.LeftMenu.Action)\",\"executebuiltin_2=Skin.SetString(Home.LeftMenu.Action,Favourites)\",\"executebuiltin_3=Skin.SetString(Home.LeftMenu.Action,Options)\")",
-                    "condition": "$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "Skin.String(Home.SideMenuCollapse,Topbar)"
                 }
             ]
         },
@@ -511,11 +511,11 @@
             "onclick": [
                 {
                     "action": "RunScript(script.skinvariables,run_dialog=select,preselect=$VAR[Label_Setting_SpotlightStyle_Preselect],heading=$LOCALIZE[31105],separator=||,list=$LOCALIZE[13106]||$LOCALIZE[571],\"executebuiltin_0=Skin.SetBool(Background.DisableSpotlight)||Skin.Reset(Background.EnableSpotlightSlide)\",\"executebuiltin_1=Skin.Reset(Background.DisableSpotlight)||Skin.Reset(Background.EnableSpotlightSlide)\")",
-                    "condition": "!$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "!Skin.String(Home.SideMenuCollapse,Topbar)"
                 },
                 {
                     "action": "RunScript(script.skinvariables,run_dialog=select,preselect=$VAR[Label_Setting_SpotlightStyle_Preselect],heading=$LOCALIZE[31105],separator=||,list=$LOCALIZE[13106]||$LOCALIZE[571]||$LOCALIZE[31136],\"executebuiltin_0=Skin.SetBool(Background.DisableSpotlight)||Skin.Reset(Background.EnableSpotlightSlide)\",\"executebuiltin_1=Skin.Reset(Background.DisableSpotlight)||Skin.Reset(Background.EnableSpotlightSlide)\",\"executebuiltin_2=Skin.Reset(Background.DisableSpotlight)||Skin.SetBool(Background.EnableSpotlightSlide)\")",
-                    "condition": "$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "Skin.String(Home.SideMenuCollapse,Topbar)"
                 }
             ],
             "tags": [
@@ -1062,7 +1062,7 @@
             "label": "$LOCALIZE[39123]",
             "control": "radiobutton",
             "group": "interface_context_menu",
-            "visible": "$EXP[Exp_TMDbHelper_IsData]",
+            "visible": "Skin.HasSetting(TMDbHelper.EnableData)",
             "description": "$LOCALIZE[31676]",
             "selected": "!Skin.HasSetting(ContextMenu.DisableArtwork)",
             "onclick": [
@@ -1200,7 +1200,7 @@
             "visible": "!Integer.IsLess(Skin.String(Skin.SettingsLevel),2)",
             "onclick": [
                 {
-                    "action": "runscript(script.skinvariables,action=buildviews,configure)"
+                    "action": "runscript(script.skinvariables,action=buildviews,selector=window,groups=list,configure)"
                 }
             ]
         },
@@ -1400,7 +1400,7 @@
             "control": "button",
             "group": "views_wall",
             "description": "$LOCALIZE[31695]",
-            "visible": "$EXP[Exp_View_WallVert]",
+            "visible": "!Skin.HasSetting(View.SwitchWallOrientation)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(View.SwitchVerticalWallSize)"
@@ -1420,19 +1420,19 @@
             "onclick": [
                 {
                     "action": "Skin.SetString(Navigation.OnBack,Previous)",
-                    "condition": "$EXP[Exp_Navigation_OnMenu]"
+                    "condition": "[[!Skin.String(Home.SideMenuCollapse,Topbar) + Skin.String(Navigation.OnBack,Menu)] | Window.IsVisible(1185) | Window.IsVisible(1105) | [Window.IsVisible(DialogVideoInfo.xml) | Window.IsVisible(DialogMusicInfo.xml)] | [Skin.HasSetting(Navigation.Global.Hub.Switcher) + !String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow)) + String.Contains(Skin.String(Navigation.Global.Hub.Switcher.WindowIDs),1130) + Window.IsVisible(1130)] | [Skin.HasSetting(Navigation.Global.Hub.Switcher) + !String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow)) + String.Contains(Skin.String(Navigation.Global.Hub.Switcher.WindowIDs),1131) + Window.IsVisible(1131)] | [Skin.HasSetting(Navigation.Global.Hub.Switcher) + !String.IsEmpty(Skin.String(Hub.Home.ReplaceWindow)) + String.Contains(Skin.String(Navigation.Global.Hub.Switcher.WindowIDs),1132) + Window.IsVisible(1132)]]"
                 },
                 {
                     "action": "Skin.SetString(Navigation.OnBack,Parent)",
-                    "condition": "$EXP[Exp_Navigation_OnPrevious]"
+                    "condition": "[Skin.String(Navigation.OnBack,Previous) | String.IsEmpty(Skin.String(Navigation.OnBack))]"
                 },
                 {
                     "action": "Skin.SetString(Navigation.OnBack,Menu)",
-                    "condition": "$EXP[Exp_Navigation_OnParent] + !$EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "[Skin.String(Navigation.OnBack,Parent) | [Skin.String(Home.SideMenuCollapse,Topbar) + Skin.String(Navigation.OnBack,Menu)]] + !Skin.String(Home.SideMenuCollapse,Topbar)"
                 },
                 {
                     "action": "Skin.SetString(Navigation.OnBack,Previous)",
-                    "condition": "$EXP[Exp_Navigation_OnParent] + $EXP[Exp_HomeMenu_IsTopBar]"
+                    "condition": "[Skin.String(Navigation.OnBack,Parent) | [Skin.String(Home.SideMenuCollapse,Topbar) + Skin.String(Navigation.OnBack,Menu)]] + Skin.String(Home.SideMenuCollapse,Topbar)"
                 }
             ]
         },
@@ -1633,7 +1633,7 @@
             "control": "radiobutton",
             "group": "details_services",
             "description": "$LOCALIZE[31765]",
-            "selected": "$EXP[Exp_TMDbHelper_IsData]",
+            "selected": "Skin.HasSetting(TMDbHelper.EnableData)",
             "visible": "!Integer.IsLess(Skin.String(Skin.SettingsLevel),2)",
             "onclick": [
                 {
@@ -1678,7 +1678,7 @@
             "group": "details_services",
             "description": "$LOCALIZE[31753]",
             "label2": "$VAR[Label_Setting_PVRTMDbHelperLookup]",
-            "visible": "!Integer.IsLess(Skin.String(Skin.SettingsLevel),2) + $EXP[Exp_TMDbHelper_IsData]",
+            "visible": "!Integer.IsLess(Skin.String(Skin.SettingsLevel),2) + Skin.HasSetting(TMDbHelper.EnableData)",
             "onclick": [
                 {
                     "action": "ClearProperty(TMDbHelper.PVR.Player.TMDb_ID,Home)",
@@ -1872,7 +1872,7 @@
             "group": "details_ratings",
             "description": "$LOCALIZE[31714]",
             "selected": "!Skin.HasSetting(Info.DisableAllRatings)",
-            "visible": "$EXP[Exp_TMDbHelper_IsData]",
+            "visible": "Skin.HasSetting(TMDbHelper.EnableData)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(Info.DisableAllRatings)"
@@ -1884,7 +1884,7 @@
             "control": "radiobutton",
             "group": "details_ratings",
             "description": "$LOCALIZE[31767]",
-            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + $EXP[Exp_TMDbHelper_IsData]",
+            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + Skin.HasSetting(TMDbHelper.EnableData)",
             "selected": "!Skin.HasSetting(Info.DisableRatingFallback)",
             "onclick": [
                 {
@@ -1901,7 +1901,7 @@
             "control": "button",
             "group": "details_ratings",
             "description": "$LOCALIZE[31715]",
-            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + $EXP[Exp_TMDbHelper_IsData]",
+            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + Skin.HasSetting(TMDbHelper.EnableData)",
             "onclick": [
                 {
                     "action": "SetProperty(CustomDialogSettingsTitle,[CAPITALIZE]$LOCALIZE[31202]: $LOCALIZE[342][/CAPITALIZE],Home)"
@@ -1923,7 +1923,7 @@
             "control": "button",
             "group": "details_ratings",
             "description": "$LOCALIZE[31716]",
-            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + $EXP[Exp_TMDbHelper_IsData]",
+            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + Skin.HasSetting(TMDbHelper.EnableData)",
             "onclick": [
                 {
                     "action": "SetProperty(CustomDialogSettingsTitle,[CAPITALIZE]$LOCALIZE[31202]: $LOCALIZE[20343][/CAPITALIZE],Home)"
@@ -1945,7 +1945,7 @@
             "group": "details_ratings",
             "description": "$LOCALIZE[31717]",
             "label2": "$VAR[Label_Setting_EpisodeRating]",
-            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + $EXP[Exp_TMDbHelper_IsData]",
+            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + Skin.HasSetting(TMDbHelper.EnableData)",
             "onclick": [
                 {
                     "action": "Skin.SetString(InfoDialog.EpisodeRatings.Provider,IMDb)",
@@ -1967,7 +1967,7 @@
             "group": "details_ratings",
             "description": "$LOCALIZE[31718]",
             "selected": "Skin.HasSetting(Info.EnableAllPlotRatings)",
-            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + $EXP[Exp_TMDbHelper_IsData] + !Skin.HasSetting(Info.DisableRatingFallback)",
+            "visible": "!Skin.HasSetting(Info.DisableAllRatings) + Skin.HasSetting(TMDbHelper.EnableData) + !Skin.HasSetting(Info.DisableRatingFallback)",
             "onclick": [
                 {
                     "action": "Skin.ToggleSetting(Info.EnableAllPlotRatings)"
@@ -1987,11 +1987,11 @@
                 },
                 {
                     "action": "Skin.Reset(Enable.PlotDetails.Fallback)",
-                    "condition": "Skin.String(Enable.PlotDetails.Fallback,Local) + $EXP[Exp_TMDbHelper_IsData] + !$EXP[Exp_TMDbHelper_SyncIsAvailable]"
+                    "condition": "Skin.String(Enable.PlotDetails.Fallback,Local) + Skin.HasSetting(TMDbHelper.EnableData) + ![!String.IsEmpty(Addon.SettingStr(plugin.video.themoviedb.helper,sync_provider_watched)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.SyncActions.IsAvailable))]"
                 },
                 {
                     "action": "Skin.SetString(Enable.PlotDetails.Fallback,Trakt)",
-                    "condition": "Skin.String(Enable.PlotDetails.Fallback,Local) + $EXP[Exp_TMDbHelper_IsData] + $EXP[Exp_TMDbHelper_SyncIsAvailable]"
+                    "condition": "Skin.String(Enable.PlotDetails.Fallback,Local) + Skin.HasSetting(TMDbHelper.EnableData) + [!String.IsEmpty(Addon.SettingStr(plugin.video.themoviedb.helper,sync_provider_watched)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.SyncActions.IsAvailable))]"
                 },
                 {
                     "action": "Skin.Reset(Enable.PlotDetails.Fallback)",
@@ -1999,7 +1999,7 @@
                 },
                 {
                     "action": "Skin.Reset(Enable.PlotDetails.Fallback)",
-                    "condition": "[!String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback)) + !$EXP[Exp_TMDbHelper_IsData]]"
+                    "condition": "[!String.IsEmpty(Skin.String(Enable.PlotDetails.Fallback)) + !Skin.HasSetting(TMDbHelper.EnableData)]"
                 }
             ]
         },
