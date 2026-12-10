@@ -59,6 +59,7 @@
                 <top>-100</top>
                 <bottom>100</bottom>
                 <left>-40</left>
+                <include>Action_View_SlideOver_OnFocus</include>
             </include>
         </definition>
     </include>
@@ -226,7 +227,7 @@
             <include content="View_PVRGuide_Standard">
                 <param name="id">500</param>
                 <param name="progresstexture">pvr/progressline-full.png</param>
-                <param name="viewtype_label">$LOCALIZE[571]</param>
+                <param name="viewtype_label">$LOCALIZE[31803]</param>
             </include>
         </control>
         <control type="group">
@@ -238,7 +239,7 @@
                 <include content="View_PVRGuide_Standard">
                     <param name="id">501</param>
                     <param name="progresstexture">pvr/progressline-full.png</param>
-                    <param name="viewtype_label">$LOCALIZE[571]</param>
+                    <param name="viewtype_label">$LOCALIZE[31804]</param>
                     <param name="timeblocks">16</param>
                 </include>
             </control>
@@ -252,7 +253,7 @@
                 <include content="View_PVRGuide_Standard">
                     <param name="id">502</param>
                     <param name="progresstexture">pvr/progressline-half.png</param>
-                    <param name="viewtype_label">$LOCALIZE[571]</param>
+                    <param name="viewtype_label">$LOCALIZE[31479]</param>
                 </include>
             </control>
         </control>
@@ -266,7 +267,7 @@
                     <include content="View_PVRGuide_Standard">
                         <param name="id">503</param>
                         <param name="progresstexture">pvr/progressline-half.png</param>
-                        <param name="viewtype_label">$LOCALIZE[571]</param>
+                        <param name="viewtype_label">$LOCALIZE[31805]</param>
                         <param name="timeblocks">16</param>
                     </include>
                 </control>
@@ -284,7 +285,7 @@
             <include content="View_PVRGuide_Horizontal">
                 <param name="id">504</param>
                 <param name="progresstexture">pvr/progressline-horz.png</param>
-                <param name="viewtype_label">$LOCALIZE[571]</param>
+                <param name="viewtype_label">$LOCALIZE[31806]</param>
             </include>
         </control>
         <control type="group">
@@ -300,7 +301,7 @@
                 <include content="View_PVRGuide_Horizontal">
                     <param name="id">505</param>
                     <param name="progresstexture">pvr/progressline-horz.png</param>
-                    <param name="viewtype_label">$LOCALIZE[571]</param>
+                    <param name="viewtype_label">$LOCALIZE[31807]</param>
                     <param name="channelwidth">300</param>
                 </include>
             </control>
@@ -368,14 +369,14 @@
             <include content="View_PVR_Full">
                 <param name="include">$PARAM[include]</param>
             </include>
-            <include content="Home_Menu_Media">
-                <param name="onlist">500</param>
-            </include>
             <control type="group">
                 <include>Animation_Group_Bumper</include>
                 <include>View_PVR_Menu</include>
             </control>
         </control>
+        <include content="Home_Menu_Media">
+            <param name="onlist">500</param>
+        </include>
     </include>
 
     <include name="View_PVR_Menu">
@@ -441,11 +442,8 @@
                             <param name="label">$LOCALIZE[31319]</param>
                             <param name="icon">special://skin/extras/icons/table.png</param>
                             <param name="visible">true</param>
-                            <onclick>SendClick(2)</onclick>
-
-                            <!-- Reset Overlay onclick for View BEFORE the one needed (so that it switches onclick) -->
-                            <onclick condition="[Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRGuide.xml)] + ![Control.IsVisible(501) | Control.IsVisible(502)]">SetProperty(Background.ShowOverlay,True,Home)</onclick>
-                            <onclick condition="[Window.IsVisible(MyPVRChannels.xml) | Window.IsVisible(MyPVRGuide.xml)] + [Control.IsVisible(501) | Control.IsVisible(502)]">ClearProperty(Background.ShowOverlay,Home)</onclick>
+                            <onclick>SetProperty(CustomDialogPreviewItems,Items_Preview_PVRViews,1121)</onclick>
+                            <onclick>ActivateWindow(1121)</onclick>
                         </include>
 
                         <!-- Sort -->
@@ -693,7 +691,7 @@
             <include>View_PVR_ProgrammePanel</include>
             <include content="View_PVRChannels_Standard">
                 <param name="id">500</param>
-                <param name="viewtype_label">$LOCALIZE[571]</param>
+                <param name="viewtype_label">$LOCALIZE[31803]</param>
                 <param name="focusposition">4</param>
                 <param name="movement">4</param>
             </include>
@@ -706,7 +704,7 @@
                 <include>View_PVR_ProgrammePanel</include>
                 <include content="View_PVRChannels_Standard">
                     <param name="id">501</param>
-                    <param name="viewtype_label">$LOCALIZE[571]</param>
+                    <param name="viewtype_label">$LOCALIZE[31804]</param>
                     <param name="focusposition">4</param>
                     <param name="movement">4</param>
                 </include>
@@ -721,7 +719,7 @@
             <include content="View_Row_Include">
                 <param name="id">502</param>
                 <param name="include">List_Landscape_Row</param>
-                <param name="viewtype_label">$LOCALIZE[31112]</param>
+                <param name="viewtype_label">$LOCALIZE[31045]</param>
             </include>
         </control>
         <control type="group">
@@ -754,4 +752,15 @@
         <value condition="String.Contains(ListItem.Genre,Special) | String.Contains(ListItem.Genre,Live)">192</value>
         <value>256</value>
     </variable>
+
+    <include name="Action_PVR_Preview_Onload">
+        <onload condition="Window.IsVisible(MyPVRGuide.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31804])">SetFocus(3,1,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRGuide.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31479])">SetFocus(3,2,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRGuide.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31805])">SetFocus(3,3,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRGuide.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31806])">SetFocus(3,4,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRGuide.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31807])">SetFocus(3,5,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRChannels.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31804])">SetFocus(3,1,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRChannels.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31479])">SetFocus(3,2,absolute)</onload>
+        <onload condition="Window.IsVisible(MyPVRChannels.xml) + String.IsEqual(Container.Viewmode,$LOCALIZE[31045])">SetFocus(3,3,absolute)</onload>
+    </include>
 </includes>
