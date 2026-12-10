@@ -899,7 +899,7 @@
                     <param name="source_prefix">$PARAM[source_prefix]</param>
                 </include>
 
-                <include content="Info_Line_Rating_EndTime" condition="!Skin.HasSetting(InfoLine.EnableEndsAtTime) + [!Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) | !Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)]">
+                <include content="Info_Line_Rating_EndTime" condition="!Skin.HasSetting(Infoline.EnableEndsAtTime) + [!Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) | !Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)]">
                     <param name="container">$PARAM[container]</param>
                     <param name="is_special">$PARAM[is_special]</param>
                     <param name="listitem">$PARAM[listitem]</param>
@@ -1825,12 +1825,12 @@
                 <param name="listitem_audiocodec">$PARAM[listitem_audiocodec]</param>
                 <param name="visible">$PARAM[visible] + !String.IsEmpty($PARAM[listitem_audiochannels])</param>
             </include>
-            <include content="Info_Line_VideoQuality_Icon" condition="!Skin.HasSetting(InfoLine.DisableVersion)">
+            <include content="Info_Line_VideoQuality_Icon" condition="!Skin.HasSetting(Infoline.DisableVersion)">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="icon">flags/sets-inverted.png</param>
                 <param name="visible">$PARAM[visible] + $PARAM[is_version]</param>
             </include>
-            <include content="Info_Line_VideoQuality_Icon" condition="!Skin.HasSetting(InfoLine.DisableCollection)">
+            <include content="Info_Line_VideoQuality_Icon" condition="!Skin.HasSetting(Infoline.DisableCollection)">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="icon">flags/collection-inverted.png</param>
                 <param name="width">60</param>
@@ -1915,6 +1915,15 @@
                 <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
+            <!-- PVR Media Providers -->
+            <include content="Info_Line_Item">
+                <param name="label">$INFO[$PARAM[container]$PARAM[listitem].MediaProviders]</param>
+                <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].MediaProviders) + [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]</param>
+                <param name="textcolor">$PARAM[textcolor]</param>
+                <param name="font">$PARAM[font]</param>
+                <param name="shadowcolor">$PARAM[shadowcolor]</param>
+            </include>
+
             <!-- Episode Number -->
             <include content="Info_Line_Items" condition="Skin.HasSetting(Infoline.SETags) + !Skin.HasSetting(Info.UseS1E1StyleNumbers)">
                 <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override_tvshow]]]</visible>
@@ -1967,7 +1976,7 @@
             </include>
 
             <!-- MPAA -->
-            <include content="Info_Line_Item" condition="![![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)]">
+            <include content="Info_Line_Item" condition="![![Skin.String(Plotline.Movie,Genre) + Skin.String(Plotline.TVShow,Genre)] + Skin.HasSetting(Infoline.EnableGenre) + !Skin.HasSetting(Infoline.EnableEndsAtTime)]">
                 <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override]]]</visible>
                 <param name="label">$INFO[$PARAM[container]$PARAM[listitem].MPAA]</param>
                 <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].MPAA)</param>
@@ -1976,7 +1985,7 @@
                 <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)]">
+            <include content="Info_Line_Items" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![![Skin.String(Plotline.Movie,Genre) + Skin.String(Plotline.TVShow,Genre)] + Skin.HasSetting(Infoline.EnableGenre) + !Skin.HasSetting(Infoline.EnableEndsAtTime)]">
                 <visible>[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[override]]]</visible>
                 <param name="items_02">true</param>
                 <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].MPAA]</param>
@@ -1989,8 +1998,8 @@
             </include>
 
             <!-- Genres -->
-            <include content="Info_Line_Item" condition="![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)">
-                <visible>[!Skin.String(PlotLine.Movie,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_movie]]]] | [!Skin.String(PlotLine.TVShow,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_tvshow]]]]</visible>
+            <include content="Info_Line_Item" condition="![Skin.String(Plotline.Movie,Genre) + Skin.String(Plotline.TVShow,Genre)] + Skin.HasSetting(Infoline.EnableGenre) + !Skin.HasSetting(Infoline.EnableEndsAtTime)">
+                <visible>[!Skin.String(Plotline.Movie,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_movie]]]] | [!Skin.String(Plotline.TVShow,Genre) + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)] | [$PARAM[override_tvshow]]]]</visible>
                 <param name="label">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].base_genre)]</param>
                 <param name="visible">!String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].base_genre))</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
@@ -1998,8 +2007,8 @@
                 <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![Skin.String(PlotLine.Movie,Genre) + Skin.String(PlotLine.TVShow,Genre)] + Skin.HasSetting(InfoLine.EnableGenre) + !Skin.HasSetting(InfoLine.EnableEndsAtTime)">
-                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + [[!Skin.String(PlotLine.Movie,Genre) + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | [!Skin.String(PlotLine.TVShow,Genre) + [!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]]</visible>
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + ![Skin.String(Plotline.Movie,Genre) + Skin.String(Plotline.TVShow,Genre)] + Skin.HasSetting(Infoline.EnableGenre) + !Skin.HasSetting(Infoline.EnableEndsAtTime)">
+                <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + [[!Skin.String(Plotline.Movie,Genre) + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | [!Skin.String(Plotline.TVShow,Genre) + [!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]]</visible>
                 <param name="items_02">true</param>
                 <param name="label_01">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Genre.1.Name)]</param>
                 <param name="label_02">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].base_genre)]</param>
@@ -2096,7 +2105,7 @@
             </include>
 
             <!-- End Time -->
-            <include content="Info_Line_Items" condition="Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
+            <include content="Info_Line_Items" condition="Skin.HasSetting(Infoline.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
                 <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [$PARAM[override]]</visible>
                 <param name="items_02">true</param>
                 <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31184] ,]</param>
@@ -2108,7 +2117,7 @@
                 <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(InfoLine.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
+            <include content="Info_Line_Items" condition="![$PARAM[player]] + [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $EXP[Exp_TMDbHelper_IsData]] + Skin.HasSetting(Infoline.EnableEndsAtTime) + Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) + Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)">
                 <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + [String.IsEmpty($PARAM[container]$PARAM[listitem].DBType) + String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</visible>
                 <param name="items_03">true</param>
                 <param name="label_01">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31184] ,]</param>
@@ -4409,7 +4418,7 @@
             </include>
 
             <!-- Tagline -->
-            <include content="Object_Control" condition="Skin.String(PlotLine.$PARAM[dbtype],Tagline)">
+            <include content="Object_Control" condition="Skin.String(Plotline.$PARAM[dbtype],Tagline)">
                 <param name="control">group</param>
                 <include content="Info_Panel_Plotline_Item">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -4425,8 +4434,25 @@
                 </include>
             </include>
 
+            <!-- Channel Name -->
+            <include content="Object_Control" condition="Skin.String(Plotline.$PARAM[dbtype],ChannelName)">
+                <param name="control">group</param>
+                <include content="Info_Panel_Plotline_Item">
+                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    <param name="label">$INFO[$PARAM[container]$PARAM[listitem].ChannelName]</param>
+                    <param name="label_fallback">ChannelName</param>
+                    <param name="container">$PARAM[container]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
+                    <param name="plotwidth">$PARAM[plotwidth]</param>
+                    <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
+                    <param name="visible">$PARAM[visible]</param>
+                    <param name="plotline_visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)</param>
+                </include>
+            </include>
+
             <!-- Director -->
-            <include content="Object_Control" condition="Skin.String(PlotLine.$PARAM[dbtype],Director)">
+            <include content="Object_Control" condition="Skin.String(Plotline.$PARAM[dbtype],Director)">
                 <param name="control">group</param>
                 <include content="Info_Panel_Plotline_Item">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -4443,7 +4469,7 @@
             </include>
 
             <!-- Genre -->
-            <include content="Object_Control" condition="Skin.String(PlotLine.$PARAM[dbtype],Genre)">
+            <include content="Object_Control" condition="Skin.String(Plotline.$PARAM[dbtype],Genre)">
                 <param name="control">group</param>
                 <include content="Info_Panel_Plotline_Item">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -4460,7 +4486,7 @@
             </include>
 
             <!-- Watched Episodes -->
-            <include content="Object_Control" condition="Skin.String(PlotLine.$PARAM[dbtype],Episodes)">
+            <include content="Object_Control" condition="Skin.String(Plotline.$PARAM[dbtype],Episodes)">
                 <param name="control">group</param>
                 <include content="Info_Panel_Plotline_3_Item">
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
@@ -4597,7 +4623,7 @@
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
-                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | [[[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)] | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + [!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | $PARAM[override]]</visible>
+                <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | $PARAM[override]]</visible>
                 <control type="group">
                     <control type="group">
                         <visible>[!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Title)]</visible>
@@ -4699,7 +4725,7 @@
             <!-- Movie -->
             <control type="group">
                 <visible>$PARAM[visible]</visible>
-                <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]] + ![!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) | !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]] | $PARAM[override]</visible>
+                <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | $PARAM[override]</visible>
                 <include content="Info_Panel_Plotline">
                     <param name="dbtype">Movie</param>
                     <param name="container">$PARAM[container]</param>
@@ -4714,6 +4740,7 @@
 
             <!-- TVShow / Season -->
             <control type="group">
+                <visible>$PARAM[visible]</visible>
                 <visible>![$PARAM[override]]</visible>
                 <visible>String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow)</visible>
                 <include content="Info_Panel_Plotline">
@@ -4728,8 +4755,26 @@
                 </include>
             </control>
 
+            <!-- Channel -->
+            <control type="group">
+                <visible>$PARAM[visible]</visible>
+                <visible>![$PARAM[override]]</visible>
+                 <visible>!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)</visible>
+                <include content="Info_Panel_Plotline">
+                    <param name="dbtype">PVR</param>
+                    <param name="container">$PARAM[container]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="service">$PARAM[service]</param>
+                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    <param name="plotwidth">$PARAM[plotwidth]</param>
+                    <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
+                    <param name="visible">$PARAM[visible]</param>
+                </include>
+            </control>
+
             <!-- Song -->
             <control type="group">
+                <visible>$PARAM[visible]</visible>
                 <visible>![$PARAM[override]]</visible>
                 <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song)]</visible>
                 <control type="image">
@@ -4796,6 +4841,7 @@
 
     <include name="Info_Panel_Other_Plot">
         <control type="group">
+            <visible>$PARAM[visible]</visible>
             <include content="Object_Visible" condition="![!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper]]">
                 <param name="visible">![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</param>
             </include>
