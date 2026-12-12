@@ -315,6 +315,8 @@
         <include content="Object_SelectBox">
             <param name="indicator">false</param>
             <param name="focusbounce">true</param>
+            <param name="item_h">$PARAM[item_h]</param>
+            <param name="detailed">$PARAM[detailed]</param>
             <include content="Object_Visible" condition="$PARAM[selectfocus]">
                 <param name="visible">Control.HasFocus($PARAM[id])</param>
             </include>
@@ -1799,11 +1801,15 @@
                         </include>
                         <include content="Object_ProgressLine">
                             <param name="progress">$PARAM[listitem].$PARAM[progress]</param>
+                            <param name="item_h">$PARAM[item_h]</param>
+                            <param name="detailed">$PARAM[detailed]</param>
                         </include>
 
                         <include content="Object_Indicator" condition="!$PARAM[selected]">
                             <param name="affix">$PARAM[affix]</param>
                             <param name="listitem">$PARAM[listitem]</param>
+                            <param name="item_h">$PARAM[item_h]</param>
+                            <param name="detailed">$PARAM[detailed]</param>
                         </include>
 
                         <include content="Object_ContentBanner" condition="$PARAM[indicator]">
@@ -1813,16 +1819,13 @@
                         <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                             <param name="listitem">$PARAM[listitem]</param>
                         </include>
-
-                        <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                            <param name="affix">$PARAM[affix]</param>
-                            <param name="listitem">$PARAM[listitem]</param>
-                        </include>
                         <include content="Object_SelectBox" condition="$PARAM[selected]">
                             <param name="affix">$PARAM[affix]</param>
                             <param name="indicator">true</param>
                             <param name="focusbounce">true</param>
                             <param name="listitem">$PARAM[listitem]</param>
+                            <param name="item_h">$PARAM[item_h]</param>
+                            <param name="detailed">$PARAM[detailed]</param>
                         </include>
                     </control>
 
@@ -2306,6 +2309,8 @@
                 <include content="Object_SelectBox" condition="$PARAM[selected]">
                     <param name="indicator">false</param>
                     <param name="focusbounce">true</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="detailed">$PARAM[detailed]</param>
                 </include>
             </control>
         </definition>
@@ -2425,6 +2430,7 @@
                     </include>
 
                     <include content="$PARAM[artwork]">
+                        <param name="listitem">$PARAM[listitem]</param>
                         <param name="downsize_condition">$PARAM[downsize_condition]</param>
                         <param name="diffuse_downsize">$PARAM[diffuse_downsize]</param>
                         <param name="diffuse">$PARAM[diffuse]</param>
@@ -2441,17 +2447,17 @@
                     <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                        <param name="affix">$PARAM[affix]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                     <include condition="!$PARAM[selected]" content="Object_Indicator">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[variation]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="indicator">true</param>
                         <param name="focusbounce">false</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[variation]</param>
                     </include>
                 </control>
             </control>
@@ -2483,6 +2489,7 @@
             <param name="textcolor">main_fg</param>
             <param name="fade">true</param>
             <param name="include_detailed_labels">true</param>
+            <param name="label_offset">[!Skin.HasSetting(Indicator.DisableProgress) + [[!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)] | [!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]] | [!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)] | [[!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]]]]</param>
         </include>
 
         <include content="Object_ClearLogo_WithShadow" condition="![$PARAM[variation]] + !$PARAM[downsize_condition]">
@@ -2590,19 +2597,19 @@
                     <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                        <param name="affix">$PARAM[affix]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                 </control>
                 <control type="group">
                     <include condition="!$PARAM[selected]" content="Object_Indicator">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="indicator">true</param>
                         <param name="focusbounce">false</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
             </control>
@@ -2634,6 +2641,8 @@
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="indicator">false</param>
                         <param name="focusbounce">false</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
             </control>
@@ -2695,6 +2704,7 @@
                     <param name="fade">true</param>
                     <param name="include_detailed_labels">$PARAM[include_detailed_labels]</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
+                    <param name="label_offset">[!Skin.HasSetting(Indicator.DisableProgress) + [[!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)] | [!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]] | [!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)] | [[!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]]]]</param>
                 </include>
                 <control type="group">
                     <include content="Object_ContentBanner" condition="$PARAM[indicator]">
@@ -2703,19 +2713,19 @@
                     <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                        <param name="affix">$PARAM[affix]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                     <include content="Object_Indicator" condition="!$PARAM[selected] + $PARAM[indicator]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="indicator">$PARAM[indicator]</param>
                         <param name="focusbounce">true</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
             </control>
@@ -3076,6 +3086,8 @@
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                     <param name="right">18.1%</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="detailed">$PARAM[detailed]</param>
                 </include>
             </control>
         </definition>
@@ -3470,19 +3482,19 @@
                     <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
-                    <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                        <param name="affix">$PARAM[affix]</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
                     <include content="Object_Indicator" condition="!$PARAM[selected] + $PARAM[indicator]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
                         <param name="indicator">$PARAM[indicator]</param>
                         <param name="focusbounce">true</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
             </control>
@@ -4113,16 +4125,22 @@
 
                     <include content="Object_ProgressLine">
                         <param name="progress">$PARAM[listitem].$PARAM[progress]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_Indicator" condition="!$PARAM[selected] + ![$PARAM[detailed]]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="indicator">![$PARAM[detailed]]</param>
                         <param name="focusbounce">true</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
                 <include content="Layout_Labels" condition="![$PARAM[variation]]">
@@ -4179,16 +4197,22 @@
 
                     <include content="Object_ProgressLine">
                         <param name="progress">$PARAM[listitem].$PARAM[progress]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_Indicator" condition="!$PARAM[selected] + ![$PARAM[detailed]]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                     <include content="Object_SelectBox" condition="$PARAM[selected]">
                         <param name="affix">$PARAM[affix]</param>
                         <param name="indicator">![$PARAM[detailed]]</param>
                         <param name="focusbounce">true</param>
                         <param name="listitem">$PARAM[listitem]</param>
+                        <param name="item_h">$PARAM[item_h]</param>
+                        <param name="detailed">$PARAM[detailed]</param>
                     </include>
                 </control>
             </control>
@@ -4253,19 +4277,19 @@
                             <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
                                 <param name="listitem">$PARAM[listitem]</param>
                             </include>
-                            <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                                <param name="affix">$PARAM[affix]</param>
-                                <param name="listitem">$PARAM[listitem]</param>
-                            </include>
                             <include content="Object_Indicator" condition="!$PARAM[selected] + $PARAM[indicator]">
                                 <param name="affix">$PARAM[affix]</param>
                                 <param name="listitem">$PARAM[listitem]</param>
+                                <param name="item_h">$PARAM[item_h]</param>
+                                <param name="detailed">$PARAM[detailed]</param>
                             </include>
                             <include content="Object_SelectBox" condition="$PARAM[selected]">
                                 <param name="affix">$PARAM[affix]</param>
                                 <param name="listitem">$PARAM[listitem]</param>
                                 <param name="indicator">$PARAM[indicator]</param>
                                 <param name="focusbounce">true</param>
+                                <param name="item_h">$PARAM[item_h]</param>
+                                <param name="detailed">$PARAM[detailed]</param>
                             </include>
                         </control>
                     </control>
@@ -4430,6 +4454,7 @@
 
     <include name="Layout_Labels">
         <param name="fade">false</param>
+        <param name="label_offset">false</param>
         <param name="fade_texture">common/poster_fade.png</param>
         <param name="selected">false</param>
         <param name="include_detailed_labels">!Skin.HasSetting(View.DisableDetailedListLabels)</param>
@@ -4450,6 +4475,7 @@
             <control type="group">
                 <top>$PARAM[item_h]</top>
                 <control type="group">
+                    <animation effect="slide" end="0,-25" condition="$PARAM[label_offset]">Conditional</animation>
                     <top>$PARAM[top]</top>
                     <left>$PARAM[left]</left>
                     <right>$PARAM[right]</right>
@@ -4651,6 +4677,8 @@
                                 <param name="listitem">$PARAM[listitem]</param>
                                 <param name="selected">$PARAM[selected]</param>
                                 <param name="shadow">false</param>
+                                <param name="item_h">$PARAM[item_h]</param>
+                                <param name="detailed">$PARAM[detailed]</param>
                             </include>
                         </control>
                     </control>
@@ -4756,15 +4784,20 @@
                     <param name="fade">true</param>
                     <param name="use_label">true</param>
                     <param name="use_label2">$PARAM[use_label2]</param>
+                    <param name="label_offset">[!Skin.HasSetting(Indicator.DisableProgress) + [[!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)] | [!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]] | [!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)] | [[!Skin.HasSetting(Indicator.DisableEpisodes) + !Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]]]]</param>
                 </include>
 
                 <include content="Object_ProgressLine">
                     <param name="progress">$PARAM[listitem].$PARAM[progress]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="detailed">$PARAM[detailed] + $PARAM[variation]</param>
                 </include>
 
                 <include content="Object_Indicator" condition="!$PARAM[selected]">
                     <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="detailed">$PARAM[detailed] + $PARAM[variation]</param>
                 </include>
 
                 <include content="Object_ContentBanner" condition="$PARAM[indicator]">
@@ -4772,11 +4805,6 @@
                 </include>
 
                 <include content="Object_RatingCircle" condition="$PARAM[indicator] + [Skin.HasSetting(Indicator.RatingsCircle) | Skin.HasSetting(Indicator.TraktWatchlist) | Skin.HasSetting(Indicator.TraktFavourites)]">
-                    <param name="listitem">$PARAM[listitem]</param>
-                </include>
-
-                <include content="Object_ProgressPercent" condition="$PARAM[indicator] + Skin.HasSetting(Indicator.ProgressPercent)">
-                    <param name="affix">$PARAM[affix]</param>
                     <param name="listitem">$PARAM[listitem]</param>
                 </include>
 
@@ -4794,6 +4822,8 @@
                     <param name="indicator">true</param>
                     <param name="focusbounce">true</param>
                     <param name="listitem">$PARAM[listitem]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="detailed">$PARAM[detailed] + $PARAM[variation]</param>
                 </include>
             </control>
         </definition>

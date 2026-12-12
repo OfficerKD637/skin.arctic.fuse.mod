@@ -227,58 +227,42 @@
         </definition>
     </include>
 
-    <include name="Object_ProgressPercent">
-        <param name="listitem">ListItem</param>
-        <param name="affix" />
-        <definition>
-            <control type="group">
-                <left>12</left>
-                <top>12</top>
-                <width>74</width>
-                <height>40</height>
-                <visible>$PARAM[listitem].IsResumable</visible>
-                <visible>!$PARAM[listitem].IsCollection</visible>
-                <control type="image">
-                    <include>Texture_Shadow_20</include>
-                    <texture colordiffuse="main_fg_90" border="20">common/box.png</texture>
-                </control>
-                <control type="image">
-                    <left>6</left>
-                    <width>24</width>
-                    <aspectratio>keep</aspectratio>
-                    <texture colordiffuse="black">indicator/timer.png</texture>
-                </control>
-                <control type="label">
-                    <font>font_hint_bold</font>
-                    <align>right</align>
-                    <aligny>center</aligny>
-                    <textcolor>main_bg_70</textcolor>
-                    <right>10</right>
-                    <label>$VAR[Defs_PercentPlayed$PARAM[affix],,%]</label>
-                </control>
-            </control>
-        </definition>
-    </include>
-
     <include name="Object_RatingCircle">
         <param name="listitem">ListItem</param>
         <definition>
             <control type="group">
-                <width>40</width>
-                <height>40</height>
-                <top>12</top>
-                <right>12</right>
+                <width>64</width>
+                <height>64</height>
+                <top>0</top>
+                <right>0</right>
                 <visible>Skin.HasSetting(Indicator.RatingsCircle)</visible>
                 <visible>!String.IsEmpty($PARAM[listitem].Rating) | !String.IsEmpty($PARAM[listitem].UserRating)</visible>
-                <control type="image">
-                    <texture colordiffuse="$VAR[ColorWatchedProgress]">common/circle.png</texture>
+                <control type="group">
+                    <include content="Dimension_Padding">
+                        <param name="pad">10</param>
+                    </include>
+                    <control type="image">
+                        <include content="Dimension_Padding">
+                            <param name="pad">-32</param>
+                        </include>
+                        <texture colordiffuse="$VAR[ColorWatchedProgress]">indicator/circle-fo.png</texture>
+                        <bordersize>32</bordersize>
+                    </control>
                 </control>
-                <control type="image">
-                    <bordersize>3</bordersize>
-                    <texture colordiffuse="black">common/circle.png</texture>
+                <control type="group">
+                    <include content="Dimension_Padding">
+                        <param name="pad">13</param>
+                    </include>
+                    <control type="image">
+                        <include content="Dimension_Padding">
+                            <param name="pad">-32</param>
+                        </include>
+                        <texture colordiffuse="black">indicator/circle-fo.png</texture>
+                        <bordersize>32</bordersize>
+                    </control>
                 </control>
                 <control type="label">
-                    <font>font_hint</font>
+                    <font>font_hint_bold</font>
                     <textcolor>main_fg_90</textcolor>
                     <align>center</align>
                     <aligny>center</aligny>
@@ -286,7 +270,7 @@
                     <visible>!String.IsEmpty($PARAM[listitem].UserRating)</visible>
                 </control>
                 <control type="label">
-                    <font>font_hint</font>
+                    <font>font_hint_bold</font>
                     <textcolor>main_fg_90</textcolor>
                     <align>center</align>
                     <aligny>center</aligny>
@@ -1440,19 +1424,212 @@
         </definition>
     </include>
 
+    <include name="_Object_Progress_Bar">
+        <param name="listitem">ListItem</param>
+        <definition>
+            <control type="progress">
+                <height>$PARAM[height]</height>
+                <left>$PARAM[pad]</left>
+                <right>$PARAM[right]</right>
+                <centerbottom>$PARAM[centerbottom]</centerbottom>
+                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <info>$PARAM[listitem].Property(WatchedEpisodePercent)</info>
+                <visible>!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)</visible>
+            </control>
+            <control type="progress">
+                <height>$PARAM[height]</height>
+                <left>$PARAM[pad]</left>
+                <right>$PARAM[right]</right>
+                <centerbottom>$PARAM[centerbottom]</centerbottom>
+                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <info>$PARAM[listitem].PercentPlayed</info>
+                <visible>![!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)]</visible>
+                <visible>!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]</visible>
+            </control>
+            <control type="progress">
+                <height>$PARAM[height]</height>
+                <left>$PARAM[pad]</left>
+                <right>$PARAM[right]</right>
+                <centerbottom>$PARAM[centerbottom]</centerbottom>
+                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <info>$PARAM[listitem].Property(WatchedProgress)</info>
+                <visible>![!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)]</visible>
+                <visible>![!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]]</visible>
+                <visible>!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)</visible>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Object_Progress_Bar">
+        <param name="listitem">ListItem</param>
+        <param name="fade">true</param>
+        <param name="detailed">false</param>
+        <param name="visible">true</param>
+        <param name="live">false</param>
+        <param name="progress">ListItem.Progress</param>
+        <param name="pad">20</param>
+        <param name="height">12</param>
+        <param name="centerbottom">25</param>
+        <param name="colordiffuse">main_fg_90</param>
+        <param name="fade_texture">common/poster_fade.png</param>
+        <param name="include_episodes">!Skin.HasSetting(Indicator.DisableEpisodes)</param>
+        <param name="include_progresspercent">Skin.HasSetting(Indicator.ProgressPercent)</param>
+        <definition>
+            <control type="group">
+                <nested />
+                <control type="image">
+                    <texture border="20" colordiffuse="e7000000">$PARAM[fade_texture]</texture>
+                    <visible>$PARAM[fade]</visible>
+                    <visible>![$PARAM[detailed]]</visible>
+                    <height>$PARAM[item_h]</height>
+                    <visible>$PARAM[visible]</visible>
+                </control>
+
+                <!-- Live TV -->
+                <include content="Object_Control" condition="$PARAM[live]">
+                    <param name="control">group</param>
+                    <visible>$PARAM[visible]</visible>
+                    <control type="progress">
+                        <height>$PARAM[height]</height>
+                        <left>$PARAM[pad]</left>
+                        <right>$PARAM[pad]</right>
+                        <centerbottom>$PARAM[centerbottom]</centerbottom>
+                        <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                        <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                        <info>$PARAM[progress]</info>
+                    </control>
+
+                    <!-- Seek Nib -->
+                    <control type="progress">
+                        <height>64</height>
+                        <left>-20</left>
+                        <right>32</right>
+                        <centerbottom>$PARAM[centerbottom]</centerbottom>
+                        <texturebg colordiffuse="00ffffff">progress/pvr-widget-bg.png</texturebg>
+                        <righttexture colordiffuse="main_fg_100" border="0,0,64,0">progress/pvr-widget-nib.png</righttexture>
+                        <lefttexture />
+                        <midtexture />
+                        <info>$PARAM[progress]</info>
+                    </control>
+                </include>
+
+                <!-- Progress -->
+                <include content="Object_Control" condition="![$PARAM[live]]">
+                    <param name="control">group</param>
+                    <include content="Object_Control" condition="$PARAM[include_progresspercent]">
+                        <param name="control">group</param>
+                        <visible>[!$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]]</visible>
+                        <visible>![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</visible>
+                        <visible>$PARAM[visible]</visible>
+                        <include content="_Object_Progress_Bar">
+                            <param name="height">$PARAM[height]</param>
+                            <param name="pad">$PARAM[pad]</param>
+                            <param name="right">80</param>
+                            <param name="centerbottom">$PARAM[centerbottom]</param>
+                            <param name="listitem">$PARAM[listitem]</param>
+                            <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                        </include>
+                    </include>
+                    <include content="Object_Control" condition="$PARAM[include_episodes]">
+                        <param name="control">group</param>
+                        <visible>[!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</visible>
+                        <visible>$PARAM[visible]</visible>
+                        <include content="_Object_Progress_Bar">
+                            <param name="height">$PARAM[height]</param>
+                            <param name="pad">$PARAM[pad]</param>
+                            <param name="right">100</param>
+                            <param name="centerbottom">$PARAM[centerbottom]</param>
+                            <param name="listitem">$PARAM[listitem]</param>
+                            <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                        </include>
+                    </include>
+                    <control type="group">
+                        <include content="Object_Visible" condition="$PARAM[include_episodes]">
+                            <param name="visible">![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</param>
+                        </include>
+                        <include content="Object_Visible" condition="$PARAM[include_progresspercent]">
+                            <param name="visible">![!$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]]</param>
+                        </include>
+                        <visible>$PARAM[visible]</visible>
+                        <include content="_Object_Progress_Bar">
+                            <param name="height">$PARAM[height]</param>
+                            <param name="pad">$PARAM[pad]</param>
+                            <param name="right">$PARAM[pad]</param>
+                            <param name="centerbottom">$PARAM[centerbottom]</param>
+                            <param name="listitem">$PARAM[listitem]</param>
+                            <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                        </include>
+                    </control>
+                </include>
+
+                <!-- Episodes Count -->
+                <include content="Object_Control" condition="![$PARAM[live]] + $PARAM[include_episodes]">
+                    <param name="control">group</param>
+                    <centerbottom>$PARAM[centerbottom]</centerbottom>
+                    <height>40</height>
+                    <width>90</width>
+                    <right>10</right>
+                    <visible>!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]</visible>
+                    <control type="image">
+                        <left>4</left>
+                        <width>24</width>
+                        <aspectratio>keep</aspectratio>
+                        <texture border="4" colordiffuse="main_fg_90">indicator/folder.png</texture>
+                    </control>
+                    <control type="label">
+                        <font>font_hint_bold</font>
+                        <align>left</align>
+                        <aligny>center</aligny>
+                        <textcolor>main_fg_90</textcolor>
+                        <width max="50">auto</width>
+                        <left>30</left>
+                        <label>$INFO[$PARAM[listitem].Property(UnWatchedEpisodes)] EP</label>
+                    </control>
+                </include>
+
+                <!-- Progress Percent -->
+                <include content="Object_Control" condition="![$PARAM[live]] + $PARAM[include_progresspercent]">
+                    <param name="control">group</param>
+                    <right>10</right>
+                    <centerbottom>$PARAM[centerbottom]</centerbottom>
+                    <height>40</height>
+                    <width>80</width>
+                    <right>10</right>
+                    <visible>![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</visible>
+                    <control type="image">
+                        <left>14</left>
+                        <width>24</width>
+                        <aspectratio>keep</aspectratio>
+                        <texture colordiffuse="main_fg_90">indicator/timer.png</texture>
+                    </control>
+                    <control type="label">
+                        <font>font_hint_bold</font>
+                        <align>left</align>
+                        <aligny>center</aligny>
+                        <textcolor>main_fg_90</textcolor>
+                        <width max="40">auto</width>
+                        <left>40</left>
+                        <label>$VAR[Defs_PercentPlayed$PARAM[affix],,%]</label>
+                    </control>
+                </include>
+            </control>
+        </definition>
+    </include>
+
     <include name="Object_ProgressLine">
         <param name="progress">ListItem.Progress</param>
         <definition>
-            <control type="progress">
-                <height>4</height>
-                <left>0</left>
-                <right>0</right>
-                <centerbottom>-15</centerbottom>
-                <texturebg colordiffuse="main_fg_12" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="main_logo" border="12,0,12,0">progress/progress-nib.png</midtexture>
-                <info>$PARAM[progress]</info>
-                <visible>!Integer.IsEqual($PARAM[progress],0)</visible>
-            </control>
+            <include content="Object_Progress_Bar">
+                <param name="affix">$PARAM[affix]</param>
+                <param name="item_h">$PARAM[item_h]</param>
+                <param name="detailed">$PARAM[detailed]</param>
+                <param name="progress">$PARAM[progress]</param>
+                <param name="visible">!Integer.IsEqual($PARAM[progress],0)</param>
+                <param name="live">true</param>
+            </include>
         </definition>
     </include>
 
@@ -1612,7 +1789,7 @@
     </include>
 
     <include name="Object_Indicator_Visible_All">
-        <visible>[$PARAM[playing]] | [$PARAM[episodes]] | [$PARAM[timers]] | [$PARAM[progress]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]</visible>
+        <visible>[[[$PARAM[playing]] | [$PARAM[timers]] | [$PARAM[watched]] | [$PARAM[library]] | [$PARAM[collection]]] + ![$PARAM[progress]]]</visible>
     </include>
 
     <include name="Object_Indicator_Visible">
@@ -1656,11 +1833,30 @@
         <param name="selected">false</param>
         <param name="shadow">true</param>
         <param name="backing">true</param>
-        <param name="right">25</param>
+        <param name="right">0</param>
+        <param name="bottom">0</param>
         <definition>
             <control type="group">
+                <!-- Percentage -->
+                <include content="Object_Progress_Bar" condition="!Skin.HasSetting(Indicator.DisableProgress)">
+                    <param name="affix">$PARAM[affix]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="detailed">$PARAM[detailed]</param>
+                    <param name="progress" />
+                    <param name="visible">true</param>
+                    <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                    <param name="live">false</param>
+                    <include content="Object_Indicator_Visible">
+                        <param name="include_type">Percentage</param>
+                        <param name="listitem">$PARAM[listitem]</param>
+                    </include>
+                </include>
+            </control>
+
+            <control type="group">
                 <nested />
-                <centerbottom>0</centerbottom>
+                <bottom>$PARAM[bottom]</bottom>
                 <right>$PARAM[right]</right>
                 <width>64</width>
                 <height>64</height>
@@ -1670,41 +1866,49 @@
                     <param name="listitem">$PARAM[listitem]</param>
                 </include>
 
-                <!-- Focused Item -->
-                <include content="Object_Indicator_Selected" condition="$PARAM[selected]">
-                    <param name="shadow">$PARAM[shadow]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
-                </include>
-
                 <!-- Black Circle Backing -->
                 <include content="Object_Control" condition="$PARAM[backing]">
-                    <param name="control">image</param>
-                    <texture colordiffuse="ff333333">indicator/circle-colordiffuse.png</texture>
-                </include>
-
-                <!-- Percentage -->
-                <include content="Object_Control">
-                    <param name="control">image</param>
-                    <texture colordiffuse="$VAR[ColorWatchedProgress]" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">$VAR[Defs_PercentPlayed$PARAM[affix],progress/circle/p,.png]</texture>
-                    <aspectratio align="center" aligny="center">keep</aspectratio>
-                    <include content="Object_Indicator_Visible">
-                        <param name="include_type">Percentage</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
-                </include>
-
-                <!-- Episodes Count -->
-                <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableEpisodes)">
-                    <param name="control">label</param>
-                    <font>font_hint_bold</font>
-                    <align>center</align>
-                    <aligny>center</aligny>
-                    <textcolor>main_fg_100</textcolor>
-                    <label>$INFO[$PARAM[listitem].Property(UnWatchedEpisodes)]</label>
-                    <include content="Object_Indicator_Visible">
-                        <param name="include_type">Episodes</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
+                    <param name="control">group</param>
+                    <control type="group">
+                        <include content="Dimension_Padding">
+                            <param name="pad">10</param>
+                        </include>
+                        <control type="image">
+                            <include content="Dimension_Padding">
+                                <param name="pad">-32</param>
+                            </include>
+                            <texture colordiffuse="ff333333">indicator/circle-fo.png</texture>
+                            <bordersize>32</bordersize>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <include content="Dimension_Padding">
+                            <param name="pad">10</param>
+                        </include>
+                        <control type="image">
+                            <include content="Dimension_Padding">
+                                <param name="pad">-32</param>
+                            </include>
+                            <texture colordiffuse="$VAR[ColorWatchedProgress]">indicator/circle-fo.png</texture>
+                            <bordersize>32</bordersize>
+                        </control>
+                        <include content="Object_Indicator_Visible">
+                            <param name="include_type">Watched</param>
+                            <param name="listitem">$PARAM[listitem]</param>
+                        </include>
+                    </control>
+                    <control type="group">
+                        <include content="Dimension_Padding">
+                            <param name="pad">13</param>
+                        </include>
+                        <control type="image">
+                            <include content="Dimension_Padding">
+                                <param name="pad">-32</param>
+                            </include>
+                            <texture colordiffuse="black">indicator/circle-fo.png</texture>
+                            <bordersize>32</bordersize>
+                        </control>
+                    </control>
                 </include>
 
                 <!-- Timers -->
@@ -1714,38 +1918,23 @@
                         <param name="listitem">$PARAM[listitem]</param>
                     </include>
                     <control type="image">
-                        <bordersize>20</bordersize>
+                        <bordersize>18</bordersize>
                         <texture>indicator/record.png</texture>
                         <visible>$PARAM[listitem].IsRecording</visible>
                     </control>
                     <control type="image">
-                        <bordersize>20</bordersize>
+                        <bordersize>18</bordersize>
                         <texture>indicator/timer.png</texture>
                         <visible>!$PARAM[listitem].IsRecording</visible>
                         <visible>$PARAM[listitem].HasTimer</visible>
                     </control>
                 </control>
 
-                <!-- Progress -->
-                <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableProgress)">
-                    <param name="control">image</param>
-                    <bordersize>20</bordersize>
-                    <texture>indicator/timer.png</texture>
-                    <include content="Object_Indicator_Visible">
-                        <param name="include_type">Progress</param>
-                        <param name="listitem">$PARAM[listitem]</param>
-                    </include>
-                </include>
-
                 <!-- Watched -->
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableWatched)">
                     <param name="control">group</param>
                     <control type="image">
-                        <texture colordiffuse="$VAR[ColorWatchedProgress]" diffuse="indicator/circle-diffuse.png" background="true" flipx="true" flipy="true">progress/circle/p100.png</texture>
-                        <aspectratio align="center" aligny="center">keep</aspectratio>
-                    </control>
-                    <control type="image">
-                        <bordersize>20</bordersize>
+                        <bordersize>18</bordersize>
                         <texture colordiffuse="$VAR[ColorWatchedProgress]">indicator/checkmark.png</texture>
                     </control>
                     <include content="Object_Indicator_Visible">
@@ -1757,7 +1946,7 @@
                 <!-- Library -->
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableLibrary)">
                     <param name="control">image</param>
-                    <bordersize>20</bordersize>
+                    <bordersize>18</bordersize>
                     <texture>indicator/library.png</texture>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">Library</param>
@@ -1768,7 +1957,7 @@
                 <!-- Collection -->
                 <include content="Object_Control" condition="!Skin.HasSetting(Indicator.DisableCollection)">
                     <param name="control">image</param>
-                    <bordersize>20</bordersize>
+                    <bordersize>18</bordersize>
                     <texture>indicator/movieset.png</texture>
                     <include content="Object_Indicator_Visible">
                         <param name="include_type">Collection</param>
@@ -1780,7 +1969,7 @@
                 <include content="Object_Control" condition="True">
                     <param name="control">group</param>
                     <control type="image">
-                        <bordersize>20</bordersize>
+                        <bordersize>18</bordersize>
                         <texture>indicator/play.png</texture>
                     </control>
                     <include content="Object_Indicator_Visible">
@@ -2220,6 +2409,26 @@
         <definition>
             <control type="group">
                 <nested />
+                <include content="Object_Indicator" condition="$PARAM[indicator]">
+                    <param name="selected">true</param>
+                    <param name="affix">$PARAM[affix]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="progress_pad">$PARAM[progress_pad]</param>
+                    <param name="progress_fade">$PARAM[progress_fade]</param>
+                    <param name="progress_centerbottom">$PARAM[progress_centerbottom]</param>
+                    <param name="detailed">$PARAM[detailed]</param>
+                    <param name="progress" />
+                    <param name="visible">true</param>
+                    <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                    <param name="live">false</param>
+                    <include content="Object_Left" condition="$PARAM[indicator_reposition]">
+                        <param name="left">$PARAM[indicator_left]</param>
+                    </include>
+                </include>
+            </control>
+            <control type="group">
+                <nested />
                 <include condition="$PARAM[focusbounce]">Animation_FocusBounce</include>
                 <include content="Object_Control">
                     <param name="control">group</param>
@@ -2228,14 +2437,6 @@
                     <control type="image">
                         <include>Texture_SelectBox_Thin</include>
                     </control>
-                </include>
-                <include content="Object_Indicator" condition="$PARAM[indicator]">
-                    <param name="selected">true</param>
-                    <param name="affix">$PARAM[affix]</param>
-                    <param name="listitem">$PARAM[listitem]</param>
-                    <include content="Object_Left" condition="$PARAM[indicator_reposition]">
-                        <param name="left">$PARAM[indicator_left]</param>
-                    </include>
                 </include>
             </control>
         </definition>
@@ -2372,7 +2573,7 @@
                         <animation effect="fade" end="75" condition="true">Conditional</animation>
                         <control type="label">
                             <height>30</height>
-                            <font>font_hint_bold_spaced</font>
+                            <font>font_tiny</font>
                             <bottom>0</bottom>
                             <textcolor>$PARAM[color]</textcolor>
                             <selectedcolor>$PARAM[color]</selectedcolor>
@@ -2381,7 +2582,7 @@
                         </control>
                         <control type="label">
                             <height>30</height>
-                            <font>font_hint_bold_spaced</font>
+                            <font>font_tiny</font>
                             <bottom>0</bottom>
                             <textcolor>$PARAM[color]</textcolor>
                             <selectedcolor>$PARAM[color]</selectedcolor>
@@ -2390,7 +2591,7 @@
                         </control>
                         <control type="label">
                             <height>80</height>
-                            <font>font_hint_bold_spaced</font>
+                            <font>font_tiny</font>
                             <bottom>0</bottom>
                             <align>right</align>
                             <textcolor>$PARAM[color]</textcolor>

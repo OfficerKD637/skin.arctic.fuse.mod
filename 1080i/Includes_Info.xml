@@ -1859,15 +1859,6 @@
                 <param name="shadowcolor">$PARAM[shadowcolor]</param>
             </include>
 
-            <!-- PVR Channel Name -->
-            <include content="Info_Line_Item" condition="$PARAM[player]">
-                <param name="label">$INFO[VideoPlayer.ChannelName]</param>
-                <param name="visible">!String.IsEmpty(VideoPlayer.ChannelName)</param>
-                <param name="textcolor">$PARAM[textcolor]</param>
-                <param name="font">$PARAM[font]</param>
-                <param name="shadowcolor">$PARAM[shadowcolor]</param>
-            </include>
-
             <!-- Year / Premiered -->
             <include content="Info_Line_Items">
                 <visible>[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,album) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,musicvideo) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,artist) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] | [String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [$PARAM[player]]]</visible>
@@ -1916,7 +1907,7 @@
             </include>
 
             <!-- PVR Media Providers -->
-            <include content="Info_Line_Item">
+            <include content="Info_Line_Item" condition="Skin.HasSetting(Infoline.EnableMediaProviders)">
                 <param name="label">$INFO[$PARAM[container]$PARAM[listitem].MediaProviders]</param>
                 <param name="visible">!String.IsEmpty($PARAM[container]$PARAM[listitem].MediaProviders) + [!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]</param>
                 <param name="textcolor">$PARAM[textcolor]</param>
@@ -4842,12 +4833,7 @@
     <include name="Info_Panel_Other_Plot">
         <control type="group">
             <visible>$PARAM[visible]</visible>
-            <include content="Object_Visible" condition="![!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper]]">
-                <param name="visible">![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)]</param>
-            </include>
-            <include content="Object_Visible" condition="[!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper]]">
-                <param name="visible">![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]</param>
-            </include>
+            <visible>![String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,song) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName)]</visible>
             <include content="Info_Panel_Textbox_Item">
                 <param name="colordiffuse">$PARAM[colordiffuse]</param>
                 <param name="visible">$PARAM[visible]</param>
