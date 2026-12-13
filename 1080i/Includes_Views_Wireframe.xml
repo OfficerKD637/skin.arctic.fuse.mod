@@ -2568,6 +2568,8 @@
 
     <include name="Wireframe_Hub_Preview">
         <param name="item">ListItem</param>
+        <param name="include_topbar">false</param>
+        <param name="gradient">true</param>
         <definition>
             <include>Wireframe_Background</include>
             <include content="Wireframe_Hub_Screen">
@@ -3204,44 +3206,6 @@
         </definition>
     </include>
 
-    <!-- Only these schemes use a gradient; the rest are flat (EnableMonochromeHighlight) -->
-    <expression name="Exp_ColourPreview_Gradient">[String.IsEqual(Container(50).ListItem.Property(scheme),Miami) | String.IsEqual(Container(50).ListItem.Property(scheme),Aqua) | String.IsEqual(Container(50).ListItem.Property(scheme),Sunset) | String.IsEqual(Container(50).ListItem.Property(scheme),Obsidian)]</expression>
-
-    <variable name="ColorPreview_Highlight">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Bright)">ffffffff</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Aqua)">ff0091ea</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Sunset)">fff4511e</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Slate)">ff0091ea</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Midnight)">ff5528a8</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Obsidian)">ff818589</value>
-        <value>ffe91e63</value>
-    </variable>
-
-    <variable name="ColorPreview_Base">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Bright)">ffffffff</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Aqua)">ff00bfa5</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Sunset)">ffe91e63</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Slate)">ff0091ea</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Midnight)">ff5528a8</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Obsidian)">ffe5e4e2</value>
-        <value>ffb635e5</value>
-    </variable>
-
-    <variable name="ColorPreview_Selected">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Bright)">ff333333</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Obsidian)">ff000000</value>
-        <value>ffffffff</value>
-    </variable>
-
-    <variable name="Image_PreviewBackground">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Aqua)">special://skin/extras/backgrounds/blur/green_blur.jpg</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Sunset)">special://skin/extras/backgrounds/blur/pink_blur.jpg</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Slate)">special://skin/extras/backgrounds/blur/slate_blur.jpg</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Midnight)">special://skin/extras/backgrounds/blur/coal_blur.jpg</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(scheme),Obsidian)">special://skin/extras/backgrounds/blur/obsidian_blur.jpg</value>
-        <value>special://skin/extras/backgrounds/blur/purple_blur.jpg</value>
-    </variable>
-
     <!-- Bar with a height param -->
     <include name="Wireframe_Preset_Bar">
         <param name="fill">main_fg_30</param>
@@ -3266,9 +3230,10 @@
         <param name="texture">common/widget_text.png</param>
         <param name="gradient_texture">common/gradient-box.png</param>
         <param name="border">12</param>
+        <param name="item">ListItem</param>
         <definition>
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreview_Base]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_base)]</param>
                 <param name="texture">$PARAM[texture]</param>
                 <param name="border">$PARAM[border]</param>
                 <left>$PARAM[left]</left>
@@ -3277,7 +3242,7 @@
                 <height>$PARAM[height]</height>
             </include>
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreview_Highlight]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_highlight)]</param>
                 <param name="texture">$PARAM[texture]</param>
                 <param name="diffuse">$PARAM[gradient_texture]</param>
                 <param name="border">$PARAM[border]</param>
@@ -3286,7 +3251,7 @@
                 <top>$PARAM[top]</top>
                 <width>$PARAM[width]</width>
                 <height>$PARAM[height]</height>
-                <visible>$EXP[Exp_ColourPreview_Gradient]</visible>
+                <visible>String.IsEqual($PARAM[item].Property(preview_gradient),true)</visible>
             </include>
         </definition>
     </include>
@@ -3328,15 +3293,17 @@
     </include>
 
     <include name="Wireframe_ColourPreset_Background">
+        <param name="item">ListItem</param>
         <definition>
             <control type="image">
                 <aspectratio>scale</aspectratio>
-                <texture background="true" diffuse="diffuse/landscape_w1040_h585.png">$VAR[Image_PreviewBackground]</texture>
+                <texture background="true" diffuse="diffuse/landscape_w1040_h585.png">$INFO[$PARAM[item].Property(preview_background)]</texture>
             </control>
         </definition>
     </include>
 
     <include name="Wireframe_ColourPreset_Screen">
+        <param name="item">ListItem</param>
         <definition>
             <!-- Title -->
             <include content="Wireframe_Preset_Bar">
@@ -3377,12 +3344,14 @@
             </include>
 
             <include content="Wireframe_Preset_Focus">
+                <param name="item">$PARAM[item]</param>
                 <param name="left">20</param>
                 <param name="top">90</param>
                 <param name="width">200</param>
                 <param name="height">40</param>
             </include>
             <include content="Wireframe_Preset_Focus">
+                <param name="item">$PARAM[item]</param>
                 <param name="left">240</param>
                 <param name="top">150</param>
                 <param name="width">335</param>
@@ -3391,7 +3360,7 @@
 
             <!-- Sidebar entries -->
             <include content="Wireframe_Preset_Bar">
-                <param name="fill">$VAR[ColorPreview_Selected]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_selected)]</param>
                 <param name="left">40</param>
                 <param name="top">104</param>
                 <param name="width">72</param>
@@ -3422,9 +3391,9 @@
                 <param name="text_left">310</param>
                 <param name="title_w">29</param>
                 <param name="sub_w">147</param>
-                <param name="title_fill">$VAR[ColorPreview_Selected]</param>
-                <param name="sub_fill">$VAR[ColorPreview_Selected]</param>
-                <param name="icon_fill">$VAR[ColorPreview_Selected]</param>
+                <param name="title_fill">$INFO[$PARAM[item].Property(preview_selected)]</param>
+                <param name="sub_fill">$INFO[$PARAM[item].Property(preview_selected)]</param>
+                <param name="icon_fill">$INFO[$PARAM[item].Property(preview_selected)]</param>
             </include>
             <include content="Wireframe_Preset_Item">
                 <param name="top">200</param>
@@ -3533,20 +3502,18 @@
 
     <!-- Use this as itemlayout_preview -->
     <include name="Wireframe_ColourPreset_Preview">
+        <param name="item">ListItem</param>
         <definition>
-            <include>Wireframe_ColourPreset_Background</include>
-            <include>Wireframe_ColourPreset_Screen</include>
+            <include content="Wireframe_ColourPreset_Background">
+                <param name="item">$PARAM[item]</param>
+            </include>
+            <include content="Wireframe_ColourPreset_Screen">
+                <param name="item">$PARAM[item]</param>
+            </include>
         </definition>
     </include>
 
     <!-- Dialog previews -->
-
-    <variable name="Image_PreviewDialogBackground_Others">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Light)">special://skin/extras/backgrounds/dialogs/chalk_blur.png</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Slate)">special://skin/extras/backgrounds/dialogs/slate_blur.png</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Coal)">special://skin/extras/backgrounds/dialogs/coal_blur.png</value>
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Obsidian)">special://skin/extras/backgrounds/dialogs/obsidian_blur.png</value>
-    </variable>
 
     <variable name="Image_PreviewDialogBackground_Standard">
         <value condition="Skin.String(Background.DialogImage,Blue)">special://skin/extras/backgrounds/dialogs/blue_blur.png</value>
@@ -3558,22 +3525,8 @@
         <value>special://skin/extras/backgrounds/dialogs/classic_blur.png</value>
     </variable>
 
-    <!-- Bars use fixed colours per theme: main_fg_xx follows the CURRENT dialog theme, so a Light preview would be white-on-white -->
-    <variable name="ColorPreviewDialog_Strong">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Light)">b3222222</value>
-        <value>b3ffffff</value>
-    </variable>
-    <variable name="ColorPreviewDialog_Soft">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Light)">4d222222</value>
-        <value>4dffffff</value>
-    </variable>
-    <variable name="ColorPreviewDialog_Faint">
-        <value condition="String.IsEqual(Container(50).ListItem.Property(theme),Light)">1f222222</value>
-        <value>1fffffff</value>
-    </variable>
-
     <include name="Wireframe_Dialog_Screen">
-        <param name="item">Container(50).ListItem</param>
+        <param name="item">ListItem</param>
         <definition>
             <!-- Dialog base -->
             <control type="image">
@@ -3597,13 +3550,13 @@
                 <top>70</top>
                 <width>760</width>
                 <height>400</height>
-                <texture background="true" diffuse="diffuse/landscape_w720_h405.png">$VAR[Image_PreviewDialogBackground_Others]</texture>
+                <texture background="true" diffuse="diffuse/landscape_w720_h405.png">$INFO[$PARAM[item].Property(preview_dialog_background)]</texture>
                 <visible>![[String.IsEqual($PARAM[item].Property(theme),Adaptive) + $EXP[Exp_DialogTheme_IsAdaptive]] | String.IsEqual($PARAM[item].Property(theme),Standard)]</visible>
             </control>
 
             <!-- Poster side -->
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreviewDialog_Faint]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_faint)]</param>
                 <param name="border">0</param>
                 <left>580</left>
                 <top>70</top>
@@ -3611,7 +3564,7 @@
                 <height>400</height>
             </include>
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreviewDialog_Faint]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_faint)]</param>
                 <left>600</left>
                 <top>90</top>
                 <width>240</width>
@@ -3620,13 +3573,13 @@
 
             <!-- Title, close button and divider -->
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Strong]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_strong)]</param>
                 <left>120</left>
                 <top>94</top>
                 <width>80</width>
             </include>
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreviewDialog_Faint]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_faint)]</param>
                 <param name="texture">common/scrollh.png</param>
                 <param name="border">4,0,4,0</param>
                 <left>120</left>
@@ -3637,7 +3590,7 @@
 
             <!-- Scrollbar -->
             <include content="Wireframe_Box">
-                <param name="fill">$VAR[ColorPreviewDialog_Strong]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_strong)]</param>
                 <param name="texture">common/scrollv.png</param>
                 <param name="border">0,4,0,4</param>
                 <left>577.5</left>
@@ -3648,13 +3601,13 @@
 
             <!-- Tagline -->
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Strong]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_strong)]</param>
                 <left>120</left>
                 <top>151.5</top>
                 <width>61</width>
             </include>
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Soft]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_soft)]</param>
                 <left>120</left>
                 <top>181</top>
                 <width>65</width>
@@ -3662,25 +3615,25 @@
 
             <!-- Outline -->
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Strong]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_strong)]</param>
                 <left>120</left>
                 <top>238.5</top>
                 <width>59</width>
             </include>
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Soft]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_soft)]</param>
                 <left>120</left>
                 <top>267.5</top>
                 <width>382</width>
             </include>
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Soft]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_soft)]</param>
                 <left>120</left>
                 <top>296.5</top>
                 <width>392</width>
             </include>
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Soft]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_soft)]</param>
                 <left>120</left>
                 <top>325.5</top>
                 <width>247</width>
@@ -3688,13 +3641,13 @@
 
             <!-- Released -->
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Strong]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_strong)]</param>
                 <left>120</left>
                 <top>382.5</top>
                 <width>75</width>
             </include>
             <include content="Wireframe_Bar">
-                <param name="fill">$VAR[ColorPreviewDialog_Soft]</param>
+                <param name="fill">$INFO[$PARAM[item].Property(preview_dialog_soft)]</param>
                 <left>120</left>
                 <top>412</top>
                 <width>273</width>
@@ -3703,6 +3656,7 @@
     </include>
 
     <include name="Wireframe_Dialog_Preview">
+        <param name="item">ListItem</param>
         <definition>
             <include>Wireframe_Background</include>
             <include content="Wireframe_Dialog_Screen">
@@ -3717,7 +3671,9 @@
             <!-- Step 01: Themes -->
             <control type="group">
                 <visible>String.IsEqual(Window(Home).Property(WizardStep),Themes) | String.IsEmpty(Window(Home).Property(WizardStep))</visible>
-                <include>Wireframe_ColourPreset_Preview</include>
+                <include content="Wireframe_ColourPreset_Preview">
+                    <param name="item">$PARAM[item]</param>
+                </include>
             </control>
 
             <!-- Step 02: Dialogs -->
@@ -3745,6 +3701,7 @@
         <param name="fill">main_fg_70</param>
         <param name="width">12.67%</param>
         <param name="height">2.222%</param>
+        <param name="border">4,0,4,0</param>
         <definition>
             <include content="Wireframe_Hub_Bar">
                 <param name="texture">$PARAM[texture]</param>
