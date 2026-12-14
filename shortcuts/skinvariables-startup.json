@@ -1,8 +1,7 @@
 {
     "infolabels": {
         "StartupReplaceWindow": "Window(Home).Property(StartupReplaceWindow)",
-        "StartupWindow": "System.StartupWindow",
-        "VideoPath": "Skin.String(Startup.VideoPath)"
+        "StartupWindow": "System.StartupWindow"
     },
     "localize": {
         "LocalizeLoading": "31023",
@@ -20,11 +19,14 @@
     "actions": [
         [{
             "rules": [
-                "String.IsEmpty(Window.Property(ReloadDone))"],
+                "String.IsEmpty(Window(Home).Property(ReloadDone))"],
             "value": [
+                "SetProperty(SplashIsVisible,True,1198)",
+                "AlarmClock(SplashTimeOut,noop,00:59,silent)",
+                "SetProperty(InitStatus,{LocalizeLoading},1198)",
                 [{
                     "rules": [
-                        "String.IsEmpty(Window.Property(ReloadDone))",
+                        "String.IsEmpty(Window(Home).Property(ReloadDone))",
                         "!Skin.HasSetting(DefaultConfig.InitDone)"],
                     "value": [
                         "Skin.SetBool(TMDbHelper.EnableData)",
@@ -231,7 +233,6 @@
                     "rules": ["String.IsEmpty(Skin.String(Generic.Style))"],
                     "value": "Skin.SetString(Generic.Style,orbit)"
                 }],
-                "SetProperty(InitStatus,{LocalizeLoading},1198)",
                 "Skin.Reset(TextureMaker.Built)",
                 "RunScript(plugin.video.themoviedb.helper,blur_image={var_image_simplebackground},prefix=SimpleBackground)",
                 "Skin.SetString(SkinVariables.SkinUser.ExecuteBuiltIn,\"RunScript(script.skinvariables,special://skin/shortcuts/skinvariables-build-colortemplates.json,use_rules=True,get_values=true,reload=Home)\")",
@@ -239,7 +240,6 @@
             ]
         }],
 
-        "SetProperty(ReloadDone,1)",
         "SetProperty(ReloadDone,1,Home)",
 
         "sleep=0.5",
@@ -264,12 +264,6 @@
         {
             "rules": ["!Window.IsVisible(LoginScreen.xml)"],
             "value": "{ReplaceWindowCommand}"
-        },
-        {
-            "rules": ["{VideoPath}!="],
-            "value": [
-                "PlayMedia(\"{VideoPath}\")"
-            ]
         }
     ]
 }
