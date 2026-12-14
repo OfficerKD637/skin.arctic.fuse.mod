@@ -2012,8 +2012,9 @@
         <param name="shadow">true</param>
         <param name="backing">true</param>
         <param name="right">0</param>
+        <param name="circular_right">25</param>
         <param name="bottom">0</param>
-        <param name="circular">false</param>
+        <param name="circular">Skin.String(Indicator.ProgressStyle,Circular)</param>
         <definition>
             <control type="group">
                 <!-- Percentage -->
@@ -2038,6 +2039,12 @@
 
             <control type="group">
                 <nested />
+                <include content="Object_CenterBottom" condition="$PARAM[circular]">
+                    <param name="centerbottom">0</param>
+                </include>
+                <include content="Object_Right" condition="$PARAM[circular]">
+                    <param name="right">$PARAM[circular_right]</param>
+                </include>
                 <bottom>$PARAM[bottom]</bottom>
                 <right>$PARAM[right]</right>
                 <width>64</width>
@@ -2641,13 +2648,13 @@
     <include name="Object_SelectBox">
         <param name="indicator">false</param>
         <param name="focusbounce">false</param>
-        <param name="circular">false</param>
+        <param name="circular">Skin.String(Indicator.ProgressStyle,Circular)</param>
         <param name="shadow">true</param>
         <param name="indicator_reposition">false</param>
         <definition>
             <control type="group">
                 <nested />
-                <include content="Object_Indicator" condition="$PARAM[indicator]">
+                <include content="Object_Indicator" condition="$PARAM[indicator] + ![$PARAM[circular]]">
                     <param name="selected">true</param>
                     <param name="affix">$PARAM[affix]</param>
                     <param name="item_h">$PARAM[item_h]</param>
@@ -2676,6 +2683,24 @@
                     <control type="image">
                         <include>Texture_SelectBox_Thin</include>
                     </control>
+                </include>
+                <include content="Object_Indicator" condition="$PARAM[indicator] + [$PARAM[circular]]">
+                    <param name="selected">true</param>
+                    <param name="affix">$PARAM[affix]</param>
+                    <param name="item_h">$PARAM[item_h]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="circular">$PARAM[circular]</param>
+                    <param name="progress_pad">$PARAM[progress_pad]</param>
+                    <param name="progress_fade">$PARAM[progress_fade]</param>
+                    <param name="progress_centerbottom">$PARAM[progress_centerbottom]</param>
+                    <param name="detailed">$PARAM[detailed]</param>
+                    <param name="progress" />
+                    <param name="visible">true</param>
+                    <param name="colordiffuse">$VAR[ColorWatchedProgress]</param>
+                    <param name="live">false</param>
+                    <include content="Object_Left" condition="$PARAM[indicator_reposition]">
+                        <param name="left">$PARAM[indicator_left]</param>
+                    </include>
                 </include>
             </control>
         </definition>
