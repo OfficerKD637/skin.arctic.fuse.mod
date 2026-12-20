@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Template for SkinVariables run_skinsettings. The script fills grouplists 3 and 5 from shortcuts/skinvariables-skinsettings.json
-     using the template controls below, configures the search box in place, sets the description in textbox 6, and removes the
-     template controls from the generated window. -->
+<!-- Template for the SkinVariables run_skinsettings window with groups=dialog. The script fills grouplist 3 and group list 21 from
+     shortcuts/skinvariables-skinsettings.json using the template controls below, configures the search box and tags button in place, and removes
+     the template controls from the generated window. Clicking a group opens its settings in script-skinvariables-skinsettings-dialog.xml -->
 <window>
     <include content="Action_SettingsCategories_Onload">
         <param name="defaultcontrol">3</param>
@@ -26,8 +26,8 @@
                             <orientation>vertical</orientation>
                             <onup>3</onup>
                             <ondown>3</ondown>
-                            <onright condition="![String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks) + String.IsEmpty(Window.Property(SkinVariables.SkinSettings.Search.Query))]">5</onright>
-                            <onright condition="String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks) + String.IsEmpty(Window.Property(SkinVariables.SkinSettings.Search.Query))">12</onright>
+                            <onright condition="![$EXP[Exp_SkinSettings_Thanks]]">21</onright>
+                            <onright condition="$EXP[Exp_SkinSettings_Thanks]">12</onright>
                             <right>40</right>
                         </control>
                         <control type="group">
@@ -50,26 +50,40 @@
                 </include>
                 <include content="Settings_Right_Group">
                     <param name="header">$VAR[Label_SkinSettings_Category]</param>
-                    <param name="visible_line">![String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks) + String.IsEmpty(Window.Property(SkinVariables.SkinSettings.Search.Query))]</param>
+                    <param name="visible_line">![$EXP[Exp_SkinSettings_Thanks]]</param>
 
                     <control type="group">
-                        <visible>String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks) + String.IsEmpty(Window.Property(SkinVariables.SkinSettings.Search.Query))</visible>
+                        <visible>$EXP[Exp_SkinSettings_Thanks]</visible>
                         <include content="Dialog_ItemLine">
                             <param name="label">$LOCALIZE[31345]</param>
                             <param name="colordiffuse">main_fg</param>
                         </include>
                     </control>
 
-                    <include content="Settings_Right_Scrollbar">
-                        <onleft>5</onleft>
-                    </include>
-
-                    <!-- The first and last settings move to the search box -->
-                    <include content="SkinSettings_Right_Grouplist">
-                        <param name="id">5</param>
+                    <!-- The script fills the group list with the groups in view. Clicking a group opens its settings in the dialog, or runs the
+                         setting of a direct group in place. -->
+                    <include content="List_DialogSelect">
+                        <param name="id">21</param>
+                        <param name="detailed">True</param>
+                        <param name="variation">True</param>
+                        <param name="item_height">100</param>
+                        <param name="itemlayout_include">Layout_SkinSettingsGroup</param>
+                        <param name="control">panel</param>
+                        <param name="item_w">view_addonbrowser_item_w</param>
+                        <param name="itemlayout_w">view_addonbrowser_itemlayout_w</param>
+                        <param name="textcolor">main_fg</param>
+                        <param name="icon">common/_none.png</param>
+                        <top>140</top>
+                        <left>20</left>
+                        <right>20</right>
+                        <bottom>20</bottom>
                         <onleft>3</onleft>
                         <onup>20</onup>
                         <ondown>20</ondown>
+                    </include>
+
+                    <include content="SkinSettings_Category_Thanks">
+                        <param name="id">27</param>
                     </include>
 
                     <!-- Global search box and tags button. The script keeps them in place, opens the tags to filter by from the tags button,
@@ -91,6 +105,7 @@
                                 <onleft condition="!String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks)">3</onleft>
                                 <onleft condition="String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks)">-192</onleft>
                                 <onright>12</onright>
+                                <include>Settings_SearchBox_Navigation</include>
                             </include>
                         </include>
                         <include content="Settings_SearchBox">
@@ -103,27 +118,14 @@
                                 <onleft>17</onleft>
                                 <onright condition="!String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks)">3</onright>
                                 <onright condition="String.IsEqual(Window.Property(SkinVariables.SkinSettings.Category),thanks)">-192</onright>
+                                <include>Settings_SearchBox_Navigation</include>
                             </include>
                         </include>
                     </control>
                 </include>
-                <control type="group">
-                    <visible>!Control.HasFocus(23)</visible>
-                    <include content="Settings_InfoText">
-                        <param name="id">6</param>
-                    </include>
-                </control>
-                <control type="group">
-                    <visible>Control.HasFocus(23)</visible>
-                    <include content="Dialog_InfoText">
-                        <param name="label">$LOCALIZE[31762]</param>
-                        <param name="fallback">$INFO[System.BuildVersion,Kodi ,]$INFO[System.AddonVersion(skin.arctic.fuse.mod), • AFMod v,]</param>
-                        <param name="colordiffuse">main_fg_50</param>
-                        <param name="centerbottom">102.5</param>
-                        <param name="left">440</param>
-                        <param name="right">40</param>
-                    </include>
-                </control>
+                <include content="Settings_InfoText">
+                    <param name="id">6</param>
+                </include>
             </include>
         </include>
 
