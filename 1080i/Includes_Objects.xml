@@ -1704,8 +1704,8 @@
                 <left>$PARAM[pad]</left>
                 <right>$PARAM[right]</right>
                 <centerbottom>$PARAM[centerbottom]</centerbottom>
-                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <texturebg colordiffuse="main_fg_30" background="true" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" background="true" border="12,0,12,0">progress/progress-nib.png</midtexture>
                 <info>$PARAM[listitem].Property(WatchedEpisodePercent)</info>
                 <visible>!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)</visible>
             </control>
@@ -1714,8 +1714,8 @@
                 <left>$PARAM[pad]</left>
                 <right>$PARAM[right]</right>
                 <centerbottom>$PARAM[centerbottom]</centerbottom>
-                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <texturebg colordiffuse="main_fg_30" background="true" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" background="true" border="12,0,12,0">progress/progress-nib.png</midtexture>
                 <info>$PARAM[listitem].PercentPlayed</info>
                 <visible>![!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)]</visible>
                 <visible>[!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]]</visible>
@@ -1725,8 +1725,8 @@
                 <left>$PARAM[pad]</left>
                 <right>$PARAM[right]</right>
                 <centerbottom>$PARAM[centerbottom]</centerbottom>
-                <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                <texturebg colordiffuse="main_fg_30" background="true" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                <midtexture colordiffuse="$PARAM[colordiffuse]" background="true" border="12,0,12,0">progress/progress-nib.png</midtexture>
                 <info>$PARAM[listitem].Property(WatchedProgress)</info>
                 <visible>![!String.IsEmpty($PARAM[listitem].Property(WatchedEpisodePercent)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodePercent),100)]</visible>
                 <visible>![!String.IsEmpty($PARAM[listitem].PercentPlayed) + [!Integer.IsEqual($PARAM[listitem].PercentPlayed,0) | $PARAM[listitem].IsResumable]]</visible>
@@ -1769,8 +1769,8 @@
                         <left>$PARAM[pad]</left>
                         <right>$PARAM[pad]</right>
                         <centerbottom>$PARAM[centerbottom]</centerbottom>
-                        <texturebg colordiffuse="main_fg_30" border="12,0,12,0">progress/progress-nib.png</texturebg>
-                        <midtexture colordiffuse="$PARAM[colordiffuse]" border="12,0,12,0">progress/progress-nib.png</midtexture>
+                        <texturebg colordiffuse="main_fg_30" background="true" border="12,0,12,0">progress/progress-nib.png</texturebg>
+                        <midtexture colordiffuse="$PARAM[colordiffuse]" background="true" border="12,0,12,0">progress/progress-nib.png</midtexture>
                         <info>$PARAM[progress]</info>
                     </control>
 
@@ -1780,8 +1780,8 @@
                         <left>-20</left>
                         <right>32</right>
                         <centerbottom>$PARAM[centerbottom]</centerbottom>
-                        <texturebg colordiffuse="00ffffff">progress/pvr-widget-bg.png</texturebg>
-                        <righttexture colordiffuse="main_fg_100" border="0,0,64,0">progress/pvr-widget-nib.png</righttexture>
+                        <texturebg colordiffuse="00ffffff" background="true">progress/pvr-widget-bg.png</texturebg>
+                        <righttexture colordiffuse="main_fg_100" background="true" border="0,0,64,0">progress/pvr-widget-nib.png</righttexture>
                         <lefttexture />
                         <midtexture />
                         <info>$PARAM[progress]</info>
@@ -1791,15 +1791,17 @@
                 <!-- Progress -->
                 <include content="Object_Control" condition="![$PARAM[live]]">
                     <param name="control">group</param>
-
                     <!-- Percentage -->
                     <include content="Object_Control" condition="$PARAM[include_progresspercent]">
                         <param name="control">group</param>
+                        <include content="Object_Visible" condition="$PARAM[include_episodes]">
+                            <param name="visible">![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</param>
+                        </include>
                         <visible>[!$PARAM[listitem].IsCollection + [$PARAM[listitem].IsResumable | [!String.IsEmpty($PARAM[listitem].Property(WatchedProgress)) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),0) + !Integer.IsEqual($PARAM[listitem].Property(WatchedProgress),100)]]]</visible>
-                        <visible>![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</visible>
                         <visible>$PARAM[visible]</visible>
+                        <!-- Progress -->
                         <control type="group">
-                            <visible>Integer.IsLess($PARAM[listitem].Property(WatchedProgress),10)</visible>
+                            <visible>Integer.IsLess($PARAM[listitem].PercentPlayed,10) + Integer.IsLess($PARAM[listitem].Property(WatchedProgress),10)</visible>
                             <include content="_Object_Progress_Bar">
                                 <param name="height">$PARAM[height]</param>
                                 <param name="pad">$PARAM[pad]</param>
@@ -1810,7 +1812,7 @@
                             </include>
                         </control>
                         <control type="group">
-                            <visible>!Integer.IsLess($PARAM[listitem].Property(WatchedProgress),10)</visible>
+                            <visible>![Integer.IsLess($PARAM[listitem].PercentPlayed,10) + Integer.IsLess($PARAM[listitem].Property(WatchedProgress),10)]</visible>
                             <include content="_Object_Progress_Bar">
                                 <param name="height">$PARAM[height]</param>
                                 <param name="pad">$PARAM[pad]</param>
@@ -1839,8 +1841,7 @@
                             </include>
                         </control>
                         <control type="group">
-                            <visible>!Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),10)</visible>
-                            <visible>Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),100)</visible>
+                            <visible>!Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),10) + Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),100)</visible>
                             <include content="_Object_Progress_Bar">
                                 <param name="height">$PARAM[height]</param>
                                 <param name="pad">$PARAM[pad]</param>
@@ -1851,8 +1852,7 @@
                             </include>
                         </control>
                         <control type="group">
-                            <visible>!Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),100)</visible>
-                            <visible>Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),1000)</visible>
+                            <visible>!Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),100) + Integer.IsLess($PARAM[listitem].Property(UnWatchedEpisodes),1000)</visible>
                             <include content="_Object_Progress_Bar">
                                 <param name="height">$PARAM[height]</param>
                                 <param name="pad">$PARAM[pad]</param>
@@ -1874,6 +1874,7 @@
                             </include>
                         </control>
                     </include>
+
                     <control type="group">
                         <include content="Object_Visible" condition="$PARAM[include_episodes]">
                             <param name="visible">![!Integer.IsEqual($PARAM[listitem].Property(UnWatchedEpisodes),0) + [!Integer.IsEqual($PARAM[listitem].Property(WatchedEpisodes),0) | Skin.HasSetting(Indicator.EnableUnwatchedCount)] + [String.IsEqual($PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[listitem].DBType,season) | String.IsEqual($PARAM[listitem].DBType,episode)]]</param>
@@ -2159,7 +2160,7 @@
         <definition>
             <control type="group">
                 <!-- Percentage -->
-                <include content="Object_Progress_Bar" condition="!Skin.HasSetting(Indicator.DisableProgress) + ![$PARAM[circular]]">
+                <include content="Object_Progress_Bar" condition="[!Skin.HasSetting(Indicator.DisableProgress) | !Skin.HasSetting(Indicator.DisableEpisodes)] + ![$PARAM[circular]]">
                     <param name="affix">$PARAM[affix]</param>
                     <param name="item_h">$PARAM[item_h]</param>
                     <param name="listitem">$PARAM[listitem]</param>
