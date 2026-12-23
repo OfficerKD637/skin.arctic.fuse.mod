@@ -104,6 +104,9 @@
     <variable name="InfoLine_Units_movie_Version">
         <value condition="Skin.HasSetting(InfoLine.movie.EnableVersion)">Version=Skin.Reset(InfoLine.movie.EnableVersion)||</value>
     </variable>
+    <variable name="InfoLine_Units_movie_Collection">
+        <value condition="Skin.HasSetting(InfoLine.movie.EnableCollection)">Collection=Skin.Reset(InfoLine.movie.EnableCollection)||</value>
+    </variable>
     <variable name="InfoLine_Units_movie_Genre">
         <value condition="Skin.HasSetting(InfoLine.movie.EnableGenre)">Genre=Skin.Reset(InfoLine.movie.EnableGenre)||Genre=Skin.Reset(InfoLine.movie.EnableGenre)||</value>
     </variable>
@@ -114,7 +117,7 @@
         <value condition="!Skin.HasSetting(InfoLine.movie.DisableDuration)">Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||Duration=Skin.SetBool(InfoLine.movie.DisableDuration)||</value>
     </variable>
     <variable name="InfoLine_Units_movie">
-        <value>$VAR[InfoLine_Units_movie_VideoCodec]$VAR[InfoLine_Units_movie_HDR]$VAR[InfoLine_Units_movie_VideoAspect]$VAR[InfoLine_Units_movie_Stereo]$VAR[InfoLine_Units_movie_AudioCodec]$VAR[InfoLine_Units_movie_Audio]$VAR[InfoLine_Units_movie_Stars]$VAR[InfoLine_Units_movie_Premiered]$VAR[InfoLine_Units_movie_Year]$VAR[InfoLine_Units_movie_MPAA]$VAR[InfoLine_Units_movie_Version]$VAR[InfoLine_Units_movie_Genre]$VAR[InfoLine_Units_movie_EndsAt]$VAR[InfoLine_Units_movie_Duration]</value>
+        <value>$VAR[InfoLine_Units_movie_VideoCodec]$VAR[InfoLine_Units_movie_HDR]$VAR[InfoLine_Units_movie_VideoAspect]$VAR[InfoLine_Units_movie_Stereo]$VAR[InfoLine_Units_movie_AudioCodec]$VAR[InfoLine_Units_movie_Audio]$VAR[InfoLine_Units_movie_Stars]$VAR[InfoLine_Units_movie_Premiered]$VAR[InfoLine_Units_movie_Year]$VAR[InfoLine_Units_movie_MPAA]$VAR[InfoLine_Units_movie_Version]$VAR[InfoLine_Units_movie_Collection]$VAR[InfoLine_Units_movie_Genre]$VAR[InfoLine_Units_movie_EndsAt]$VAR[InfoLine_Units_movie_Duration]</value>
     </variable>
     <include name="InfoLine_Count_movie">
         <item>
@@ -205,6 +208,11 @@
         <item>
             <label>1</label>
             <visible>Skin.HasSetting(InfoLine.movie.EnableVersion)</visible>
+            <onclick>noop</onclick>
+        </item>
+        <item>
+            <label>1</label>
+            <visible>Skin.HasSetting(InfoLine.movie.EnableCollection)</visible>
             <onclick>noop</onclick>
         </item>
         <item>
@@ -438,6 +446,20 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=Version,room=10,enable_item=Skin.SetBool(InfoLine.movie.EnableVersion))</onclick>
         </item>
         <item>
+            <label>$LOCALIZE[31108] [•]</label>
+            <icon>special://skin/extras/icons/layer-group.png</icon>
+            <property name="disabled">false</property>
+            <visible>Skin.HasSetting(InfoLine.movie.EnableCollection)</visible>
+            <onclick>Skin.Reset(InfoLine.movie.EnableCollection)</onclick>
+        </item>
+        <item>
+            <label>$LOCALIZE[31108] [•]</label>
+            <icon>special://skin/extras/icons/layer-group.png</icon>
+            <property name="disabled">true</property>
+            <visible>![Skin.HasSetting(InfoLine.movie.EnableCollection)]</visible>
+            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=movie,reserved=Collection,room=10,enable_item=Skin.SetBool(InfoLine.movie.EnableCollection))</onclick>
+        </item>
+        <item>
             <label>$LOCALIZE[515] [••]</label>
             <icon>special://skin/extras/icons/masks-theater.png</icon>
             <property name="disabled">false</property>
@@ -584,6 +606,20 @@
         </item>
     </include>
     <include name="InfoLine_Rows_tvshow">
+        <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">false</property>
+            <visible>!Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.SetBool(Infoline.DisableSource)</onclick>
+        </item>
+        <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">true</property>
+            <visible>Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.Reset(Infoline.DisableSource)</onclick>
+        </item>
         <item>
             <label>$LOCALIZE[33067] [••]</label>
             <icon>special://skin/extras/icons/star.png</icon>
@@ -789,6 +825,20 @@
     </include>
     <include name="InfoLine_Rows_season">
         <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">false</property>
+            <visible>!Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.SetBool(Infoline.DisableSource)</onclick>
+        </item>
+        <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">true</property>
+            <visible>Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.Reset(Infoline.DisableSource)</onclick>
+        </item>
+        <item>
             <label>$LOCALIZE[33067] [••]</label>
             <icon>special://skin/extras/icons/star.png</icon>
             <property name="disabled">false</property>
@@ -901,17 +951,14 @@
         <value condition="!Skin.HasSetting(InfoLine.set.DisableMPAA) + !Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.set.DisableMPAA)||</value>
         <value condition="!Skin.HasSetting(InfoLine.set.DisableMPAA) + Skin.String(InfoTags.Style)">MPAA=Skin.SetBool(InfoLine.set.DisableMPAA)||MPAA=Skin.SetBool(InfoLine.set.DisableMPAA)||</value>
     </variable>
-    <variable name="InfoLine_Units_set_Collection">
-        <value condition="Skin.HasSetting(InfoLine.set.EnableCollection)">Collection=Skin.Reset(InfoLine.set.EnableCollection)||</value>
-    </variable>
     <variable name="InfoLine_Units_set_Genre">
         <value condition="Skin.HasSetting(InfoLine.set.EnableGenre)">Genre=Skin.Reset(InfoLine.set.EnableGenre)||Genre=Skin.Reset(InfoLine.set.EnableGenre)||</value>
     </variable>
     <variable name="InfoLine_Units_set_SetCount">
-        <value condition="Skin.HasSetting(InfoLine.set.EnableSetCount)">SetCount=Skin.Reset(InfoLine.set.EnableSetCount)||</value>
+        <value condition="Skin.HasSetting(InfoLine.set.EnableSetCount) + $EXP[Exp_TMDbHelper_IsData]">SetCount=Skin.Reset(InfoLine.set.EnableSetCount)||</value>
     </variable>
     <variable name="InfoLine_Units_set">
-        <value>$VAR[InfoLine_Units_set_Stars]$VAR[InfoLine_Units_set_Premiered]$VAR[InfoLine_Units_set_Year]$VAR[InfoLine_Units_set_MPAA]$VAR[InfoLine_Units_set_Collection]$VAR[InfoLine_Units_set_Genre]$VAR[InfoLine_Units_set_SetCount]</value>
+        <value>$VAR[InfoLine_Units_set_Stars]$VAR[InfoLine_Units_set_Premiered]$VAR[InfoLine_Units_set_Year]$VAR[InfoLine_Units_set_MPAA]$VAR[InfoLine_Units_set_Genre]$VAR[InfoLine_Units_set_SetCount]</value>
     </variable>
     <include name="InfoLine_Count_set">
         <item>
@@ -961,11 +1008,6 @@
         </item>
         <item>
             <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.set.EnableCollection)</visible>
-            <onclick>noop</onclick>
-        </item>
-        <item>
-            <label>1</label>
             <visible>Skin.HasSetting(InfoLine.set.EnableGenre)</visible>
             <onclick>noop</onclick>
         </item>
@@ -976,11 +1018,25 @@
         </item>
         <item>
             <label>1</label>
-            <visible>Skin.HasSetting(InfoLine.set.EnableSetCount)</visible>
+            <visible>Skin.HasSetting(InfoLine.set.EnableSetCount) + $EXP[Exp_TMDbHelper_IsData]</visible>
             <onclick>noop</onclick>
         </item>
     </include>
     <include name="InfoLine_Rows_set">
+        <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">false</property>
+            <visible>!Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.SetBool(Infoline.DisableSource)</onclick>
+        </item>
+        <item>
+            <label>$LOCALIZE[21870]</label>
+            <icon>special://skin/extras/icons/info.png</icon>
+            <property name="disabled">true</property>
+            <visible>Skin.HasSetting(Infoline.DisableSource)</visible>
+            <onclick>Skin.Reset(Infoline.DisableSource)</onclick>
+        </item>
         <item>
             <label>$LOCALIZE[33067] [••]</label>
             <icon>special://skin/extras/icons/star.png</icon>
@@ -1052,20 +1108,6 @@
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=set,reserved=MPAA,room=9,enable_item=Skin.Reset(InfoLine.set.DisableMPAA))</onclick>
         </item>
         <item>
-            <label>$LOCALIZE[31108] [•]</label>
-            <icon>special://skin/extras/icons/layer-group.png</icon>
-            <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.set.EnableCollection)</visible>
-            <onclick>Skin.Reset(InfoLine.set.EnableCollection)</onclick>
-        </item>
-        <item>
-            <label>$LOCALIZE[31108] [•]</label>
-            <icon>special://skin/extras/icons/layer-group.png</icon>
-            <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.set.EnableCollection)]</visible>
-            <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=set,reserved=Collection,room=10,enable_item=Skin.SetBool(InfoLine.set.EnableCollection))</onclick>
-        </item>
-        <item>
             <label>$LOCALIZE[515] [••]</label>
             <icon>special://skin/extras/icons/masks-theater.png</icon>
             <property name="disabled">false</property>
@@ -1083,14 +1125,14 @@
             <label>$LOCALIZE[31253] [•]</label>
             <icon>special://skin/extras/icons/layer-group.png</icon>
             <property name="disabled">false</property>
-            <visible>Skin.HasSetting(InfoLine.set.EnableSetCount)</visible>
+            <visible>Skin.HasSetting(InfoLine.set.EnableSetCount) + $EXP[Exp_TMDbHelper_IsData]</visible>
             <onclick>Skin.Reset(InfoLine.set.EnableSetCount)</onclick>
         </item>
         <item>
             <label>$LOCALIZE[31253] [•]</label>
             <icon>special://skin/extras/icons/layer-group.png</icon>
             <property name="disabled">true</property>
-            <visible>![Skin.HasSetting(InfoLine.set.EnableSetCount)]</visible>
+            <visible>![Skin.HasSetting(InfoLine.set.EnableSetCount)] + $EXP[Exp_TMDbHelper_IsData]</visible>
             <onclick>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-infoline-budget.json,use_rules=True,layout=set,reserved=SetCount,room=10,enable_item=Skin.SetBool(InfoLine.set.EnableSetCount))</onclick>
         </item>
     </include>
@@ -1973,19 +2015,24 @@
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.EnableGenre)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisableDuration)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(InfoLine.tvshow.DisableSeasonCount)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(Infoline.DisableSource)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),tvshow)">Skin.Reset(Infoline.EnableDetailedSource)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisableStars)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisablePremiered)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisableMPAA)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.EnableGenre)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(InfoLine.season.DisableEpisodeCount)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(Infoline.DisableSource)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),season)">Skin.Reset(Infoline.EnableDetailedSource)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.DisableStars)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.EnableYear)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.DisablePremiered)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.DisableMPAA)</onclick>
-        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.EnableCollection)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.EnableGenre)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(InfoLine.set.EnableSetCount)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(Infoline.DisableSource)</onclick>
+        <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),set)">Skin.Reset(Infoline.EnableDetailedSource)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoTags.EnableVideoCodec)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoTags.EnableHDR)</onclick>
         <onclick condition="String.IsEqual(Window(Home).Property(InfoLine.Type),episode)">Skin.Reset(InfoTags.EnableVideoAspect)</onclick>
