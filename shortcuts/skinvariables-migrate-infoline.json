@@ -1,5 +1,5 @@
 {
-    "description": "One-time move of the old global info line settings (Infoline.*, Info.EnablePillboxStyle) to the per-type editor (InfoTags.*, InfoLine.<type>.*). The old settings are left untouched. Run again with: Skin.Reset(InfoLine.Migrated)",
+    "description": "One-time move of the old global info line settings (Infoline.*, Info.EnablePillboxStyle) to the per-type editor (InfoTags.*, InfoLine.<type>.*). Old settings are left untouched, except Infoline.DisableSource, which is cleared for non-pillbox users because it had no effect for them before. Run again with: Skin.Reset(InfoLine.Migrated)",
     "actions": [
         {
             "rules": [
@@ -66,6 +66,7 @@
         {
             "rules": [
                 "Skin.HasSetting(Infoline.EnableGenre)",
+                "!Skin.HasSetting(Infoline.EnableEndsAtTime)",
                 "!Skin.String(Plotline.Movie,Genre)"
             ],
             "value": [
@@ -75,6 +76,7 @@
         {
             "rules": [
                 "Skin.HasSetting(Infoline.EnableGenre)",
+                "!Skin.HasSetting(Infoline.EnableEndsAtTime)",
                 "!Skin.String(Plotline.TVShow,Genre)"
             ],
             "value": [
@@ -84,6 +86,7 @@
         {
             "rules": [
                 "Skin.HasSetting(Infoline.EnableGenre)",
+                "!Skin.HasSetting(Infoline.EnableEndsAtTime)",
                 "!Skin.String(Plotline.TVShow,Genre)"
             ],
             "value": [
@@ -93,6 +96,7 @@
         {
             "rules": [
                 "Skin.HasSetting(Infoline.EnableGenre)",
+                "!Skin.HasSetting(Infoline.EnableEndsAtTime)",
                 "!Skin.String(Plotline.PVR,Genre)"
             ],
             "value": [
@@ -120,8 +124,7 @@
                 "!Skin.HasSetting(Infoline.DisableCollection)"
             ],
             "value": [
-                "Skin.SetBool(InfoLine.movie.EnableCollection)",
-                "Skin.SetBool(InfoLine.set.EnableCollection)"
+                "Skin.SetBool(InfoLine.movie.EnableCollection)"
             ]
         },
         {
@@ -148,6 +151,24 @@
             ],
             "value": [
                 "Skin.SetBool(InfoLine.pvr.EnableMediaProviders)"
+            ]
+        },
+        {
+            "rules": [
+                "Skin.HasSetting(Infoline.EnableEndsAtTime)"
+            ],
+            "value": [
+                "Skin.SetBool(CustomRating.Movies.DisableEndsAtTime)",
+                "Skin.SetBool(CustomRating.TVShows.DisableEndsAtTime)"
+            ]
+        },
+        {
+            "rules": [
+                "!Skin.HasSetting(Info.EnablePillboxStyle)",
+                "Skin.HasSetting(Infoline.DisableSource)"
+            ],
+            "value": [
+                "Skin.Reset(Infoline.DisableSource)"
             ]
         },
         "sleep=0.5",
