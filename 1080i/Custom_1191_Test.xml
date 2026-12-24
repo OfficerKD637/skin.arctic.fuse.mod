@@ -26,6 +26,8 @@
                 <param name="severe_lightning_visible">$EXP[Exp_StartUp_Test_Weather_SevereThunderstorm]</param>
                 <param name="haze_visible">String.IsEqual(Window(1191).Property(SplashTest.Weather),hazy)</param>
                 <param name="dimming_visible">$EXP[Exp_StartUp_Test_Daytime]</param>
+                <param name="glow_visible">$EXP[Exp_StartUp_Test_Twilight]</param>
+                <param name="time_visible">!$EXP[Exp_StartUp_Test_Time_Daytime]</param>
                 <param name="hour">$INFO[Window(1191).Property(SplashTest.Hour)]</param>
                 <param name="sky">$VAR[Image_StartUp_Test_Layer_Sky]</param>
                 <param name="cloud_hour">$VAR[Image_StartUp_Test_Layer_CloudHour]</param>
@@ -39,7 +41,7 @@
 
         <control type="group">
             <animation effect="fade" start="100" end="0" time="400" tween="sine" easing="inout" condition="System.IdleTime(3)">Conditional</animation>
-            <include content="Object_StartUp_Logo">
+            <include content="Object_StartUp_Weather">
                 <param name="weather_visible">true</param>
                 <param name="weather_icon_visible">true</param>
                 <param name="weather_label_visible">true</param>
@@ -48,13 +50,17 @@
                 <param name="weather_label">[B]$VAR[Label_StartUp_Test_Clock][/B]</param>
                 <param name="weather_description">$VAR[Label_StartUp_Test_Weather]</param>
             </include>
-            <include content="Object_StartUp_Selector">
-                <param name="icon">$INFO[ListItem.CurrentItem,special://skin/extras/profiles/Mountains (,).jpg]</param>
-                <param name="onup">52</param>
-                <param name="ondown">52</param>
-                <param name="static_content">true</param>
-                <param name="content_include">Object_StartUp_Test_Selector_Items</param>
-            </include>
+            <control type="group">
+                <include>Animation_StartUp_Offset</include>
+                <include>Object_StartUp_Logo</include>
+                <include content="Object_StartUp_Selector">
+                    <param name="icon">$INFO[ListItem.CurrentItem,special://skin/extras/profiles/Mountains (,).jpg]</param>
+                    <param name="onup">52</param>
+                    <param name="ondown">52</param>
+                    <param name="static_content">true</param>
+                    <param name="content_include">Object_StartUp_Test_Selector_Items</param>
+                </include>
+            </control>
         </control>
     </controls>
 </window>
