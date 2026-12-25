@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1121">
     <defaultcontrol always="true">3</defaultcontrol>
-    <include>Action_PVR_Preview_Onload</include>
+    <include condition="String.IsEqual(Window(1121).Property(CustomDialogPreviewItems),Items_Preview_PVRViews)">Action_PVR_Preview_Onload</include>
     <onload>SetProperty(TMDbHelper.ServicePause,True)</onload>
     <onload condition="!String.IsEmpty(Window(1121).Property(CustomDialogPreviewPreSelect))">AlarmClock(refocus,SetFocus(3,$INFO[Window(1121).Property(CustomDialogPreviewPreSelect)],absolute),00:00,silent)</onload>
     <onunload>ClearProperty(CustomDialogPreviewItems,1121)</onunload>
@@ -48,6 +48,14 @@
             <param name="itemlayout_include">Layout_ViewType</param>
             <param name="icon">$INFO[Container(3).ListItem.Icon]</param>
             <param name="current">!String.IsEmpty(Container(3).ListItem.Property(selected))</param>
+            <param name="resize">false</param>
+        </include>
+        <include content="DialogSelect_Viewtypes" condition="String.IsEqual(Window(1121).Property(CustomDialogPreviewItems),Items_Settings_BackgroundFallback)">
+            <param name="header">$INFO[Window(1121).Property(CustomDialogPreviewTitle)]</param>
+            <param name="include_content">Items_Settings_BackgroundFallback</param>
+            <param name="itemlayout_include">Layout_ViewType</param>
+            <param name="icon">$INFO[Container(3).ListItem.Icon]</param>
+            <param name="current">[![$EXP[Exp_Background_HasStylePack]] + [String.IsEqual(Container(3).ListItem.Property(style),simple) | [String.IsEqual(Container(3).ListItem.Property(style),multi) + !String.IsEmpty(Skin.String(Background.MultiImage))]]] | [$EXP[Exp_Background_HasStylePack] + String.IsEqual(Container(3).ListItem.Property(style),Skin.String(Background.Style))]</param>
             <param name="resize">false</param>
         </include>
 

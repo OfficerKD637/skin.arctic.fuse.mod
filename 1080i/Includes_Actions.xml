@@ -1067,8 +1067,9 @@
         <param name="sourceimage">Art(fanart)</param>
         <definition>
             <onload>SetProperty(TMDbHelper.Blur.SourceImage,$PARAM[sourceimage],Home)</onload>
-            <onload>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-blurfallback.json,use_rules)</onload>
-            <include content="Defs_AutoScroll" condition="!String.IsEmpty(Skin.String(Background.MultiImage))">
+            <!-- TMDb Helper parses $SKINVAR from Blur.Fallback and resolves $VAR[name] later, not at onload -->
+            <onload condition="![!String.IsEmpty(Skin.String(Background.MultiImage)) + String.IsEqual(Background.Style,multi)]">SetProperty(TMDbHelper.Blur.Fallback,$SKINVAR[Image_Blur_Fallback],Home)</onload>
+            <include content="Defs_AutoScroll" condition="!String.IsEmpty(Skin.String(Background.MultiImage)) + String.IsEqual(Background.Style,multi)">
                 <param name="include">Defs_AutoSample_MultiImage</param>
                 <param name="condition">true</param>
             </include>
