@@ -38,7 +38,9 @@
             <icon>special://skin/extras/icons/globe.png</icon>
             <visible>[!String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.base_title))]</visible>
             <onclick>Dialog.Close(contextmenu,true)</onclick>
-            <onclick>runscript(script.wikipedia,wikipedia=$VAR[Dialog_ContextMenu_SideButtons_WikiTitle]$VAR[Dialog_ContextMenu_SideButtons_WikiType])</onclick>
+            <onclick condition="!System.AddonIsEnabled(script.wikipedia) + System.HasAddon(script.wikipedia)">EnableAddon(script.wikipedia)</onclick>
+            <onclick condition="!System.HasAddon(script.wikipedia)">InstallAddon(script.wikipedia)</onclick>
+            <onclick condition="System.AddonIsEnabled(script.wikipedia)">runscript(script.wikipedia,wikipedia=$VAR[Dialog_ContextMenu_SideButtons_WikiTitle]$VAR[Dialog_ContextMenu_SideButtons_WikiType])</onclick>
             <visible>$EXP[Exp_TMDbHelper_IsData]</visible>
         </item>
         <item>

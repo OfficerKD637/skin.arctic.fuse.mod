@@ -1038,7 +1038,9 @@
     </include>
 
     <variable name="Action_OSD_WikiInfo">
-        <value condition="[String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) + ![Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID)) + $EXP[Exp_TMDbHelper_IsData]]] | VideoPlayer.Content(livetv)">runscript(script.wikipedia,wikipedia=$INFO[VideoPlayer.Title])</value>
+        <value condition="!System.AddonIsEnabled(script.wikipedia) + System.HasAddon(script.wikipedia)">EnableAddon(script.wikipedia)</value>
+        <value condition="!System.HasAddon(script.wikipedia)">InstallAddon(script.wikipedia)</value>
+        <value condition="System.AddonIsEnabled(script.wikipedia) + [String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) + ![Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID)) + $EXP[Exp_TMDbHelper_IsData]]] | VideoPlayer.Content(livetv)">runscript(script.wikipedia,wikipedia=$INFO[VideoPlayer.Title])</value>
         <value>RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-closeosd.json,use_rules=True,"command=ActivateWindow(1193)")</value>
     </variable>
 
