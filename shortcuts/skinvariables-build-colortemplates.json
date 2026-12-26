@@ -99,7 +99,27 @@
                     "no_reload"
                 ]
             }
-
+        },
+        {
+            "infolabels": {
+                "previous": "Skin.String(TextureMaker.Palette.{skindir})"
+            },
+            "values": {
+                "palette": ["{color_highlight}-{color_gradient}-{color_progress}-{skinsetting_enablemonochromehighlight}"],
+                "path": ["special://skin/extras/textures/"],
+                "selectbox_thin": ["selectbox_thin={path}selectbox_thin.png"],
+                "scrollv": ["scrollv={path}scrollv.png"],
+                "scrollh": ["scrollh={path}scrollh.png"],
+                "underline": ["underline={path}underline.png"],
+                "box": ["box={path}box.png"],
+                "circle": ["circle={path}circle.png"],
+                "circle_ring": ["circle_ring={path}circle_ring.png"],
+                "menu": ["menu+slicing{{80|40}}={path}menu.png"],
+                "menumain": ["menumain+overlay={path}menumain.png"],
+                "main": ["main={path}main.png"],
+                "loading-spinner": ["loading-spinner={path}loading-spinner.png"],
+                "circlebuttondialog": ["circlebuttondialog={path}circlebutton.png"]
+            }
         }
     ],
     "actions": [
@@ -112,6 +132,18 @@
         "Skin.{skinsetting_invertedselectedtext}({defaultuser_prefix}InvertSelectedText)",
         "Skin.{skinsetting_enablemonochromehighlight}({defaultuser_prefix}EnableMonochromeHighlight)",
         "route=action=buildtemplate&force&no_reload=true&template=textures&color_highlight={color_highlight}&color_gradient={color_gradient}&color_progress={color_progress}&skindir={skindir}",
-        "RunScript(script.texturemaker,bg={color_highlight},fg={color_gradient},alpha=1.0,folder={skindir},selectbox_thin=special://skin/extras/textures/selectbox_thin.png,scrollv=special://skin/extras/textures/scrollv.png,scrollh=special://skin/extras/textures/scrollh.png,underline=special://skin/extras/textures/underline.png,box=special://skin/extras/textures/box.png,circle=special://skin/extras/textures/circle.png,circle_ring=special://skin/extras/textures/circle_ring.png,menu+slicing{{80|40}}=special://skin/extras/textures/menu.png,menumain+overlay=special://skin/extras/textures/menumain.png,main=special://skin/extras/textures/main.png,circlebuttondialog=special://skin/extras/textures/circlebutton.png,{reload_window})"
+        [{
+            "rules": ["{get_values}==true||{palette}!={previous}"],
+            "value": [
+                [
+                    {
+                        "rules": ["{reload}!="],
+                        "value": "Skin.SetString(TextureMaker.Palette.{skindir},{palette})"
+                    },
+                    "Skin.Reset(TextureMaker.Palette.{skindir})"
+                ],
+                "RunScript(script.texturemaker,folder={skindir},fg={color_gradient},bg={color_highlight},{menu},{menumain},{box},{circle},{circle_ring},{loading-spinner},{circlebuttondialog},{main},{underline},{scrollh},{scrollv},{selectbox_thin},{reload_window})"
+            ]
+        }]
     ]
 }
