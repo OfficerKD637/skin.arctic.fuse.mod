@@ -573,4 +573,16 @@
         <value>addons://search/$INFO[Control.GetLabel(6100).index(1)]</value>
     </variable>
 
+    <!-- Position of the current stream in the audio (6206) or subtitle (6207) list. Waits for the list to finish loading so a track change is not read stale.
+         Kodi still reports a current subtitle while subtitles are off, so then there is no position and focus falls back to the top row -->
+    <variable name="Path_OSD_Stream_CurrentPosition">
+        <value condition="!Integer.IsEqual(Container(6206).NumItems,0) + !Container(6206).IsUpdating">plugin://script.skinvariables/?info=get_first_position&amp;container=6206&amp;filter_key=Property(iscurrent)&amp;filter_value=true&amp;reload=$INFO[Container(6206).NumItems]$INFO[Window.Property(UID)]</value>
+        <value condition="!Integer.IsEqual(Container(6207).NumItems,0) + !Container(6207).IsUpdating + VideoPlayer.SubtitlesEnabled">plugin://script.skinvariables/?info=get_first_position&amp;container=6207&amp;filter_key=Property(iscurrent)&amp;filter_value=true&amp;reload=$INFO[Container(6207).NumItems]$INFO[Window.Property(UID)]</value>
+    </variable>
+
+    <!-- View mode and zoom amount for the video list. Empty while the settings dialog is open, so they load again once it closes -->
+    <variable name="Path_OSD_ViewMode">
+        <value condition="!Window.IsVisible(DialogSettings.xml)">plugin://script.skinvariables/?info=get_player_viewmode&amp;reload=$INFO[Window.Property(UID)]</value>
+    </variable>
+
 </includes>

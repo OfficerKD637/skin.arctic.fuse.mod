@@ -5118,4 +5118,139 @@
             </control>
         </definition>
     </include>
+
+    <!-- OSD list row: radio circle and flag for streams or the item's icon, title over the detail, and tags or the item's value on the right.
+         Custom items use label2 for the title, label for the value, and the detail and tags properties.
+         misc: condition that the current stream is switched on (subtitles can be off) -->
+    <include name="Layout_StreamRow">
+        <param name="selected">false</param>
+        <param name="misc">true</param>
+        <definition>
+            <control type="group">
+                <width>$PARAM[item_w]</width>
+                <height>$PARAM[item_h]</height>
+
+                <include content="Object_Control" condition="$PARAM[selected]">
+                    <param name="control">image</param>
+                    <include>Texture_Menu_Highlight_H</include>
+                </include>
+
+                <control type="group">
+                    <left>60</left>
+                    <width>0</width>
+                    <visible>$EXP[Exp_StreamRow_IsStream]</visible>
+                    <include content="Dialog_List_Checkmark" condition="$PARAM[selected]">
+                        <param name="colordiffuse_off">$VAR[ColorSelected]</param>
+                        <param name="colordiffuse_on">$VAR[ColorSelected]</param>
+                        <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
+                    </include>
+                    <include content="Dialog_List_Checkmark" condition="!$PARAM[selected]">
+                        <param name="colordiffuse_off">main_fg_70</param>
+                        <param name="colordiffuse_on">main_fg_100</param>
+                        <param name="selected">[!String.IsEmpty(ListItem.Property(iscurrent)) + $PARAM[misc]]</param>
+                    </include>
+                </control>
+                <control type="image">
+                    <left>90</left>
+                    <centertop>50%</centertop>
+                    <width>60</width>
+                    <height>40</height>
+                    <aspectratio>keep</aspectratio>
+                    <texture fallback="flags/color/language/unk.png">$INFO[ListItem.Property(language),flags/color/language/,.png]</texture>
+                    <visible>$EXP[Exp_StreamRow_IsStream]</visible>
+                </control>
+                <control type="image">
+                    <include condition="$PARAM[selected]">Color_SelectedImage</include>
+                    <left>40</left>
+                    <centertop>50%</centertop>
+                    <width>40</width>
+                    <height>40</height>
+                    <bordersize>-8</bordersize>
+                    <aspectratio>keep</aspectratio>
+                    <colordiffuse>main_fg_100</colordiffuse>
+                    <texture>$INFO[ListItem.Icon]</texture>
+                    <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
+                </control>
+
+                <!-- Custom items have no flag, so their text starts in its space -->
+                <include content="Object_Tags">
+                    <param name="label">$VAR[Label_StreamRow_Tags]</param>
+                    <param name="selected">$PARAM[selected]</param>
+                    <param name="align">right</param>
+                    <left>100</left>
+                    <right>40</right>
+                    <include content="Layout_StreamRow_Text">
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="left">60</param>
+                        <param name="visible">$EXP[Exp_StreamRow_IsStream]</param>
+                        <param name="no_detail">String.IsEmpty(ListItem.Label2)</param>
+                    </include>
+                    <include content="Layout_StreamRow_Text">
+                        <param name="selected">$PARAM[selected]</param>
+                        <param name="visible">!$EXP[Exp_StreamRow_IsStream]</param>
+                        <param name="no_detail">String.IsEmpty(ListItem.Property(detail))</param>
+                    </include>
+                    <control type="label">
+                        <include condition="$PARAM[selected]">Color_SelectedText</include>
+                        <align>right</align>
+                        <aligny>center</aligny>
+                        <font>font_main_bold</font>
+                        <textcolor>main_fg_100</textcolor>
+                        <label>$INFO[ListItem.Label]</label>
+                        <visible>!$EXP[Exp_StreamRow_IsStream]</visible>
+                    </control>
+                </include>
+            </control>
+        </definition>
+    </include>
+
+    <!-- Title over detail, or the title centred when there is no detail. Placed beside the tag and value labels in one group, so Kodi shortens the title or detail only where they meet those right aligned labels -->
+    <include name="Layout_StreamRow_Text">
+        <param name="left">0</param>
+        <definition>
+            <include content="Layout_StreamRow_Title">
+                <param name="selected">$PARAM[selected]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="top">10</param>
+                <param name="height">30</param>
+                <param name="visible">$PARAM[visible] + ![$PARAM[no_detail]]</param>
+            </include>
+            <include content="Layout_StreamRow_Title">
+                <param name="selected">$PARAM[selected]</param>
+                <param name="left">$PARAM[left]</param>
+                <param name="top">0</param>
+                <param name="height">80</param>
+                <param name="visible">$PARAM[visible] + $PARAM[no_detail]</param>
+            </include>
+            <control type="label">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <left>$PARAM[left]</left>
+                <right>0</right>
+                <top>40</top>
+                <height>30</height>
+                <aligny>center</aligny>
+                <font>font_tiny</font>
+                <textcolor>main_fg_70</textcolor>
+                <label>$VAR[Label_StreamRow_Detail]</label>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
+
+    <include name="Layout_StreamRow_Title">
+        <definition>
+            <control type="label">
+                <include condition="$PARAM[selected]">Color_SelectedText</include>
+                <left>$PARAM[left]</left>
+                <right>0</right>
+                <top>$PARAM[top]</top>
+                <height>$PARAM[height]</height>
+                <aligny>center</aligny>
+                <font>font_main_bold</font>
+                <textcolor>main_fg_100</textcolor>
+                <label>$VAR[Label_StreamRow_Title]</label>
+                <visible>$PARAM[visible]</visible>
+            </control>
+        </definition>
+    </include>
 </includes>

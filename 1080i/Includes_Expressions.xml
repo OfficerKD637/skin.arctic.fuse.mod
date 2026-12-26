@@ -370,6 +370,42 @@
 
     <expression name="Exp_OSD_ActiveSlides">[[Window.IsActive(VideoFullScreen.xml) | Window.IsActive(MusicVisualisation.xml)] + !$EXP[Exp_InfoDialogs] + !Window.IsActive(1193)]</expression>
 
+    <expression name="Exp_OSD_StreamCovered">[Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSubtitles.xml) | [Window.IsVisible(DialogSelect.xml) + $EXP[Exp_DialogSelect_Standard]]]</expression>
+
+    <expression name="Exp_DialogSelect_Standard">[!Window.IsActive(12015) + ![Window.IsDialogTopMost(gamevideofilter) | Window.IsDialogTopMost(gamestretchmode) | Window.IsDialogTopMost(gamesaves) | Window.IsDialogTopMost(gamevideorotation) | Window.IsDialogTopMost(ingamesaves)]]</expression>
+
+    <expression name="Exp_OSD_SliderVisible">[Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1149)]</expression>
+
+    <!-- Switching between the info and stream list dialogs: buttons 6005-6008 open them once the previous one has closed -->
+    <expression name="Exp_OSD_ListSwitch">Integer.IsGreater(Window(Home).Property(OSD.FocusOnClose),6004)</expression>
+
+    <!-- Where Kodi's video renderer can change brightness and contrast. Kodi also counts Android and webOS as Linux, and their hardware renderers can not.
+         On Linux neither can direct hardware output, which is only used with the drm_prime decoders -->
+    <expression name="Exp_OSD_HasPictureAdjustment">[System.Platform.Windows | System.Platform.Darwin | [System.Platform.Linux + !System.Platform.Android + !System.Platform.WebOS + !String.Contains(Player.Process(videodecoder),drm_prime)]]</expression>
+
+    <expression name="Exp_StreamRow_IsStream">!String.IsEmpty(ListItem.Property(isfolder))</expression>
+
+    <expression name="Exp_PlayerProcess_Deinterlacing">[!String.IsEmpty(Player.Process(deintmethod)) + !String.IsEqual(Player.Process(deintmethod),none) + !String.IsEqual(Player.Process(deintmethod),unknown)]</expression>
+
+    <expression name="Exp_PlayerProcess_Lossless">[String.Contains(VideoPlayer.AudioCodec,truehd) | String.Contains(VideoPlayer.AudioCodec,dtshd_ma) | String.Contains(VideoPlayer.AudioCodec,flac) | String.Contains(VideoPlayer.AudioCodec,alac) | String.Contains(VideoPlayer.AudioCodec,pcm) | String.Contains(VideoPlayer.AudioCodec,mlp) | String.Contains(VideoPlayer.AudioCodec,wavpack)]</expression>
+
+    <expression name="Exp_DialogSlider_AudioDelay">String.IsEqual(Control.GetLabel(10),$LOCALIZE[297])</expression>
+    <expression name="Exp_DialogSlider_SubtitleDelay">String.IsEqual(Control.GetLabel(10),$LOCALIZE[22006])</expression>
+    <expression name="Exp_DialogSlider_Delay">[$EXP[Exp_DialogSlider_AudioDelay] | $EXP[Exp_DialogSlider_SubtitleDelay]]</expression>
+    <expression name="Exp_DialogSlider_Sharpness">String.IsEqual(Control.GetLabel(10),$LOCALIZE[16313])</expression>
+    <expression name="Exp_DialogSlider_VerticalShift">String.IsEqual(Control.GetLabel(10),$LOCALIZE[225])</expression>
+    <expression name="Exp_DialogSlider_Zoom">[String.IsEqual(Control.GetLabel(10),$LOCALIZE[216]) | String.IsEqual(Control.GetLabel(10),$LOCALIZE[217])]</expression>
+    <expression name="Exp_DialogSlider_Adjustment">[String.IsEqual(Control.GetLabel(10),$LOCALIZE[464]) | String.IsEqual(Control.GetLabel(10),$LOCALIZE[465]) | String.IsEqual(Control.GetLabel(10),$LOCALIZE[466]) | String.IsEqual(Control.GetLabel(10),$LOCALIZE[471]) | String.IsEqual(Control.GetLabel(10),$LOCALIZE[472])]</expression>
+    <expression name="Exp_DialogSlider_NoiseReduction">String.IsEqual(Control.GetLabel(10),$LOCALIZE[16312])</expression>
+    <expression name="Exp_DialogSlider_VolumeAmp">String.IsEqual(Control.GetLabel(10),$LOCALIZE[660])</expression>
+    <expression name="Exp_DialogSlider_ToneMap">String.IsEqual(Control.GetLabel(10),$LOCALIZE[36556])</expression>
+    <expression name="Exp_DialogSlider_CentreScale">[$EXP[Exp_DialogSlider_Delay] | $EXP[Exp_DialogSlider_Sharpness] | $EXP[Exp_DialogSlider_VerticalShift]]</expression>
+    <expression name="Exp_DialogSlider_LeftScale">[$EXP[Exp_DialogSlider_Adjustment] | $EXP[Exp_DialogSlider_NoiseReduction] | $EXP[Exp_DialogSlider_VolumeAmp] | $EXP[Exp_DialogSlider_ToneMap]]</expression>
+    <expression name="Exp_DialogSlider_Ruler">[$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom] | $EXP[Exp_DialogSlider_LeftScale]]</expression>
+    <expression name="Exp_DialogSlider_RulerDecimal">[[!Window.IsVisible(1149) + [$EXP[Exp_DialogSlider_CentreScale] | $EXP[Exp_DialogSlider_Zoom]]] | [Window.IsVisible(1149) + Player.TempoEnabled]]</expression>
+    <expression name="Exp_DialogSlider_RulerSpeed">[[!Window.IsVisible(1149) + $EXP[Exp_DialogSlider_LeftScale]] | [Window.IsVisible(1149) + !Player.TempoEnabled]]</expression>
+    <expression name="Exp_OSD_ListDialog">[Window.IsVisible(1145) | Window.IsVisible(1146) | Window.IsVisible(1147) | Window.IsVisible(1148) | Window.IsActive(DialogPlayerProcessInfo.xml) | $EXP[Exp_OSD_ListSwitch]]</expression>
+
     <!-- ==== -->
     <!-- Misc -->
     <!-- ==== -->

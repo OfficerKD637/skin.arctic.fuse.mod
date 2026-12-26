@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window>
-    <defaultcontrol always="true">5</defaultcontrol>
+    <defaultcontrol always="true">6211</defaultcontrol>
+    <!-- Start on the section of the row clicked in the OSD info list, or on audio when there is no video.
+         Kodi checks every onload condition before running any of them, so the property can be cleared here -->
+    <onload condition="!String.IsEmpty(Window(Home).Property(PlayerProcess.Focus))">SetFocus($INFO[Window(Home).Property(PlayerProcess.Focus)])</onload>
+    <onload condition="String.IsEmpty(Window(Home).Property(PlayerProcess.Focus)) + !Player.HasVideo">SetFocus(6212)</onload>
+    <onload>ClearProperty(PlayerProcess.Focus,Home)</onload>
+    <onload>CancelAlarm(osd_timeout,true)</onload>
+    <!-- Same fades as DialogSeekBar, so both open and close together. Opening is delayed when the OSD info list has to fade out first -->
+    <animation effect="fade" start="0" end="100" time="300" delay="200" condition="Window.IsVisible(1145)">WindowOpen</animation>
+    <animation effect="fade" start="0" end="100" time="300" condition="!Window.IsVisible(1145)">WindowOpen</animation>
+    <animation effect="fade" start="100" end="0" time="300">WindowClose</animation>
     <controls>
-        <include content="Dialog_PictureInfo">
-            <param name="header">[CAPITALIZE]$LOCALIZE[10116][/CAPITALIZE]</param>
-            <param name="include_items">Items_DialogCustom_ProcessInfo</param>
-            <param name="include_picture">Dialog_PictureInfo_Video</param>
-            <param name="dialog_size">Dimension_DialogMainMenu</param>
-            <param name="dialog_right">1280</param>
-            <param name="itemline">$INFO[Player.FileNameAndPath]</param>
-            <param name="include_itemline">!String.IsEmpty(Player.FileNameAndPath)</param>
-            <param name="include_codecs">true</param>
+        <include content="OSD_BackgroundFade_Right">
+            <param name="width">840</param>
         </include>
+        <control type="group">
+            <visible>!Window.IsActive(1141)</visible>
+            <visible>!$EXP[Exp_Dialog_TinyPPI_IsVisible]</visible>
+            <include>Animation_OSD_Dialog_VisibleChange</include>
+            <left>view_pad</left>
+            <right>view_pad</right>
+            <include>Process_Details</include>
+        </control>
     </controls>
 </window>

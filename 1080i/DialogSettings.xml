@@ -75,11 +75,13 @@
         </include>
 
         <include content="Dialog_Dim_Overlay">
-            <param name="visible">!Window.IsVisible(DialogSlider.xml)</param>
+            <param name="visible">!Window.IsVisible(DialogSlider.xml) + String.IsEmpty(Window(Home).Property(SkinVariables.SettingSlider))</param>
         </include>
 
         <control type="group">
             <visible>!Window.IsVisible(DialogSlider.xml)</visible>
+            <!-- Faded, not hidden: the setting must stay focusable for SkinVariables -->
+            <animation effect="fade" start="100" end="0" time="0" condition="!String.IsEmpty(Window(Home).Property(SkinVariables.SettingSlider))">Conditional</animation>
             <include>Dimension_DialogHugeMenu</include>
             <include>Animation_BounceIn_Dialog</include>
             <include content="Dialog_Background_Panel">

@@ -9,6 +9,7 @@
     <onload>SetProperty(UID,$ESCINFO[Player.Title]$INFO[Player.Time(ss)],1146)</onload>
     <onload>SetProperty(UID,$ESCINFO[Player.Title]$INFO[Player.Time(ss)],1147)</onload>
     <onload condition="Skin.String(TMDbHelper.EnablePVR,Detailed) + $EXP[Exp_TMDbHelper_IsData] + !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))">SetProperty(TMDbHelper.WidgetContainer,3300)</onload>
+    <onunload>Dialog.Close(1149)</onunload>
     <controls>
 
         <include content="Object_Hidden_List" condition="Skin.String(TMDbHelper.EnablePVR,Detailed) + $EXP[Exp_TMDbHelper_IsData]">
@@ -20,8 +21,6 @@
             <include>OSD_HideControls</include>
 
             <control type="group">
-                <visible>!Window.IsActive(DialogPlayerProcessInfo.xml)</visible>
-                <visible>!Window.IsVisible(DialogSlider.xml)</visible>
                 <visible>!$EXP[Exp_Dialog_TinyPPI_IsVisible]</visible>
 
                 <control type="group">
@@ -78,7 +77,9 @@
 
                         <!-- Button 3 -->
                         <control type="button" id="6003">
-                            <include>Defs_OSD_Button</include>
+                            <include content="Defs_OSD_Button">
+                                <param name="hidden">Window.IsVisible(1143)</param>
+                            </include>
                             <onclick condition="VideoPlayer.Content(livetv)">PVR.ToggleRecordPlayingChannel</onclick>
                             <onclick condition="!VideoPlayer.Content(livetv)">$VAR[Action_OSD_SkipNext]</onclick>
                             <onfocus condition="!VideoPlayer.Content(livetv) + Integer.IsLess(Player.TimeRemaining(mins),10)">ActivateWindow(1143)</onfocus>
@@ -90,6 +91,7 @@
                         <include content="OSD_Button_Icon_Overlay" condition="!VideoPlayer.Content(livetv)">
                             <param name="icon">$VAR[Image_OSD_SkipNext]</param>
                             <param name="id">6003</param>
+                            <param name="hidden">Window.IsVisible(1143)</param>
                             <param name="groupid">6103</param>
                             <param name="itemgap">osd_itemgap</param>
                         </include>
@@ -130,7 +132,9 @@
 
                         <!-- Button 5 -->
                         <control type="button" id="6005">
-                            <include>Defs_OSD_Button</include>
+                            <include content="Defs_OSD_Button">
+                                <param name="hidden">Window.IsVisible(1145)</param>
+                            </include>
                             <onup>ActivateWindow(1145)</onup>
                             <onfocus>ActivateWindow(1145)</onfocus>
                             <onclick>$VAR[Action_OSD_WikiInfo]</onclick>
@@ -140,13 +144,16 @@
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/info2.png</param>
                             <param name="id">6005</param>
+                            <param name="hidden">Window.IsVisible(1145)</param>
                             <param name="groupid">6105</param>
                             <param name="itemgap">osd_itemgap</param>
                         </include>
 
                         <!-- Button 6 -->
                         <control type="button" id="6006">
-                            <include>Defs_OSD_Button</include>
+                            <include content="Defs_OSD_Button">
+                                <param name="hidden">Window.IsVisible(1146)</param>
+                            </include>
                             <label>$INFO[VideoPlayer.AudioLanguage,[UPPERCASE],[/UPPERCASE]]</label>
                             <onclick>ActivateWindow(osdaudiosettings)</onclick>
                             <onup>ActivateWindow(1146)</onup>
@@ -156,6 +163,7 @@
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/volume.png</param>
                             <param name="id">6006</param>
+                            <param name="hidden">Window.IsVisible(1146)</param>
                             <param name="groupid">6106</param>
                             <param name="itemgap">osd_itemgap</param>
                             <param name="iconoffset_condition">!String.IsEmpty(VideoPlayer.AudioLanguage)</param>
@@ -163,7 +171,9 @@
 
                         <!-- Button 7 -->
                         <control type="button" id="6007">
-                            <include>Defs_OSD_Button</include>
+                            <include content="Defs_OSD_Button">
+                                <param name="hidden">Window.IsVisible(1147)</param>
+                            </include>
                             <label>$VAR[Label_OSD_SubtitlesLanguage]</label>
                             <onclick>ActivateWindow(osdsubtitlesettings)</onclick>
                             <onup>ActivateWindow(1147)</onup>
@@ -173,6 +183,7 @@
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/quote.png</param>
                             <param name="id">6007</param>
+                            <param name="hidden">Window.IsVisible(1147)</param>
                             <param name="groupid">6107</param>
                             <param name="itemgap">osd_itemgap</param>
                             <param name="iconoffset_condition">[VideoPlayer.SubtitlesEnabled + !String.IsEmpty(VideoPlayer.SubtitlesLanguage)]</param>
@@ -180,7 +191,9 @@
 
                         <!-- Button 8 -->
                         <control type="button" id="6008">
-                            <include>Defs_OSD_Button</include>
+                            <include content="Defs_OSD_Button">
+                                <param name="hidden">Window.IsVisible(1148)</param>
+                            </include>
                             <onclick>ActivateWindow(osdvideosettings)</onclick>
                             <onup>ActivateWindow(1148)</onup>
                             <onfocus>ActivateWindow(1148)</onfocus>
@@ -189,6 +202,7 @@
                         <include content="OSD_Button_Icon_Overlay">
                             <param name="icon">special://skin/extras/icons/video.png</param>
                             <param name="id">6008</param>
+                            <param name="hidden">Window.IsVisible(1148)</param>
                             <param name="groupid">6108</param>
                             <param name="itemgap">osd_itemgap</param>
                         </include>
@@ -211,6 +225,7 @@
                         <midtexture />
                         <info>Player.Progress</info>
                         <visible>Control.HasFocus(8200)</visible>
+                        <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                         <visible>!Pvr.IsPlayingTv</visible>
                     </control>
                     <control type="progress">
@@ -220,6 +235,7 @@
                         <midtexture />
                         <info>PVR.EpgEventProgress</info>
                         <visible>Control.HasFocus(8200)</visible>
+                        <visible>!$EXP[Exp_OSD_SliderVisible]</visible>
                         <visible>Pvr.IsPlayingTv</visible>
                     </control>
                     <control type="slider" id="8200">
@@ -228,6 +244,7 @@
                         <texturesliderbar />
                         <textureslidernib />
                         <textureslidernibfocus />
+                        <onup>ActivateWindow(1149)</onup>
                         <ondown>6091</ondown>
                     </control>
                 </control>
