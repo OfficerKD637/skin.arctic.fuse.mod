@@ -2760,6 +2760,7 @@
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
+                <visible>![String.IsEqual($PARAM[source].DBType,genre) | String.IsEqual($PARAM[source].DBType,actor) | String.IsEqual($PARAM[source].DBType,director) | String.IsEqual($PARAM[source].DBType,writer) | String.IsEqual($PARAM[source].DBType,country) | String.IsEqual($PARAM[source].DBType,studio) | String.IsEqual($PARAM[source].DBType,tag) | String.IsEqual($PARAM[source].DBType,year)]</visible>
                 <control type="grouplist" id="$PARAM[grouplistid]">
                     <hitrect x="0" y="0" w="0" h="0" />
                     <height>80</height>
@@ -5397,6 +5398,7 @@
 
     <include name="Info_Panel_Biography">
         <param name="listitem">ListItem</param>
+        <param name="service">ListItem</param>
         <definition>
             <control type="group">
                 <visible>$PARAM[visible]</visible>
@@ -5413,6 +5415,20 @@
                     <param name="colordiffuse">$PARAM[colordiffuse]</param>
                     <param name="plotwidth">$PARAM[plotwidth]</param>
                     <param name="visible">String.IsEmpty($PARAM[container]$PARAM[listitem].Property(biography))</param>
+                    <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
+                </include>
+                <include content="Info_Panel_Textbox_Item" condition="$EXP[Exp_TMDbHelper_IsData]">
+                    <param name="plotlabel">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].biography)]</param>
+                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    <param name="plotwidth">$PARAM[plotwidth]</param>
+                    <param name="visible">String.IsEmpty($PARAM[container]$PARAM[listitem].Property(biography)) + String.IsEmpty($PARAM[container]$PARAM[listitem].Plot) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].biography))</param>
+                    <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
+                </include>
+                <include content="Info_Panel_Textbox_Item" condition="$EXP[Exp_TMDbHelper_IsData]">
+                    <param name="plotlabel">$INFO[Window(Home).Property(TMDbHelper.$PARAM[service].Plot)]</param>
+                    <param name="colordiffuse">$PARAM[colordiffuse]</param>
+                    <param name="plotwidth">$PARAM[plotwidth]</param>
+                    <param name="visible">String.IsEmpty($PARAM[container]$PARAM[listitem].Property(biography)) + String.IsEmpty($PARAM[container]$PARAM[listitem].Plot) + String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].biography)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.$PARAM[service].biography))</param>
                     <param name="plotbox_scroll">$PARAM[plotbox_scroll]</param>
                 </include>
             </control>
@@ -5484,6 +5500,7 @@
         <include content="Info_Panel_Biography">
             <param name="container">$PARAM[container]</param>
             <param name="listitem">$PARAM[listitem]</param>
+            <param name="service">$PARAM[service]</param>
             <param name="colordiffuse">$PARAM[colordiffuse]</param>
             <param name="plotwidth">$PARAM[plotwidth]</param>
             <param name="biography_height">$PARAM[biography_height]</param>
@@ -5574,7 +5591,7 @@
                         <param name="plotautoheight">$PARAM[plotautoheight]</param>
                         <param name="is_special">$PARAM[is_special]</param>
                         <param name="ratings">$PARAM[ratings]</param>
-                        <param name="is_person">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,director) | String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
+                        <param name="is_person">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,actor) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,director) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,writer) | String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person)]</param>
                     </include>
 
                 </control>
