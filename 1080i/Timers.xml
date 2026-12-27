@@ -62,7 +62,7 @@
         <name>osd_autoclose</name>
         <description>Close the OSD after OSD_Timeout seconds without input. Input and dialogs that pause auto close reset the countdown.</description>
         <start reset="true">[Window.IsVisible(videoosd) | Window.IsVisible(musicosd)] + !String.IsEmpty(Skin.String(OSD_Timeout))</start>
-        <reset>!System.IdleTime(1) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(1118) | Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(DialogFullScreenInfo.xml) | Window.IsVisible(videobookmarks) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(1142) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels)</reset>
+        <reset>!System.IdleTime(1) | Window.IsVisible(DialogSettings.xml) | Window.IsVisible(DialogSelect.xml) | Window.IsVisible(1118) | Window.IsVisible(DialogSubtitles.xml) | Window.IsVisible(DialogSlider.xml) | Window.IsVisible(1149) | Window.IsVisible(DialogPlayerProcessInfo.xml) | Window.IsVisible(DialogFullScreenInfo.xml) | Window.IsVisible(videobookmarks) | Window.IsVisible(1140) | Window.IsVisible(1141) | Window.IsVisible(1142) | Window.IsVisible(pvrosdguide) | Window.IsVisible(pvrosdchannels)</reset>
         <stop>[!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)] | String.IsEmpty(Skin.String(OSD_Timeout)) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),Skin.String(OSD_Timeout))</stop>
         <onstop condition="!String.IsEmpty(Skin.String(OSD_Timeout)) + Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(osd_autoclose),Skin.String(OSD_Timeout))">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-closeosd.json,use_rules=True)</onstop>
     </timer>
@@ -95,5 +95,13 @@
         <start reset="true">Window.IsActive(weather) + Weather.IsFetched + String.IsEqual(Weather.Plugin,weather.ozweather) + !String.IsEqual(Control.GetLabel(8053),Window(weather).Property(Weather.Trend.Radar.Source))</start>
         <stop>!Window.IsActive(weather) | !Weather.IsFetched | !String.IsEqual(Weather.Plugin,weather.ozweather) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(weather_trend_radar),1)</stop>
         <onstop condition="Window.IsActive(weather) + Weather.IsFetched + String.IsEqual(Weather.Plugin,weather.ozweather)">RunScript(script.skinvariables,run_executebuiltin=special://skin/shortcuts/builtins/skinvariables-weather-trend-radar.json,use_rules=True)</onstop>
+    </timer>
+    <timer>
+        <name>splashtest_autotime</name>
+        <description>Advance the splash preview by one hour every three seconds.</description>
+        <!-- Timers are loaded directly, without the includes expression expansion pass. -->
+        <start reset="true">Window.IsVisible(1191) + String.IsEqual(Window(1191).Property(SplashTest.AutoTime),true)</start>
+        <stop>!Window.IsVisible(1191) | !String.IsEqual(Window(1191).Property(SplashTest.AutoTime),true) | Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(splashtest_autotime),3)</stop>
+        <onstop condition="Window.IsVisible(1191) + String.IsEqual(Window(1191).Property(SplashTest.AutoTime),true)">SetProperty(SplashTest.Hour,$VAR[Value_StartUp_Test_NextHour],1191)</onstop>
     </timer>
 </timers>
