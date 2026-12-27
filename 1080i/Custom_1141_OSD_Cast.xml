@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <window type="dialog" id="1141">
     <zorder>0</zorder>
-    <defaultcontrol always="true">3</defaultcontrol>
+    <defaultcontrol always="true">6500</defaultcontrol>
     <onload>ClearProperty(TMDb_ID,1141)</onload>
     <onload>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onload>
     <onload condition="String.IsEmpty(Skin.String(VideoOSD.PersonCredits.SortKey))">Skin.SetString(VideoOSD.PersonCredits.SortKey,popular)</onload>
@@ -16,15 +16,90 @@
             <control type="group">
                 <include>OSD_Info_Dimensions</include>
 
-                <include content="OSD_Info_Viewline">
-                    <param name="label">[CAPITALIZE]$INFO[Skin.String(VideoOSD.PersonCredits.CastCrew)][/CAPITALIZE]$VAR[Label_OSD_Title, (,)]</param>
-                    <param name="visible">!Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6539)</param>
-                </include>
+                <!-- Selector -->
+                <control type="group">
+                    <left>60</left>
+                    <top>-650</top>
+                    <!-- Cast / Crew -->
+                    <include content="Categories_Selector">
+                        <param name="id">6500</param>
+                        <param name="font">font_mini_bold</param>
+                        <param name="hitrect_x">0</param>
+                        <param name="hitrect_y">0</param>
+                        <param name="hitrect_w">1080</param>
+                        <param name="hitrect_h">120</param>
+                        <visible>!Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6539)</visible>
+                        <onup>PreviousMenu</onup>
+                        <ondown>6501</ondown>
+                        <content>
+                            <item>
+                                <label>$LOCALIZE[206]</label>
+                                <icon>special://skin/extras/icons/person.png</icon>
+                                <property name="info">cast</property>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[31050]</label>
+                                <icon>special://skin/extras/icons/clapperboard.png</icon>
+                                <property name="info">crew</property>
+                            </item>
+                        </content>
+                    </include>
 
-                <include content="OSD_Info_Viewline">
-                    <param name="label">[CAPITALIZE]$INFO[Container(6501).ListItem.Label]$INFO[Skin.String(VideoOSD.PersonCredits.WidgetInfo), [COLOR=main_fg_30]&gt;[/COLOR] ,][/CAPITALIZE]</param>
-                    <param name="visible">Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6539)</param>
-                </include>
+                    <!-- Films / TV Shows / Production -->
+                    <include content="Categories_Selector">
+                        <param name="id">6503</param>
+                        <param name="font">font_mini_bold</param>
+                        <param name="hitrect_x">0</param>
+                        <param name="hitrect_y">0</param>
+                        <param name="hitrect_w">1080</param>
+                        <param name="hitrect_h">120</param>
+                        <visible>Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6539)</visible>
+                        <onup>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onup>
+                        <onup>6501</onup>
+                        <onback>6501</onback>
+                        <onback>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onback>
+                        <ondown>6539</ondown>
+                        <content>
+                            <item>
+                                <label>$LOCALIZE[20342]</label>
+                                <icon>special://skin/extras/icons/film.png</icon>
+                                <property name="info">stars_in_movies</property>
+                                <visible>![Control.HasFocus(6503) + String.IsEqual(ListItem.Property(info),stars_in_movies)]</visible>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[20342]$INFO[Skin.String(VideoOSD.PersonCredits.SortKey), [COLOR=main_fg_30]&gt;[/COLOR] $LOCALIZE[31016]: [CAPITALIZE],[/CAPITALIZE]]</label>
+                                <icon>special://skin/extras/icons/film.png</icon>
+                                <property name="info">stars_in_movies</property>
+                                <visible>Control.HasFocus(6503) + String.IsEqual(ListItem.Property(info),stars_in_movies)</visible>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,popular)">Skin.SetString(VideoOSD.PersonCredits.SortKey,date)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,date)">Skin.SetString(VideoOSD.PersonCredits.SortKey,rating)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,rating)">Skin.SetString(VideoOSD.PersonCredits.SortKey,votes)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,votes)">Skin.SetString(VideoOSD.PersonCredits.SortKey,popular)</onclick>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[20343]</label>
+                                <icon>special://skin/extras/icons/tv.png</icon>
+                                <property name="info">stars_in_tvshows</property>
+                                <visible>![Control.HasFocus(6503) + String.IsEqual(ListItem.Property(info),stars_in_tvshows)]</visible>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[20343]$INFO[Skin.String(VideoOSD.PersonCredits.SortKey), [COLOR=main_fg_30]&gt;[/COLOR] $LOCALIZE[31016]: [CAPITALIZE],[/CAPITALIZE]]</label>
+                                <icon>special://skin/extras/icons/tv.png</icon>
+                                <property name="info">stars_in_tvshows</property>
+                                <visible>Control.HasFocus(6503) + String.IsEqual(ListItem.Property(info),stars_in_tvshows)</visible>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,popular)">Skin.SetString(VideoOSD.PersonCredits.SortKey,date)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,date)">Skin.SetString(VideoOSD.PersonCredits.SortKey,rating)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,rating)">Skin.SetString(VideoOSD.PersonCredits.SortKey,votes)</onclick>
+                                <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,votes)">Skin.SetString(VideoOSD.PersonCredits.SortKey,popular)</onclick>
+                            </item>
+                            <item>
+                                <label>$LOCALIZE[31383]</label>
+                                <icon>special://skin/extras/icons/clapperboard.png</icon>
+                                <property name="info">crew_in_both</property>
+                            </item>
+                        </content>
+                    </include>
+                </control>
 
                 <!-- Cast Icon -->
                 <include content="OSD_Info_Tray">
@@ -44,9 +119,9 @@
 
                     <onfocus>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onfocus>
 
-                    <onup>4100</onup>
+                    <onup>6500</onup>
                     <onback>SetFocus(6501,0,absolute)</onback>
-                    <onback>4100</onback>
+                    <onback>6500</onback>
 
                     <ondown condition="Skin.String(VideoOSD.PersonCredits.CastCrew,cast)">Skin.SetString(VideoOSD.PersonCredits.WidgetInfo,films)</ondown>
                     <ondown condition="Skin.String(VideoOSD.PersonCredits.CastCrew,crew)">Skin.SetString(VideoOSD.PersonCredits.WidgetInfo,crew)</ondown>
@@ -74,13 +149,13 @@
                     <param name="detailed">true</param>
                     <include>OSD_List_Dimensions</include>
 
-                    <onup>4000</onup>
+                    <onup>6503</onup>
 
                     <onfocus>SetProperty(TMDb_ID,$INFO[Container(6501).ListItem.UniqueID(tmdb)],1141)</onfocus>
                     <onfocus>SetProperty(TMDbHelper.WidgetContainer,6539,1141)</onfocus>
 
                     <onback>SetFocus(6539,0,absolute)</onback>
-                    <onback>4000</onback>
+                    <onback>6503</onback>
 
                     <include>Animation_OSD_Dialog_VisibleChange</include>
 
@@ -95,7 +170,7 @@
                     <onclick condition="!String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046]) + !Player.Paused">Pause</onclick>
                     <onclick condition="!String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">Action(info)</onclick>
 
-                    <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">SetFocus(4001)</onclick>
+                    <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">SetFocus(6503)</onclick>
                     <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">Action(Select)</onclick>
 
                     <content>$VAR[Path_VideoOSD_PersonCredits]</content>
@@ -116,13 +191,13 @@
                     <param name="detailed">true</param>
                     <include>OSD_List_Dimensions</include>
 
-                    <onup>4000</onup>
+                    <onup>6503</onup>
 
                     <onfocus>SetProperty(TMDb_ID,$INFO[Container(6501).ListItem.UniqueID(tmdb)],1141)</onfocus>
                     <onfocus>SetProperty(TMDbHelper.WidgetContainer,6539,1141)</onfocus>
 
                     <onback>SetFocus(6539,0,absolute)</onback>
-                    <onback>4000</onback>
+                    <onback>6503</onback>
 
                     <include>Animation_OSD_Dialog_VisibleChange</include>
 
@@ -137,7 +212,7 @@
                     <onclick condition="!String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046]) + !Player.Paused">Pause</onclick>
                     <onclick condition="!String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">Action(info)</onclick>
 
-                    <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">SetFocus(4001)</onclick>
+                    <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">SetFocus(6503)</onclick>
                     <onclick condition="String.IsEqual(Container(6539).ListItem.Label,$LOCALIZE[31046])">Action(Select)</onclick>
 
                     <content>$VAR[Path_VideoOSD_PersonCredits]</content>
@@ -150,74 +225,6 @@
                         </item>
                     </content>
                 </include>
-
-
-                <control type="grouplist" id="4000">
-                    <top>-290</top>
-                    <itemgap>0</itemgap>
-                    <orientation>horizontal</orientation>
-                    <left>30</left>
-
-                    <visible>Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6539)</visible>
-
-                    <onup>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onup>
-                    <onup>SetFocus(6501)</onup>
-
-                    <onback>6501</onback>
-                    <onback>SetProperty(TMDbHelper.WidgetContainer,6501,1141)</onback>
-
-                    <ondown>6539</ondown>
-
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">$VAR[Image_VideoOSD_PersonCredits]</param>
-                        <param name="visible">true</param>
-                        <param name="id">01</param>
-                        <param name="groupid">4001</param>
-                        <param name="label">[CAPITALIZE]$INFO[Skin.String(VideoOSD.PersonCredits.WidgetInfo)][/CAPITALIZE]</param>
-                        <param name="include_hintlabel">true</param>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,films)">Skin.SetString(VideoOSD.PersonCredits.WidgetInfo,shows)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,shows)">Skin.SetString(VideoOSD.PersonCredits.WidgetInfo,crew)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.WidgetInfo,crew)">Skin.SetString(VideoOSD.PersonCredits.WidgetInfo,films)</onclick>
-                    </include>
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">special://skin/extras/icons/arrow-updown-short-wide.png</param>
-                        <param name="visible">[Skin.String(VideoOSD.PersonCredits.WidgetInfo,films) | Skin.String(VideoOSD.PersonCredits.WidgetInfo,shows)]</param>
-                        <param name="id">02</param>
-                        <param name="groupid">4002</param>
-                        <param name="label">[CAPITALIZE]$INFO[Skin.String(VideoOSD.PersonCredits.SortKey)][/CAPITALIZE]</param>
-                        <param name="include_hintlabel">true</param>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,popular)">Skin.SetString(VideoOSD.PersonCredits.SortKey,date)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,date)">Skin.SetString(VideoOSD.PersonCredits.SortKey,rating)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,rating)">Skin.SetString(VideoOSD.PersonCredits.SortKey,votes)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.SortKey,votes)">Skin.SetString(VideoOSD.PersonCredits.SortKey,popular)</onclick>
-                    </include>
-                </control>
-
-                <control type="grouplist" id="4100">
-                    <top>-290</top>
-                    <itemgap>0</itemgap>
-                    <orientation>horizontal</orientation>
-                    <left>30</left>
-
-                    <visible>Integer.IsEqual(Window.Property(TMDbHelper.WidgetContainer),6501)</visible>
-
-                    <onup>PreviousMenu</onup>
-                    <ondown>6501</ondown>
-
-                    <include content="DialogInfo_Button">
-                        <param name="vertical">false</param>
-                        <param name="icon">special://skin/extras/icons/starring.png</param>
-                        <param name="visible">true</param>
-                        <param name="id">03</param>
-                        <param name="groupid">4003</param>
-                        <param name="label">[CAPITALIZE]$INFO[Skin.String(VideoOSD.PersonCredits.CastCrew)][/CAPITALIZE]</param>
-                        <param name="include_hintlabel">true</param>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.CastCrew,cast)">Skin.SetString(VideoOSD.PersonCredits.CastCrew,crew)</onclick>
-                        <onclick condition="Skin.String(VideoOSD.PersonCredits.CastCrew,crew)">Skin.SetString(VideoOSD.PersonCredits.CastCrew,cast)</onclick>
-                    </include>
-                </control>
             </control>
 
             <control type="group">
