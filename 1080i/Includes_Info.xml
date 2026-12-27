@@ -786,17 +786,19 @@
             <include content="Info_Line_Ratings_Object" condition="!Skin.String(CustomStatus.DateStyle,Long)">
                 <param name="icon">$VAR[Image_$PARAM[service]_Status]</param>
                 <param name="label">$VAR[Label_$PARAM[service]_Status]$VAR[Label_$PARAM[service]_StatusDate_Short, ,]</param>
-                <param name="visible">[$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]ListItem.ChannelName)]] + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]]] + !String.IsEmpty($PARAM[status])</param>
+                <param name="visible">[$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)]] + !String.IsEmpty($PARAM[status])</param>
             </include>
             <include content="Info_Line_Ratings_Object" condition="Skin.String(CustomStatus.DateStyle,Long)">
                 <param name="icon">$VAR[Image_$PARAM[service]_Status]</param>
                 <param name="label">$VAR[Label_$PARAM[service]_Status]$VAR[Label_$PARAM[service]_StatusDate_Long, ,]</param>
-                <param name="visible">[$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season) | [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]ListItem.ChannelName)]] + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]]] + !String.IsEmpty($PARAM[status])</param>
+                <param name="visible">[$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)]] + !String.IsEmpty($PARAM[status])</param>
             </include>
         </definition>
     </include>
 
     <include name="Info_Line_Rating_EndTime_Item">
+        <param name="override_movie">false</param>
+        <param name="override_tvshow">false</param>
         <param name="visible_special">true</param>
         <param name="listitem">ListItem</param>
         <param name="service">ListItem</param>
@@ -821,22 +823,26 @@
             <include content="Info_Line_Ratings_Object">
                 <param name="icon">flags/$VAR[Info_Line_Rating_Style]/ratings/ends.png</param>
                 <param name="label">$INFO[$PARAM[container]$PARAM[listitem].EndTimeResume,$LOCALIZE[31192] ,]</param>
-                <param name="visible">$PARAM[visible_special] + [[$PARAM[visible_movies] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + String.IsEmpty($PARAM[Container]$PARAM[listitem].TVShowTitle)]]] | [$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + !String.IsEmpty($PARAM[Container]$PARAM[listitem].TVShowTitle)]]] | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)] + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person) + [[$EXP[Exp_PVR_HiddenButton_Enabled] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type)) + !String.IsEmpty(Container(3400).ListItem.EndTimeResume) + !String.IsEqual(Container(3400).ListItem.EndTimeResume,$PARAM[container]ListItem.EndTimeResume) + !String.IsEqual(Container(3400).ListItem.EndTimeResume,System.Time)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].EndTimeResume) + !String.IsEqual($PARAM[container]$PARAM[listitem].EndTimeResume,System.Time)]]</param>
+                <param name="visible">$PARAM[visible_special] + [[$PARAM[visible_movies] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]] | [$PARAM[visible_tvshows] + [String.IsEqual($PARAM[container]$PARAM[listitem].DBType,episode) | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]] | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,video)] + !String.IsEqual($PARAM[container]$PARAM[listitem].Property(tmdb_type),person) + [[$EXP[Exp_PVR_HiddenButton_Enabled] + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_ID)) + !String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Monitor.TMDb_Type)) + !String.IsEmpty(Container(3400).ListItem.EndTimeResume) + !String.IsEqual(Container(3400).ListItem.EndTimeResume,$PARAM[container]ListItem.EndTimeResume) + !String.IsEqual(Container(3400).ListItem.EndTimeResume,System.Time)] | [!String.IsEmpty($PARAM[container]$PARAM[listitem].EndTimeResume) + !String.IsEqual($PARAM[container]$PARAM[listitem].EndTimeResume,System.Time)]]</param>
             </include>
             <include content="Info_Line_Ratings_Object">
                 <param name="icon">flags/$VAR[Info_Line_Rating_Style]/ratings/ends.png</param>
                 <param name="label">$INFO[$PARAM[container]$PARAM[service].FinishTime,$LOCALIZE[31192] ,]</param>
-                <param name="visible">$PARAM[visible_special] + !$PARAM[container]$PARAM[listitem].Content(livetv) + !String.IsEmpty($PARAM[container]$PARAM[service].FinishTime) + [[$PARAM[visible_movies] + $PARAM[container]$PARAM[listitem].Content(movies)] | [$PARAM[visible_tvshows] + $PARAM[container]$PARAM[listitem].Content(episodes)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + [!String.IsEmpty(Window(Home).Property(TMDbHelper.Player.TMDb_ID)) | !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID)) | [!String.IsEmpty($PARAM[container]$PARAM[listitem].Season) + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]]]</param>
+                <param name="visible">$PARAM[visible_special] + !$PARAM[container]$PARAM[listitem].Content(livetv) + !String.IsEmpty($PARAM[container]$PARAM[service].FinishTime) + [[$PARAM[visible_movies] + [$PARAM[container]$PARAM[listitem].Content(movies) | $PARAM[override_movie] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !$PARAM[container]$PARAM[listitem].Content(episodes) + ![$PARAM[override_tvshow]] + String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]] | [$PARAM[visible_tvshows] + [$PARAM[container]$PARAM[listitem].Content(episodes) | $PARAM[override_tvshow] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[include_tmdbhelper] + !$PARAM[container]$PARAM[listitem].Content(movies) + ![$PARAM[override_movie]] + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]]]</param>
             </include>
         </definition>
     </include>
     <include name="Info_Line_Rating_EndTime">
+        <param name="override_movie">false</param>
+        <param name="override_tvshow">false</param>
         <param name="is_special">false</param>
         <param name="include_tmdbhelper">$EXP[Exp_TMDbHelper_IsData]</param>
         <definition>
             <include content="Info_Line_Rating_EndTime_Item" condition="![$PARAM[is_special] + $PARAM[include_tmdbhelper]]">
                 <param name="container">$PARAM[container]</param>
                 <param name="listitem">$PARAM[listitem]</param>
+                <param name="override_movie">$PARAM[override_movie]</param>
+                <param name="override_tvshow">$PARAM[override_tvshow]</param>
                 <param name="service">$PARAM[service]</param>
                 <param name="include_tmdbhelper">$PARAM[include_tmdbhelper]</param>
             </include>
@@ -918,7 +924,7 @@
                 <include>$PARAM[grouplist_definition]</include>
                 <!-- Ratings -->
                 <include content="skinvariables-ratingsmovies" condition="$PARAM[include_tmdbhelper]">
-                    <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]] | $PARAM[override_movie]</param>
+                    <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,movie) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,set)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + String.IsEmpty($PARAM[container]$PARAM[listitem].Episode) + ![$PARAM[override_tvshow]]]] | $PARAM[override_movie]</param>
                     <param name="list">$PARAM[ratings_id]1</param>
                     <param name="extra_slot4">$PARAM[override_movie] | ![$EXP[Exp_View_529]]</param>
                     <param name="extra_slot5">Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime)</param>
@@ -929,7 +935,7 @@
                     <param name="source_prefix">$PARAM[source_prefix]</param>
                 </include>
                 <include content="skinvariables-ratingstvshows" condition="$PARAM[include_tmdbhelper] + ![$PARAM[player]]">
-                    <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + !String.IsEmpty($PARAM[container]$PARAM[listitem].TVShowTitle)]]</param>
+                    <param name="visible">[String.IsEqual($PARAM[container]$PARAM[listitem].DBType,tvshow) | String.IsEqual($PARAM[container]$PARAM[listitem].DBType,season)] | [!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + [[!String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelName) | !String.IsEmpty($PARAM[container]$PARAM[listitem].ChannelNumberLabel)] + !String.IsEmpty($PARAM[container]$PARAM[listitem].Episode)]]</param>
                     <param name="list">$PARAM[ratings_id]2</param>
                     <param name="extra_slot4">![$EXP[Exp_View_529]]</param>
                     <param name="extra_slot5">[Skin.HasSetting(CustomRating.TVShows.DisablePremiereStatus) | !Skin.HasSetting(CustomRating.EnablePremiereStatusDates)]</param>
@@ -952,11 +958,22 @@
                     <param name="source_prefix">$PARAM[source_prefix]</param>
                 </include>
 
-                <include content="Info_Line_Rating_EndTime" condition="[!Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) | !Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)]">
+                <include content="Info_Line_Rating_EndTime" condition="![$PARAM[player]] + [!Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) | !Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)]">
                     <param name="container">$PARAM[container]</param>
                     <param name="is_special">$PARAM[is_special]</param>
                     <param name="listitem">$PARAM[listitem]</param>
+                    <param name="override_movie">$PARAM[override_movie]</param>
+                    <param name="override_tvshow">$PARAM[override_tvshow]</param>
                     <param name="service">$PARAM[service]</param>
+                    <param name="include_tmdbhelper">$PARAM[include_tmdbhelper]</param>
+                </include>
+                <include content="Info_Line_Rating_EndTime" condition="$PARAM[player] + [!Skin.HasSetting(CustomRating.Movies.DisableEndsAtTime) | !Skin.HasSetting(CustomRating.TVShows.DisableEndsAtTime)]">
+                    <param name="container">$PARAM[container]</param>
+                    <param name="is_special">$PARAM[is_special]</param>
+                    <param name="listitem">$PARAM[listitem]</param>
+                    <param name="override_movie">$PARAM[override_movie]</param>
+                    <param name="override_tvshow">$PARAM[override_tvshow]</param>
+                    <param name="service">Player</param>
                     <param name="include_tmdbhelper">$PARAM[include_tmdbhelper]</param>
                 </include>
 
@@ -5476,7 +5493,7 @@
                 <param name="listitem">VideoPlayer</param>
                 <param name="service">Player</param>
                 <param name="override">true</param>
-                <param name="override_movie">VideoPlayer.Content(movies)</param>
+                <param name="override_movie">$EXP[Exp_OSD_Override_Movie]</param>
                 <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
                 <param name="player">true</param>
                 <param name="starrating">$PARAM[starrating]</param>

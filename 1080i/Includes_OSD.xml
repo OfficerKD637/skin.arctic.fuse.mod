@@ -423,9 +423,15 @@
 
     <include name="OSD_Ratings_Counters">
         <definition>
-            <include content="Info_Line_Ratings_Counters">
+            <include content="Info_Line_Ratings_Counters" condition="!$EXP[Exp_OSD_PVR_Recording]">
                 <param name="ratings_id">731</param>
                 <param name="source_prefix">TMDbHelper.Player.</param>
+                <param name="infolabels">VideoPlayer</param>
+                <param name="player">true</param>
+            </include>
+            <include content="Info_Line_Ratings_Counters" condition="$EXP[Exp_OSD_PVR_Recording]">
+                <param name="ratings_id">731</param>
+                <param name="source_prefix">TMDbHelper.ListItem.</param>
                 <param name="infolabels">VideoPlayer</param>
                 <param name="player">true</param>
             </include>
@@ -442,7 +448,7 @@
                 <bottom>80</bottom>
                 <orientation>vertical</orientation>
 
-                <include content="Info_Title">
+                <include content="Info_Title" condition="!$EXP[Exp_OSD_PVR_Recording]">
                     <param name="colordiffuse">main_fg</param>
                     <param name="container" />
                     <param name="listitem">VideoPlayer</param>
@@ -450,16 +456,14 @@
                     <param name="label">$VAR[Label_OSD_Title]</param>
                     <param name="croplogo">Window(Home).Property(TMDbHelper.Player.CropImage)</param>
                     <param name="title_autoheight">false</param>
-                    <visible>![Skin.String(TMDbHelper.EnablePVR,Detailed) + !String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))]</visible>
                 </include>
-                <include content="Info_Title" condition="Skin.String(TMDbHelper.EnablePVR,Detailed)">
+                <include content="Info_Title" condition="$EXP[Exp_OSD_PVR_Recording]">
                     <param name="colordiffuse">main_fg</param>
                     <param name="container">Container(3300).</param>
                     <param name="override_label">true</param>
                     <param name="label">$VAR[Label_OSD_Title]</param>
                     <param name="croplogo">Window(Home).Property(TMDbHelper.PVR.Player.CropImage)</param>
                     <param name="title_autoheight">false</param>
-                    <visible>!String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))</visible>
                 </include>
 
                 <control type="group" description="Avoid grouplist chop with spacer">
@@ -474,7 +478,7 @@
                         <param name="listitem">VideoPlayer</param>
                         <param name="service">Player</param>
                         <param name="override">true</param>
-                        <param name="override_movie">VideoPlayer.Content(movies)</param>
+                        <param name="override_movie">$EXP[Exp_OSD_Override_Movie]</param>
                         <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
                         <param name="player">true</param>
                     </include>
@@ -492,15 +496,15 @@
                 </control>
 
                 <control type="label">
-                    <include content="Object_Label" condition="Skin.String(TMDbHelper.EnablePVR,Detailed)">
+                    <include content="Object_Label" condition="$EXP[Exp_OSD_PVR_Recording]">
                         <param name="label">$INFO[VideoPlayer.Tagline]</param>
                         <param name="fallback">$INFO[Window(Home).Property(TMDbHelper.ListItem.Tagline)]</param>
                     </include>
                     <label>$INFO[VideoPlayer.Tagline]</label>
-                    <include content="Object_Height" condition="!Skin.String(TMDbHelper.EnablePVR,Detailed) + String.IsEmpty(VideoPlayer.Tagline)">
+                    <include content="Object_Height" condition="!$EXP[Exp_OSD_PVR_Recording] + String.IsEmpty(VideoPlayer.Tagline)">
                         <param name="height">45</param>
                     </include>
-                    <include content="Object_Height" condition="Skin.String(TMDbHelper.EnablePVR,Detailed) + String.IsEmpty(VideoPlayer.Tagline) + String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Tagline))">
+                    <include content="Object_Height" condition="$EXP[Exp_OSD_PVR_Recording] + String.IsEmpty(VideoPlayer.Tagline) + String.IsEmpty(Window(Home).Property(TMDbHelper.ListItem.Tagline))">
                         <param name="height">45</param>
                     </include>
                     <height>90</height>
@@ -525,7 +529,7 @@
                     <param name="include_other">false</param>
                     <param name="override">true</param>
                 </include>
-                <include content="Info_Panel_Textbox" condition="!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + $PARAM[plot_visible]">
+                <include content="Info_Panel_Textbox" condition="!String.IsEmpty(Skin.String(TMDbHelper.EnablePVR)) + !$EXP[Exp_OSD_PVR_Recording] + $PARAM[plot_visible]">
                     <param name="plotwidth">1080</param>
                     <param name="plotautoheight">false</param>
                     <param name="plotheight">info_plot_h</param>
@@ -537,9 +541,8 @@
                     <param name="include_episode">VideoPlayer.Content(episodes) | [!String.IsEmpty(VideoPlayer.Season) + !String.IsEmpty(VideoPlayer.Episode)]</param>
                     <param name="include_other">false</param>
                     <param name="override">true</param>
-                    <param name="override_pvr">String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))</param>
                 </include>
-                <include content="Info_Panel_Textbox" condition="Skin.String(TMDbHelper.EnablePVR,Detailed) + $PARAM[plot_visible]">
+                <include content="Info_Panel_Textbox" condition="$EXP[Exp_OSD_PVR_Recording] + $PARAM[plot_visible]">
                     <param name="plotwidth">1080</param>
                     <param name="plotautoheight">false</param>
                     <param name="plotheight">info_plot_h</param>
@@ -547,19 +550,31 @@
                     <param name="colordiffuse">main_fg</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">ListItem</param>
-                    <param name="override_pvr">!String.IsEmpty(Window(Home).Property(TMDbHelper.PVR.Player.TMDb_ID))</param>
                 </include>
 
-                <include content="Info_Ratings" condition="!Skin.HasSetting(Info.DisableAllRatings) + ![$EXP[Exp_InfoLine_Player_EndsAt] + !$PARAM[plot_visible]]">
+                <include content="Info_Ratings" condition="!$EXP[Exp_OSD_PVR_Recording] + !Skin.HasSetting(Info.DisableAllRatings) + ![$EXP[Exp_InfoLine_Player_EndsAt] + !$PARAM[plot_visible]]">
                     <param name="container" />
                     <param name="ratings_id">731</param>
-                    <param name="override_movie">VideoPlayer.Content(movies)</param>
+                    <param name="override_movie">$EXP[Exp_OSD_Override_Movie]</param>
                     <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
                     <param name="listitem">VideoPlayer</param>
                     <param name="service">Player</param>
                     <param name="source_prefix">TMDbHelper.Player.</param>
                     <param name="player">true</param>
                     <param name="status">Window(Home).Property(TMDbHelper.Player.Status)</param>
+                    <top>2</top>
+                    <left>0</left>
+                </include>
+                <include content="Info_Ratings" condition="$EXP[Exp_OSD_PVR_Recording] + !Skin.HasSetting(Info.DisableAllRatings) + ![$EXP[Exp_InfoLine_Player_EndsAt] + !$PARAM[plot_visible]]">
+                    <param name="container" />
+                    <param name="ratings_id">731</param>
+                    <param name="override_movie">$EXP[Exp_OSD_Override_Movie]</param>
+                    <param name="override_tvshow">$EXP[Exp_OSD_Override_TVShow]</param>
+                    <param name="listitem">VideoPlayer</param>
+                    <param name="service">ListItem</param>
+                    <param name="source_prefix">TMDbHelper.ListItem.</param>
+                    <param name="player">true</param>
+                    <param name="status">Window(Home).Property(TMDbHelper.ListItem.Status)</param>
                     <top>2</top>
                     <left>0</left>
                 </include>
